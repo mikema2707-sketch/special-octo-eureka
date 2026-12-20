@@ -1,0 +1,71 @@
+name: ApexStats v4.3 — Sync APIs & Deploy GitHub Pages
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'data/real-matches.json'
+      - 'data/league-health.json'
+      - 'public/data/real-matches.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "apexstats-pages"
+  cancel-in-progress: false
+
+jobs:
+  sync_and_build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarregar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Recolher jogos reais (6 APIs sem chave + Secrets opcionais)
+        env:
+          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+          API_SPORTS_DAYS: '5'
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_HORIZON_HOURS: '48'
+          ODDS_MAX_LEAGUES: '12'
+          DEFAULT_SYNC_DAYS: '14'
+        run: node collector.js 14
+
+      - name: Guardar cache atualizada no repositório (Smart Skip + JSON público)
+        run: |
+          git config user.name "ApexStats Bot"
+          git config user.email "bot@apexstats.local"
+          git add data/real-matches.json data/league-health.json public/data/real-matches.json
+          git diff --staged --quiet || git commit -m "chore: sync real matches v4.3"
+          git push
+
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar pasta public/ para GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'public'
+
+  deploy_pages:
+    needs: sync_and_build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
