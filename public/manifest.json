@@ -1,0 +1,18 @@
+{
+  "name": "ApexStats v4.3 — Motor Estatístico",
+  "short_name": "ApexStats",
+  "description": "Motor estatístico de 3 Bots com 9 APIs gratuitas, 88+ ligas reais, +EV% e funcionamento offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ApexStats v4.3 — Motor Estatístico com APIs Reais</title>
+<meta name="theme-color" content="#0b0f17" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #121826;
+    --surface2: #182134;
+    --border: #243049;
+    --text: #e8eef8;
+    --muted: #8fa0bc;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --real: #10b981;
+    --real-bg: rgba(16, 185, 129, 0.14);
+    --demo: #f59e0b;
+    --demo-bg: rgba(245, 158, 11, 0.15);
+    --test: #a855f7;
+    --test-bg: rgba(168, 85, 247, 0.16);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 14px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.modal-open { overflow: hidden; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 15, 23, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #10b981);
+    display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px;
+  }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: -0.2px; }
+  .brand small { display: block; color: var(--muted); font-size: 11px; }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .status-pill.real { border-color: rgba(16,185,129,0.45); background: var(--real-bg); color: #6ee7b7; }
+  .status-pill.demo { border-color: rgba(245,158,11,0.5); background: var(--demo-bg); color: #fcd34d; }
+  .status-pill.mixed { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.14); color: #93c5fd; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  button, select, input {
+    font-family: inherit; font-size: 13px; color: var(--text);
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 8px 12px; outline: none;
+  }
+  button { cursor: pointer; font-weight: 600; transition: background .15s, border-color .15s, transform .08s; }
+  button:hover { border-color: #3b4f75; background: #1f2b44; }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-real {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #10b981; color: #041b13; font-weight: 700;
+  }
+  .btn-real:hover { filter: brightness(1.08); }
+  .btn-ghost { background: transparent; }
+
+  /* Sync banner */
+  .sync-bar {
+    max-width: 1280px; margin: 12px auto 0; padding: 0 16px;
+  }
+  .sync-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .sync-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); }
+  .sync-meta strong { color: var(--text); }
+  .sync-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  /* Main layout */
+  main { max-width: 1280px; margin: 14px auto 48px; padding: 0 16px; }
+
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    padding: 8px 14px; border-radius: 9px; white-space: nowrap;
+  }
+  .tab.active { background: var(--surface2); border-color: var(--border); color: var(--text); }
+
+  .filters {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--muted);
+  }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .search-box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-box input[type="search"] { min-width: 210px; }
+
+  /* Badges - STRICT REAL / TESTE / DEMO */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2px; white-space: nowrap;
+  }
+  .badge-real { background: var(--real-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+  .badge-demo { background: var(--demo-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
+  .badge-test { background: var(--test-bg); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.45); }
+  .badge-alert { background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+  .badge-live { background: rgba(239,68,68,0.22); color: #f87171; border: 1px solid rgba(239,68,68,0.55); }
+  .badge-today { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4); }
+
+  /* Cards Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; cursor: pointer; transition: border-color .15s, transform .12s;
+    display: flex; flex-direction: column; gap: 10px; position: relative;
+  }
+  .card:hover { border-color: #3f5580; transform: translateY(-1px); }
+  .card.is-demo { border-style: dashed; border-color: rgba(245,158,11,0.45); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-league { font-size: 11.5px; color: var(--muted); }
+  .card-league strong { color: #cbd5e1; }
+  .card-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+
+  .teams { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .teams .vs { color: var(--muted); font-size: 12px; font-weight: 500; }
+  .date-row { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  .prob-bar {
+    height: 7px; border-radius: 99px; overflow: hidden; background: var(--surface2);
+    display: flex; gap: 2px;
+  }
+  .prob-h { background: #3b82f6; }
+  .prob-d { background: #64748b; }
+  .prob-a { background: #10b981; }
+  .prob-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 8px; border-top: 1px solid rgba(36,48,73,0.7);
+  }
+  .pick-box { font-size: 12.5px; }
+  .pick-box strong { color: #fff; display: block; }
+  .metric-box { text-align: right; }
+  .stars { color: #fbbf24; font-size: 13px; letter-spacing: 1px; }
+  .ev-pos { color: #34d399; font-weight: 700; font-size: 12px; }
+  .ev-neg { color: var(--muted); font-size: 12px; }
+
+  /* Hierarchy view */
+  .cat-block { margin-bottom: 18px; }
+  .cat-title {
+    font-size: 15px; font-weight: 700; margin: 0 0 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .league-group {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .league-head {
+    padding: 10px 14px; background: var(--surface2); font-weight: 600; font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .league-row {
+    padding: 10px 14px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    cursor: pointer;
+  }
+  .league-row:hover { background: rgba(59,130,246,0.06); }
+
+  /* Logs panel */
+  .log-box {
+    background: #070a10; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px; color: #94a3b8; max-height: 260px; overflow-y: auto; white-space: pre-wrap;
+  }
+
+  /* Modal & Drawer */
+  .overlay {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(4, 7, 13, 0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    width: 100%; max-width: 780px; max-height: 92dvh; overflow-y: auto;
+    padding: 18px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .modal-head h2 { margin: 0; font-size: 17px; }
+  .drawer-overlay { justify-content: flex-end; padding: 0; }
+  .drawer {
+    max-width: 410px; height: 100dvh; max-height: 100dvh; border-radius: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-weight: 600; background: var(--surface2); }
+  td:first-child, th:first-child { position: sticky; left: 0; background: var(--surface); }
+  th:first-child { background: var(--surface2); }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  .field.full { grid-column: 1 / -1; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+  .kpi {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .kpi small { color: var(--muted); display: block; font-size: 11px; }
+  .kpi strong { font-size: 17px; display: block; margin-top: 2px; }
+
+  /* Global 2s Tooltip */
+  #apex-tooltip {
+    position: fixed; z-index: 9999; pointer-events: none;
+    max-width: 290px; padding: 9px 11px; border-radius: 9px;
+    background: #0d1322; color: #e2e8f0; border: 1px solid #3b82f6;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55); font-size: 12px; line-height: 1.4;
+    opacity: 0; transform: translateY(4px); transition: opacity .16s ease, transform .16s ease;
+  }
+  #apex-tooltip.show { opacity: 1; transform: translateY(0); }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 95;
+    background: #132038; border: 1px solid #3b82f6; color: #fff;
+    padding: 10px 14px; border-radius: 10px; font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); display: none; max-width: 380px;
+  }
+
+  .empty-state {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 32px 18px; text-align: center; color: var(--muted);
+  }
+  .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Progress bar SSE */
+  .progress-wrap {
+    width: 100%; margin-top: 8px; display: none; flex-direction: column; gap: 5px;
+  }
+  .progress-wrap.active { display: flex; }
+  .progress-track {
+    width: 100%; height: 6px; border-radius: 99px; background: var(--surface2); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981);
+    transition: width .25s ease;
+  }
+  .progress-label { font-size: 11.5px; color: #93c5fd; display: flex; justify-content: space-between; }
+  textarea {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12.5px; color: var(--text); background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
+    outline: none; resize: vertical; width: 100%;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">AS</div>
+      <div>
+        <h1>ApexStats v4.3</h1>
+        <small>Motor 3 Bots · APIs Reais + Separação Estrita REAL vs TESTE/DEMO</small>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="connPill" class="status-pill demo" data-tip="Indica se os dados atuais vêm das APIs reais via servidor Node.js ou se estás em modo demonstração (DEMO/TESTE).">
+        <span class="dot"></span>
+        <span id="connText">A verificar servidor Node...</span>
+      </span>
+
+      <button id="btnSyncReal" class="btn-real" data-tip="Liga-se ao servidor Node.js e carrega automaticamente todos os jogos REAIS de hoje e dos próximos dias já estabelecidos nas APIs oficiais (ESPN, football-data.org, The Odds API e notícias RSS).">
+        ⚡ Carregar Jogos Reais (Hoje + Futuros)
+      </button>
+
+      <button id="btnAddManual" data-tip="Adiciona manualmente 1 jogo real (ideal para Futsal Liga Placard ou odds da Betclic PT).">
+        + Jogo Real
+      </button>
+
+      <button id="btnBulkImport" data-tip="Importa vários jogos de uma só vez colando a jornada (ex.: Futsal FPF/ZeroZero) ou carregando um ficheiro .ics de calendário.">
+        📥 Importar Jornada / .ics
+      </button>
+
+      <button id="btnSettings" class="btn-ghost" data-tip="Abre as definições avançadas: pesos dos 3 Bots, decaimento temporal, estado das chaves API gratuitas e auto-diagnóstico.">
+        ⚙ Definições
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="sync-bar">
+  <div class="sync-card">
+    <div class="sync-meta" id="syncSummary">
+      <span>Última recolha real: <strong id="lblLastSync">Ainda não sincronizado</strong></span>
+      <span>· Hoje: <strong id="lblTodayCount">0</strong></span>
+      <span>· Futuros estabelecidos: <strong id="lblFutureCount">0</strong></span>
+      <span>· Stats reais: <strong id="lblStatsCount">0</strong></span>
+      <span>· Odds reais: <strong id="lblOddsCount">0</strong></span>
+    </div>
+    <div class="sync-controls">
+      <label class="check-label" data-tip="Escolhe quantos dias para a frente o botão vai recolher jogos já estabelecidos.">
+        Horizonte:
+        <select id="selDays">
+          <option value="0">Só Hoje</option>
+          <option value="7">Hoje + 7 dias</option>
+          <option value="14" selected>Hoje + 14 dias</option>
+          <option value="30">Hoje + 30 dias</option>
+        </select>
+      </label>
+      <label class="check-label" data-tip="Quando ativo, a aplicação carrega automaticamente os jogos reais assim que abres a página (se o servidor Node estiver ligado).">
+        <input type="checkbox" id="chkAutoLoad" checked /> Auto-carregar ao abrir
+      </label>
+      <label class="check-label" data-tip="Quando ativo, esconde todos os jogos marcados como DEMO para só veres jogos confirmados de APIs reais ou inseridos manualmente.">
+        <input type="checkbox" id="chkHideDemo" /> Ocultar jogos DEMO
+      </label>
+    </div>
+    <div class="progress-wrap" id="syncProgressWrap">
+      <div class="progress-label"><span id="syncProgressText">A iniciar...</span><span id="syncProgressPct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="syncProgressFill"></div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <nav class="tabs">
+    <button class="tab active" data-tab="top20" data-tip="Os 20 melhores jogos ordenados por probabilidade estatística ou por Melhor Valor (+EV).">Top 20 Principal</button>
+    <button class="tab" data-tab="today" data-tip="Todos os jogos reais agendados especificamente para a data de hoje (e jogos em direto).">Jogos de Hoje</button>
+    <button class="tab" data-tab="leagues" data-tip="Navegação completa por Categoria › País/Nação › Campeonato, incluindo jogos fora do Top 20.">Categorias & Ligas</button>
+    <button class="tab" data-tab="bots" data-tip="Registo de recolha das APIs reais, estado dos 3 Bots e validação estatística.">Motores, APIs & Logs</button>
+  </nav>
+
+  <div class="filters" id="filterBar">
+    <div class="pill-group" id="catPills">
+      <button class="pill active" data-cat="Todos" data-tip="Mostra todas as modalidades disponíveis.">Todos</button>
+      <button class="pill" data-cat="Futebol" data-tip="Futebol europeu e mundial (modelo Poisson Dixon-Coles 0..10).">Futebol</button>
+      <button class="pill" data-cat="Soccer" data-tip="MLS, Brasileirão, Argentina e Liga MX (modelo Poisson Dixon-Coles 0..10).">Soccer</button>
+      <button class="pill" data-cat="Futsal" data-tip="Futsal (modelo de ritmo e eficácia; usa '+ Jogo Real' para Liga Placard / Betclic).">Futsal</button>
+      <button class="pill" data-cat="Ténis" data-tip="ATP e WTA (Elo por piso + conversão exata Bo3/Bo5).">Ténis</button>
+    </div>
+
+    <div class="search-box">
+      <select id="selRegion" data-tip="Filtra por País ou Confederação (ex.: Portugal, Inglaterra, Europa UEFA, Brasil, Mundial).">
+        <option value="Todas">País/Nação: Todas</option>
+      </select>
+      <select id="selSort" data-tip="Alterna entre os jogos com maior probabilidade de vitória e os jogos com melhor valor esperado (+EV%) face às odds reais.">
+        <option value="prob">Ordenar: Mais Prováveis (%)</option>
+        <option value="ev">Ordenar: Melhor Valor (+EV%)</option>
+        <option value="date">Ordenar: Data / Hora</option>
+      </select>
+      <input type="search" id="txtSearch" placeholder="Pesquisar equipa ou liga..." data-tip="Filtra instantaneamente por nome de clube, jogador, país ou campeonato." />
+    </div>
+  </div>
+
+  <div id="viewContainer"></div>
+</main>
+
+<!-- Modal Detalhe do Jogo -->
+<div class="overlay" id="matchModalOverlay">
+  <div class="modal" id="matchModal"></div>
+</div>
+
+<!-- Modal + Adicionar Jogo Real -->
+<div class="overlay" id="manualModalOverlay">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <div>
+        <h2>+ Adicionar Jogo Real (Manual)</h2>
+        <small style="color:var(--muted)">Ideal para Futsal (Liga Placard) ou jogos com odds reais da Betclic/Betano.</small>
+      </div>
+      <button onclick="closeModal('manualModalOverlay')">✕</button>
+    </div>
+    <form id="manualForm" class="form-grid">
+      <div class="field full">
+        <label>Atalho Rápido de Liga (Futsal & Competições PT)</label>
+        <select id="manPreset">
+          <option value="">— Escolher atalho rápido (opcional) —</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Categoria</label>
+        <select name="category" id="manCat" required>
+          <option value="Futsal">Futsal</option>
+          <option value="Futebol">Futebol</option>
+          <option value="Soccer">Soccer</option>
+          <option value="Ténis">Ténis</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Data e Hora</label>
+        <input type="datetime-local" name="date" id="manDate" required />
+      </div>
+      <div class="field">
+        <label>País / Nação</label>
+        <input type="text" name="region" value="Portugal" required />
+      </div>
+      <div class="field">
+        <label>Campeonato / Liga</label>
+        <input type="text" name="league" value="Liga Placard" required />
+      </div>
+      <div class="field">
+        <label>Equipa / Jogador Casa</label>
+        <input type="text" name="home" placeholder="Ex.: Ferreira do Zêzere" required />
+      </div>
+      <div class="field">
+        <label>Equipa / Jogador Visitante</label>
+        <input type="text" name="away" placeholder="Ex.: SL Benfica" required />
+      </div>
+      <div class="field">
+        <label>Corretora (Odds Reais)</label>
+        <input type="text" name="bookmaker" value="Betclic PT" />
+      </div>
+      <div class="field">
+        <label>Forma Casa / Fora (ex: WWDWL)</label>
+        <div style="display:flex;gap:6px">
+          <input type="text" name="formHome" placeholder="Casa" maxlength="5" style="width:50%" />
+          <input type="text" name="formAway" placeholder="Fora" maxlength="5" style="width:50%" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Odd Casa (1)</label>
+        <input type="number" step="0.01" min="1.01" name="oddHome" placeholder="Ex.: 4.50" />
+      </div>
+      <div class="field" id="manDrawWrap">
+        <label>Odd Empate (X)</label>
+        <input type="number" step="0.01" min="1.01" name="oddDraw" placeholder="Ex.: 4.20" />
+      </div>
+      <div class="field">
+        <label>Odd Fora (2)</label>
+        <input type="number" step="0.01" min="1.01" name="oddAway" placeholder="Ex.: 1.45" />
+      </div>
+      <div class="field">
+        <label>Ausências (Casa / Fora)</label>
+        <div style="display:flex;gap:6px">
+          <input type="number" min="0" max="11" name="absencesHome" value="0" style="width:50%" />
+          <input type="number" min="0" max="11" name="absencesAway" value="0" style="width:50%" />
+        </div>
+      </div>
+      <div class="field full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+        <button type="button" onclick="closeModal('manualModalOverlay')">Cancelar</button>
+        <button type="submit" class="btn-real">Guardar Jogo Real</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- Modal Importador em Massa (Futsal / Colar Jornada / .ics) -->
+<div class="overlay" id="bulkModalOverlay">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-head">
+      <div>
+        <h2>📥 Importar Jornada em Massa (Futsal / .ics)</h2>
+        <small style="color:var(--muted)">Cola vários jogos de uma vez ou carrega um ficheiro .ics. Todos ficam guardados como REAL (Manual).</small>
+      </div>
+      <button onclick="closeModal('bulkModalOverlay')">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field full">
+        <label>Atalho de Competição</label>
+        <select id="bulkPreset"></select>
+      </div>
+      <div class="field">
+        <label>Categoria</label>
+        <select id="bulkCat">
+          <option value="Futsal">Futsal</option>
+          <option value="Futebol">Futebol</option>
+          <option value="Soccer">Soccer</option>
+          <option value="Ténis">Ténis</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>País / Nação</label>
+        <input type="text" id="bulkRegion" value="Portugal" />
+      </div>
+      <div class="field">
+        <label>Liga / Campeonato</label>
+        <input type="text" id="bulkLeague" value="Liga Placard" />
+      </div>
+      <div class="field">
+        <label>Corretora (se incluíres odds)</label>
+        <input type="text" id="bulkBookie" value="Betclic PT" />
+      </div>
+      <div class="field full">
+        <label>Carregar ficheiro .ics (opcional)</label>
+        <input type="file" id="bulkIcsFile" accept=".ics,.txt" />
+      </div>
+      <div class="field full">
+        <label>Ou cola 1 jogo por linha (Formatos aceites: <code>20/12 20:00 Equipa A vs Equipa B | 2.10 3.80 2.60</code> ou <code>Equipa A - Equipa B</code>)</label>
+        <textarea id="bulkText" rows="6" placeholder="20/12 20:00 Ferreira do Zêzere vs SL Benfica | 4.50 4.30 1.45&#10;27/12 17:00 Sporting CP vs SC Braga | 1.55 4.40 4.20&#10;27/12 19:00 Leões Porto Salvo vs Eléctrico"></textarea>
+      </div>
+      <div class="field full" id="bulkPreviewBox" style="font-size:12px;color:var(--muted)">
+        Pré-visualização: escreve ou cola jogos acima para validar antes de guardar.
+      </div>
+      <div class="field full" style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" onclick="closeModal('bulkModalOverlay')">Cancelar</button>
+        <button type="button" class="btn-real" id="btnConfirmBulk">Importar Jogos Reais</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gaveta Definições -->
+<div class="overlay drawer-overlay" id="settingsOverlay">
+  <div class="modal drawer">
+    <div class="modal-head">
+      <h2>⚙ Definições & Pesos</h2>
+      <button onclick="closeModal('settingsOverlay')">✕</button>
+    </div>
+
+    <div class="kpi">
+      <small>Estado das APIs Reais (Servidor Node)</small>
+      <div id="apiKeyStatusBox" style="margin-top:6px;font-size:12.5px;display:flex;flex-direction:column;gap:4px"></div>
+    </div>
+
+    <div class="field">
+      <label>Peso Bot 1 — Força Base (<span id="valW1">50%</span>)</label>
+      <input type="range" id="rngW1" min="20" max="80" value="50" />
+    </div>
+    <div class="field">
+      <label>Peso Bot 2 — Contexto & Moral (<span id="valW2">30%</span>)</label>
+      <input type="range" id="rngW2" min="10" max="60" value="30" />
+    </div>
+    <div class="field">
+      <label>Peso Bot 3 — Notícias & Crises (<span id="valW3">20%</span>)</label>
+      <input type="range" id="rngW3" min="0" max="50" value="20" />
+    </div>
+    <div class="field">
+      <label>Meia-vida das notícias Bot 3 (<span id="valHL">4</span> dias)</label>
+      <input type="range" id="rngHL" min="1" max="14" value="4" />
+    </div>
+    <div class="field">
+      <label>Atraso dos Tooltips explicativos (<span id="valTip">2.0</span> s)</label>
+      <input type="range" id="rngTip" min="500" max="4000" step="250" value="2000" />
+    </div>
+
+    <button id="btnApplyWeights" class="btn-primary" data-tip="Recalcula imediatamente todos os jogos com os novos pesos dos 3 Bots.">
+      Aplicar Pesos e Recalcular
+    </button>
+
+    <hr style="border:none;border-top:1px solid var(--border);width:100%" />
+
+    <div class="field">
+      <label data-tip="URL direto para o ficheiro data/real-matches.json gerado pelo GitHub Actions. Permite abrir a app no telemóvel ou com o PC desligado em menos de 0,3 segundos.">
+        ☁ Modo Nuvem (URL JSON do GitHub Actions — opcional)
+      </label>
+      <input type="url" id="txtCloudUrl" placeholder="https://raw.githubusercontent.com/user/repo/main/data/real-matches.json" />
+      <div style="display:flex;gap:6px;margin-top:4px">
+        <button type="button" id="btnSaveCloudUrl" style="flex:1">Guardar & Carregar Nuvem</button>
+      </div>
+    </div>
+
+    <button type="button" id="btnForceFullSync" data-tip="Ignora o Smart Skip e a cache de 3h dos RSS para verificar todas as 88 ligas de raiz.">
+      🔄 Forçar Verificação Total (88 ligas, sem Smart Skip)
+    </button>
+
+    <hr style="border:none;border-top:1px solid var(--border);width:100%" />
+    <div style="font-size:12px;color:var(--muted)">
+      <strong>Regra de Transparência:</strong> Qualquer jogo, estatística ou odd que não provenha de uma API oficial nem de entrada manual confirmada é sempre assinalado como <strong>TESTE</strong> ou <strong>DEMO</strong>. Esta ferramenta tem fins exclusivamente estatísticos.
+    </div>
+  </div>
+</div>
+
+<div id="apex-tooltip" role="tooltip"></div>
+<div id="toast"></div>
+
+<script>
+// =========================================================================
+// Estado Global & Fallback DEMO (sempre marcado como DEMO/TESTE!)
+// =========================================================================
+const state = {
+  nodeConnected: false,
+  cloudMode: false,
+  cloudUrl: '',
+  apiStatus: {},
+  syncedAt: null,
+  summary: { totalReal: 0, todayReal: 0, futureReal: 0, withRealOdds: 0 },
+  logs: [],
+  totalMonitoredLeagues: 88,
+  monitoredLeagues: [],
+  manualPresets: [
+    { label: 'Futsal · Portugal — Liga Placard', category: 'Futsal', region: 'Portugal', league: 'Liga Placard' },
+    { label: 'Futsal · Portugal — Taça de Portugal', category: 'Futsal', region: 'Portugal', league: 'Taça de Portugal Futsal' },
+    { label: 'Futsal · Espanha — 1.ª Divisão (LNFS)', category: 'Futsal', region: 'Espanha', league: '1.ª Divisão LNFS' },
+    { label: 'Futsal · Itália — Serie A Futsal', category: 'Futsal', region: 'Itália', league: 'Serie A Futsal' },
+    { label: 'Futsal · Brasil — LNF', category: 'Futsal', region: 'Brasil', league: 'Liga Nacional de Futsal (LNF)' },
+    { label: 'Futsal · Europa — UEFA Futsal Champions', category: 'Futsal', region: 'Europa (UEFA)', league: 'UEFA Futsal Champions League' },
+    { label: 'Futebol · Portugal — Liga Portugal 2', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal 2 Meu Super' },
+    { label: 'Futebol · Portugal — Liga 3', category: 'Futebol', region: 'Portugal', league: 'Liga 3 Portugal' }
+  ],
+  realMatches: [],
+  demoMatches: [],
+  tab: 'top20',
+  category: 'Todos',
+  region: 'Todas',
+  sort: 'prob',
+  search: '',
+  hideDemo: false,
+  weights: { w1: 0.50, w2: 0.30, w3: 0.20, halfLife: 4 },
+  tooltipDelayMs: 2000
+};
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function showToast(msg, duration = 4200) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.style.display = 'none'; }, duration);
+}
+
+// Jogos de demonstração (ESTRITAMENTE marcados como DEMO/TESTE quando não há dados reais)
+function buildDemoMatches() {
+  const now = Date.now();
+  const h = (hrs) => new Date(now + hrs * 3600000).toISOString();
+  const demos = [
+    {
+      id: 'demo_1', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Futebol', region: 'Portugal', league: 'Liga Portugal (DEMO)',
+      date: h(3), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'Sporting CP [DEMO]', away: 'SC Braga [DEMO]',
+      stats: { xgHome: 2.15, xgaHome: 0.85, xgAway: 1.45, xgaAway: 1.25 },
+      context: { formHome: 'WWWDW', formAway: 'WDLWW', absencesHome: 1, absencesAway: 2, restDaysHome: 5, restDaysAway: 3 },
+      odds: { 'Exemplo Betclic (TESTE)': { home: 1.62, draw: 3.90, away: 5.10 }, 'Exemplo Pinnacle (TESTE)': { home: 1.66, draw: 4.05, away: 5.30 } },
+      news: [{ team: 'SC Braga [DEMO]', title: '[TESTE] Exemplo de notícia simulada sobre rotação defensiva', source: 'Simulador TESTE', date: h(-12), eventType: 'lesao', severity: 4, isReal: false }],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Estatística fictícia (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE — não usar para apostar)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    },
+    {
+      id: 'demo_2', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Futsal', region: 'Portugal', league: 'Liga Placard Futsal (DEMO)',
+      date: h(5), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'SL Benfica Futsal [DEMO]', away: 'Leões Porto Salvo [DEMO]',
+      stats: { xgHome: 4.10, xgaHome: 2.00, xgAway: 2.85, xgaAway: 3.10 },
+      context: { formHome: 'WWWWW', formAway: 'WLDWW', absencesHome: 0, absencesAway: 1, restDaysHome: 4, restDaysAway: 4 },
+      odds: { 'Exemplo Betclic (TESTE)': { home: 1.38, draw: 5.40, away: 5.80 } },
+      news: [],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Estatística fictícia (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    },
+    {
+      id: 'demo_3', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Ténis', region: 'Mundial (ATP)', league: 'ATP Tour (DEMO)',
+      date: h(26), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'C. Alcaraz [DEMO]', away: 'A. Zverev [DEMO]', surface: 'Piso Rápido', format: 'Bo3',
+      stats: { eloHome: 2040, eloAway: 1930, surfaceBonusHome: 20, surfaceBonusAway: 10 },
+      context: { formHome: 'WWWWL', formAway: 'WWLWW', absencesHome: 0, absencesAway: 0, restDaysHome: 2, restDaysAway: 1 },
+      odds: { 'Exemplo Pinnacle (TESTE)': { home: 1.54, away: 2.62 } },
+      news: [],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Elo fictício (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    },
+    {
+      id: 'demo_4', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Soccer', region: 'EUA / Canadá', league: 'MLS (DEMO)',
+      date: h(30), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'Inter Miami [DEMO]', away: 'Columbus Crew [DEMO]',
+      stats: { xgHome: 1.95, xgaHome: 1.35, xgAway: 1.65, xgaAway: 1.40 },
+      context: { formHome: 'WWLWW', formAway: 'DWWLW', absencesHome: 0, absencesAway: 1, restDaysHome: 5, restDaysAway: 4 },
+      odds: { 'Exemplo Pinnacle (TESTE)': { home: 1.98, draw: 3.70, away: 3.65 } },
+      news: [],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Estatística fictícia (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    }
+  ];
+  return demos.map(evaluateMatchClientSide);
+}
+
+// Motor estatístico espelhado no browser (para jogos DEMO ou recalculo offline)
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+function pois(l, k) { const s = Math.max(0.05, l); return Math.pow(s, k) * Math.exp(-s) / fact(k); }
+function dc1X2(lH, lA, rho = -0.10) {
+  let sum = 0, pH = 0, pD = 0, pA = 0;
+  const g = [];
+  for (let i = 0; i <= 10; i++) {
+    g[i] = [];
+    for (let j = 0; j <= 10; j++) {
+      let p = pois(lH, i) * pois(lA, j);
+      let tau = 1;
+      if (i === 0 && j === 0) tau = 1 - lH * lA * rho;
+      else if (i === 0 && j === 1) tau = 1 + lH * rho;
+      else if (i === 1 && j === 0) tau = 1 + lA * rho;
+      else if (i === 1 && j === 1) tau = 1 - rho;
+      p = Math.max(0, p * tau);
+      g[i][j] = p; sum += p;
+    }
+  }
+  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
+    const n = sum > 0 ? g[i][j] / sum : 0;
+    if (i > j) pH += n; else if (i === j) pD += n; else pA += n;
+  }
+  return [pH, pD, pA];
+}
+function softmaxLog(probs, deltas) {
+  const ls = probs.map((p, i) => Math.log(clamp(p, 1e-4, 1 - 1e-4)) + (deltas[i] || 0));
+  const mx = Math.max(...ls);
+  const ex = ls.map(l => Math.exp(l - mx));
+  const sm = ex.reduce((a, b) => a + b, 0);
+  return ex.map(e => e / sm);
+}
+function removeVigPow(odds) {
+  const inv = odds.map(o => 1 / o);
+  let lo = 0.5, hi = 6;
+  for (let i = 0; i < 32; i++) {
+    const mid = (lo + hi) / 2;
+    const s = inv.reduce((a, p) => a + Math.pow(p, mid), 0);
+    if (s > 1) lo = mid; else hi = mid;
+  }
+  const k = (lo + hi) / 2;
+  const raw = inv.map(p => Math.pow(p, k));
+  const tot = raw.reduce((a, b) => a + b, 0);
+  return raw.map(p => p / tot);
+}
+
+function bo3ToBo5Client(pBo3) {
+  const p = clamp(pBo3, 0.01, 0.99);
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const s = (lo + hi) / 2;
+    if (s * s * (3 - 2 * s) < p) lo = s; else hi = s;
+  }
+  const s = (lo + hi) / 2;
+  return Math.pow(s, 3) * (10 - 15 * s + 6 * s * s);
+}
+function timeDecayClient(isoDate, halfLifeDays = 4) {
+  const ts = Date.parse(isoDate);
+  if (!Number.isFinite(ts)) return 0;
+  const days = Math.max(0, (Date.now() - ts) / 86400000);
+  return Math.pow(0.5, days / Math.max(0.5, halfLifeDays));
+}
+
+function evaluateMatchClientSide(m) {
+  const isTwo = m.category === 'Ténis';
+  const s = m.stats || {};
+  let b1Probs, modelLabel, summary;
+  if (isTwo) {
+    const diff = ((s.eloHome || 1600) - (s.eloAway || 1600)) + ((s.surfaceBonusHome || 0) - (s.surfaceBonusAway || 0));
+    let pH = 1 / (1 + Math.pow(10, -diff / 400));
+    if (m.format === 'Bo5') pH = bo3ToBo5Client(pH);
+    pH = clamp(pH, 0.05, 0.95);
+    b1Probs = [pH, 1 - pH];
+    modelLabel = `Elo Piso (${m.surface || 'Hard'} · ${m.format || 'Bo3'})`;
+    summary = `Elo ${Math.round(s.eloHome || 1600)} vs ${Math.round(s.eloAway || 1600)}`;
+  } else if (m.category === 'Futsal') {
+    const lH = clamp(((s.xgHome || 3.2) + (s.xgaAway || 2.9)) / 2 * 1.07, 1.2, 6.2);
+    const lA = clamp(((s.xgAway || 2.8) + (s.xgaHome || 2.7)) / 2 * 0.95, 1.0, 5.8);
+    b1Probs = dc1X2(lH, lA, -0.04);
+    modelLabel = 'Futsal Poisson';
+    summary = `Golos esp. ${lH.toFixed(2)} – ${lA.toFixed(2)}`;
+  } else if (Number.isFinite(s.clubEloHome) && Number.isFinite(s.clubEloAway)) {
+    const eloDiff = clamp(s.clubEloHome - s.clubEloAway, -500, 500);
+    const lH = clamp(1.36 * Math.exp(eloDiff / 520) * 1.08, 0.35, 3.8);
+    const lA = clamp(1.22 * Math.exp(-eloDiff / 520) * 0.94, 0.30, 3.4);
+    b1Probs = dc1X2(lH, lA, -0.10);
+    modelLabel = 'Dixon-Coles via ClubElo Real';
+    summary = `ClubElo ${Math.round(s.clubEloHome)} vs ${Math.round(s.clubEloAway)} · λ ${lH.toFixed(2)}–${lA.toFixed(2)}`;
+  } else {
+    const lH = clamp(((s.xgHome || 1.45) + (s.xgaAway || 1.35)) / 2 * 1.09, 0.35, 3.8);
+    const lA = clamp(((s.xgAway || 1.25) + (s.xgaHome || 1.25)) / 2 * 0.94, 0.30, 3.4);
+    b1Probs = dc1X2(lH, lA, -0.10);
+    modelLabel = 'Poisson Dixon-Coles (0..10)';
+    summary = `λ ${lH.toFixed(2)} – ${lA.toFixed(2)}`;
+  }
+
+  const c = m.context || {};
+  const formScore = (str) => {
+    const cl = String(str || '').toUpperCase().replace(/[^WDL]/g, '').slice(-5);
+    if (!cl) return 0.5;
+    let pts = 0, mx = 0;
+    for (let i = 0; i < cl.length; i++) { const w = 0.6 + i * 0.2; mx += 3 * w; pts += cl[i] === 'W' ? 3 * w : cl[i] === 'D' ? w : 0; }
+    return mx ? pts / mx : 0.5;
+  };
+  const absH = Number(c.absencesHome) || 0, absA = Number(c.absencesAway) || 0;
+  const moraleHome = +clamp(3 + (formScore(c.formHome) - 0.5) * 3 - absH * 0.28, 1, 5).toFixed(1);
+  const moraleAway = +clamp(3 + (formScore(c.formAway) - 0.5) * 3 - absA * 0.28, 1, 5).toFixed(1);
+
+  const rawNews = Array.isArray(m.news) ? m.news : [];
+  let instH = 1.0, instA = 1.0, severeAlert = false;
+  for (const n of rawNews) {
+    const dec = timeDecayClient(n.date, state.weights.halfLife || 4);
+    const sev = clamp(Number(n.severity) || 2, 1, 5);
+    if (sev >= 4 && dec >= 0.45) severeAlert = true;
+    const imp = Math.max(0, sev - 1.5) * dec * 0.85;
+    if ((n.team || '').toLowerCase() === (m.home || '').toLowerCase()) instH += imp;
+    else instA += imp;
+  }
+  instH = +clamp(instH, 1, 5).toFixed(1);
+  instA = +clamp(instA, 1, 5).toFixed(1);
+
+  const wSum = Math.max(0.01, state.weights.w1 + state.weights.w2 + state.weights.w3);
+  const nw2 = state.weights.w2 / wSum, nw3 = state.weights.w3 / wSum;
+  const d2 = clamp((moraleHome - moraleAway) * 0.14, -0.55, 0.55) * (nw2 / 0.30);
+  const d3 = clamp((instA - instH) * 0.09, -0.45, 0.45) * (nw3 / 0.20);
+  const dNet = d2 + d3;
+  const finalProbs = softmaxLog(b1Probs, isTwo ? [dNet, -dNet] : [dNet, 0, -dNet]);
+
+  let bestIdx = 0;
+  for (let i = 1; i < finalProbs.length; i++) if (finalProbs[i] > finalProbs[bestIdx]) bestIdx = i;
+  const pickLabel = isTwo
+    ? (bestIdx === 0 ? `Vitória ${m.home}` : `Vitória ${m.away}`)
+    : (bestIdx === 0 ? `Vitória ${m.home} (1)` : bestIdx === 1 ? 'Empate (X)' : `Vitória ${m.away} (2)`);
+  const successRate = +(finalProbs[bestIdx] * 100).toFixed(1);
+  const stars = successRate >= 72 ? 5 : successRate >= 62 ? 4 : successRate >= 52 ? 3 : successRate >= 44 ? 2 : 1;
+
+  const bks = Object.keys(m.odds || {});
+  let oddsEval = { hasRealOdds: false, bestBookmaker: null, bestOdd: null, fairOdd: +(1 / finalProbs[bestIdx]).toFixed(2), marketProb: null, evPct: null, kellyQuarterPct: null, vigPct: null };
+  if (bks.length > 0) {
+    const refBk = bks.find(b => b.toLowerCase().includes('pinnacle')) || bks[0];
+    const refO = m.odds[refBk];
+    const refArr = isTwo ? [refO.home, refO.away] : [refO.home, refO.draw, refO.away];
+    const noVig = removeVigPow(refArr);
+    const key = isTwo ? (bestIdx === 0 ? 'home' : 'away') : (bestIdx === 0 ? 'home' : bestIdx === 1 ? 'draw' : 'away');
+    let bestOdd = 0, bestBk = refBk;
+    for (const bk of bks) { if (m.odds[bk][key] > bestOdd) { bestOdd = m.odds[bk][key]; bestBk = bk; } }
+    const pM = finalProbs[bestIdx];
+    const evPct = +((pM * bestOdd - 1) * 100).toFixed(2);
+    const kRaw = bestOdd > 1 ? ((pM * (bestOdd - 1) - (1 - pM)) / (bestOdd - 1)) : 0;
+    oddsEval = {
+      hasRealOdds: m.provenance?.odds === 'REAL',
+      refBookmaker: refBk, bestBookmaker: bestBk, bestOdd: +bestOdd.toFixed(2),
+      fairOdd: +(1 / pM).toFixed(2), marketProb: +(noVig[bestIdx] * 100).toFixed(1),
+      evPct, kellyQuarterPct: +clamp(kRaw * 25, 0, 3).toFixed(2),
+      vigPct: +((refArr.reduce((a, o) => a + 1 / o, 0) - 1) * 100).toFixed(2)
+    };
+  }
+
+  return {
+    ...m,
+    analysis: {
+      bot1: { isTwoWay: isTwo, probs: b1Probs, modelLabel, summary },
+      bot2: { moraleHome, moraleAway, absencesTotal: absH + absA, alertAbsences: absH >= 2 || absA >= 2 },
+      bot3: { instabilityHome: instH, instabilityAway: instA, dedupedNews: rawNews, duplicatesRemoved: 0, severeAlert },
+      finalProbs: finalProbs.map(p => +(p * 100).toFixed(1)),
+      bestIdx, pickLabel, successRate, stars,
+      confidence: m.dataOrigin === 'DEMO' ? 'Baixa (DEMO)' : (m.provenance?.stats === 'REAL' ? 'Alta' : 'Média'),
+      oddsEval,
+      hasAlert: absH >= 2 || absA >= 2 || severeAlert,
+      alertReasons: [
+        ...(absH >= 2 || absA >= 2 ? [`${absH + absA} ausência(s)`] : []),
+        ...(severeAlert ? ['notícia grave recente'] : [])
+      ]
+    }
+  };
+}
+
+// =========================================================================
+// Comunicação com o Servidor Node.js (SSE 2 Tempos) + Modo Nuvem (GitHub Actions)
+// =========================================================================
+function buildQueryWeights() {
+  return `w1=${state.weights.w1}&w2=${state.weights.w2}&w3=${state.weights.w3}&halfLife=${state.weights.halfLife}`;
+}
+
+function setSyncProgress(active, pct = 0, text = '') {
+  const wrap = document.getElementById('syncProgressWrap');
+  wrap.classList.toggle('active', Boolean(active));
+  document.getElementById('syncProgressFill').style.width = `${clamp(pct, 0, 100)}%`;
+  document.getElementById('syncProgressPct').textContent = `${Math.round(clamp(pct, 0, 100))}%`;
+  if (text) document.getElementById('syncProgressText').textContent = text;
+}
+
+function applyServerPayload(data, autoHideDemo = false) {
+  state.apiStatus = data.apiStatus || {};
+  state.syncedAt = data.syncedAt;
+  state.summary = data.summary || state.summary;
+  state.logs = data.logs || [];
+  if (Array.isArray(data.monitoredLeagues)) state.monitoredLeagues = data.monitoredLeagues;
+  if (data.totalMonitoredLeagues) state.totalMonitoredLeagues = data.totalMonitoredLeagues;
+  if (Array.isArray(data.manualPresets) && data.manualPresets.length) {
+    state.manualPresets = data.manualPresets;
+    populateManualPresets();
+  }
+  state.realMatches = Array.isArray(data.matches) ? data.matches : [];
+  populateRegionFilter();
+
+  if (state.realMatches.length > 0 && autoHideDemo) {
+    state.hideDemo = true;
+    document.getElementById('chkHideDemo').checked = true;
+  }
+  updateHeaderAndSummary();
+  render();
+}
+
+async function loadFromCloudUrl(customUrl = '') {
+  const url = (customUrl || state.cloudUrl || '').trim();
+  if (!url) return false;
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const rawMatches = Array.isArray(data.matches) ? data.matches : [];
+    if (!rawMatches.length) return false;
+    state.cloudMode = true;
+    state.nodeConnected = false;
+    const evaluated = rawMatches.map(evaluateMatchClientSide);
+    applyServerPayload({ ...data, matches: evaluated }, true);
+    showToast(`☁ Modo Nuvem instantâneo: ${evaluated.length} jogos reais carregados!`);
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+async function fetchFromNode(triggerSync = false, forceFull = false) {
+  if (triggerSync) {
+    return streamSyncFromNode(forceFull);
+  }
+  try {
+    const res = await fetch(`/api/matches?${buildQueryWeights()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    state.nodeConnected = true;
+    state.cloudMode = false;
+    applyServerPayload(data, false);
+    return true;
+  } catch {
+    state.nodeConnected = false;
+    // Fallback automático: 1) ./data/real-matches.json (GitHub Pages pronto a usar!) -> 2) URL de Nuvem personalizado
+    const loadedCloud = (await loadFromCloudUrl('./data/real-matches.json')) || (await loadFromCloudUrl(state.cloudUrl));
+    if (!loadedCloud) {
+      updateHeaderAndSummary();
+      render();
+    }
+    return false;
+  }
+}
+
+function streamSyncFromNode(forceFull = false) {
+  return new Promise((resolve) => {
+    const btn = document.getElementById('btnSyncReal');
+    const days = document.getElementById('selDays').value;
+    btn.disabled = true;
+    btn.textContent = forceFull ? '⏳ Verificação total (88 ligas)...' : '⚡ Fase 1 (Hoje + 48h)...';
+    setSyncProgress(true, 10, 'A ligar ao servidor Node.js...');
+
+    const url = `/api/sync-stream?days=${encodeURIComponent(days)}&force=${forceFull ? '1' : '0'}&${buildQueryWeights()}`;
+    let finished = false;
+    const es = new EventSource(url);
+
+    const finish = (ok) => {
+      if (finished) return;
+      finished = true;
+      es.close();
+      btn.disabled = false;
+      btn.textContent = '⚡ Carregar Jogos Reais (Hoje + Futuros)';
+      setTimeout(() => setSyncProgress(false), 1800);
+      resolve(ok);
+    };
+
+    es.addEventListener('progress', (ev) => {
+      try {
+        const p = JSON.parse(ev.data);
+        setSyncProgress(true, p.pct || 20, p.text || 'A sincronizar...');
+        if (p.phase === 2) btn.textContent = '⏳ Fase 2 (Futuros + Odds + RSS)...';
+      } catch {}
+    });
+
+    es.addEventListener('phase1', (ev) => {
+      try {
+        const data = JSON.parse(ev.data);
+        state.nodeConnected = true;
+        state.cloudMode = false;
+        applyServerPayload(data, true);
+        showToast(`⚡ Fase 1 pronta: ${data.matches.length} jogos (Hoje + 48h) já visíveis!`);
+      } catch {}
+    });
+
+    es.addEventListener('complete', (ev) => {
+      try {
+        const data = JSON.parse(ev.data);
+        state.nodeConnected = true;
+        state.cloudMode = false;
+        applyServerPayload(data, true);
+        const sec = data.durationSec ? ` em ${data.durationSec}s` : '';
+        const skipInfo = data.smartSkippedCount ? ` · Smart Skip: ${data.smartSkippedCount} ligas` : '';
+        showToast(`✅ Sync completo${sec}: ${data.summary.totalReal} jogos REAIS (Stats reais: ${data.summary.withRealStats || 0}${skipInfo}).`, 5200);
+      } catch {}
+      finish(true);
+    });
+
+    es.addEventListener('error_msg', (ev) => {
+      try {
+        const err = JSON.parse(ev.data);
+        showToast(`⚠️ ${err.error || 'Erro na sincronização'}`);
+      } catch {}
+      finish(false);
+    });
+
+    es.onerror = () => {
+      if (!finished) {
+        state.nodeConnected = false;
+        showToast('⚠️ Servidor Node.js offline! Inicia com INICIAR_APEXSTATS.bat (ou configura o Modo Nuvem nas Definições).');
+        updateHeaderAndSummary();
+        render();
+        finish(false);
+      }
+    };
+  });
+}
+
+function getAllVisibleMatches() {
+  let list = [];
+  if (state.realMatches.length > 0) {
+    list = [...state.realMatches];
+    if (!state.hideDemo) list = [...list, ...state.demoMatches];
+  } else {
+    list = state.hideDemo ? [] : [...state.demoMatches];
+  }
+
+  if (state.category !== 'Todos') {
+    list = list.filter(m => m.category === state.category);
+  }
+  if (state.region !== 'Todas') {
+    list = list.filter(m => m.region === state.region);
+  }
+  if (state.search.trim()) {
+    const q = state.search.trim().toLowerCase();
+    list = list.filter(m =>
+      (m.home || '').toLowerCase().includes(q) ||
+      (m.away || '').toLowerCase().includes(q) ||
+      (m.league || '').toLowerCase().includes(q) ||
+      (m.region || '').toLowerCase().includes(q)
+    );
+  }
+
+  list.sort((a, b) => {
+    // Jogos REAIS sempre acima de DEMO na mesma categoria quando empatados
+    if (state.sort === 'date') return Date.parse(a.date) - Date.parse(b.date);
+    if (state.sort === 'ev') {
+      const evA = a.analysis?.oddsEval?.evPct ?? -999;
+      const evB = b.analysis?.oddsEval?.evPct ?? -999;
+      return evB - evA;
+    }
+    return (b.analysis?.successRate || 0) - (a.analysis?.successRate || 0);
+  });
+
+  return list;
+}
+
+function isSameLocalDay(isoDate) {
+  const d = new Date(isoDate);
+  const n = new Date();
+  return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+}
+
+function fmtDatePT(isoDate) {
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return 'Data N/D';
+  const todayTag = isSameLocalDay(isoDate) ? 'Hoje · ' : '';
+  return todayTag + d.toLocaleString('pt-PT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+function updateHeaderAndSummary() {
+  const pill = document.getElementById('connPill');
+  const txt = document.getElementById('connText');
+  const hasReal = state.realMatches.length > 0;
+  const showingDemo = !state.hideDemo && state.demoMatches.length > 0;
+
+  if (state.cloudMode && hasReal) {
+    pill.className = 'status-pill real';
+    txt.textContent = `☁ MODO NUVEM REAL (${state.realMatches.length})`;
+  } else if (state.nodeConnected && hasReal && !showingDemo) {
+    pill.className = 'status-pill real';
+    txt.textContent = `DADOS REAIS (${state.realMatches.length})`;
+  } else if (state.nodeConnected && hasReal && showingDemo) {
+    pill.className = 'status-pill mixed';
+    txt.textContent = `MISTO (${state.realMatches.length} Reais + DEMO)`;
+  } else if (state.nodeConnected && !hasReal) {
+    pill.className = 'status-pill demo';
+    txt.textContent = 'Node ligado · Clica "Carregar Jogos Reais"';
+  } else {
+    pill.className = 'status-pill demo';
+    txt.textContent = 'MODO DEMO / TESTE (Node offline)';
+  }
+
+  document.getElementById('lblLastSync').textContent = state.syncedAt
+    ? new Date(state.syncedAt).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+    : 'Nunca (a mostrar DEMO)';
+
+  const todayReal = state.realMatches.filter(m => isSameLocalDay(m.date)).length;
+  const futureReal = Math.max(0, state.realMatches.length - todayReal);
+  const statsReal = state.realMatches.filter(m => m.provenance?.stats === 'REAL').length;
+  const oddsReal = state.realMatches.filter(m => m.provenance?.odds === 'REAL').length;
+
+  document.getElementById('lblTodayCount').textContent = todayReal;
+  document.getElementById('lblFutureCount').textContent = futureReal;
+  document.getElementById('lblStatsCount').textContent = statsReal;
+  document.getElementById('lblOddsCount').textContent = oddsReal;
+
+  const box = document.getElementById('apiKeyStatusBox');
+  box.innerHTML = `
+    <div>• Modo Atual: <strong>${state.nodeConnected ? '🟢 Servidor Node.js Local' : (state.cloudMode ? '☁ Modo Nuvem (GitHub JSON)' : '🟡 Offline / DEMO')}</strong></div>
+    <div>• 1. ESPN (88 ligas + Smart Skip): <strong>${(state.nodeConnected || state.cloudMode) ? '🟢 Ativa (grátis/sem chave)' : '⚪ Offline'}</strong></div>
+    <div>• 2. ClubElo (Elo Futebol Europa): <strong>${state.apiStatus.clubElo ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
+    <div>• 3. OpenLigaDB (Alemanha BL1/BL2): <strong>${state.apiStatus.openLigaDb ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
+    <div>• 4. Open Tennis ATP/WTA (Elo Piso): <strong>${state.apiStatus.openTennis ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
+    <div>• 5. TheSportsDB (Eventos extra): <strong>${state.apiStatus.theSportsDb ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
+    <div>• 6. RSS Bot 3 (8 jornais PT/EN): <strong>${(state.nodeConnected || state.cloudMode) ? '🟢 Ativa (grátis/sem chave)' : '⚪ Offline'}</strong></div>
+    <div>• 7. API-Sports Global (100/dia): <strong>${state.apiStatus.apiSportsKeyConfigured ? '🟢 Chave ativa' : '🟡 Opcional (.env/Secrets)'}</strong></div>
+    <div>• 8. football-data.org (Tabelas): <strong>${state.apiStatus.footballDataKeyConfigured ? '🟢 Chave ativa' : '🟡 Opcional (.env/Secrets)'}</strong></div>
+    <div>• 9. The Odds API (Odds 48h): <strong>${state.apiStatus.oddsApiKeyConfigured ? '🟢 Chave ativa' : '🟡 Opcional (.env/Secrets)'}</strong></div>
+  `;
+}
+
+// =========================================================================
+// Renderização da Interface
+// =========================================================================
+function renderMatchCard(m, rankIdx = null) {
+  const an = m.analysis;
+  const isDemo = m.dataOrigin === 'DEMO';
+  const prov = m.provenance || {};
+  const isTwo = an.bot1.isTwoWay;
+  const p = an.finalProbs;
+  const oe = an.oddsEval;
+  const starsStr = '★'.repeat(an.stars) + '☆'.repeat(5 - an.stars);
+
+  const originBadge = isDemo
+    ? `<span class="badge badge-demo" data-tip="Jogo fictício de demonstração. NÃO usar para apostas reais.">DEMO</span>`
+    : `<span class="badge badge-real" data-tip="Jogo real confirmado via ${escapeHtml(m.sourceName || 'API')}.">REAL · ${escapeHtml(m.dataOrigin === 'REAL_MANUAL' ? 'Manual' : 'API')}</span>`;
+
+  const todayBadge = m.status === 'LIVE'
+    ? `<span class="badge badge-live" data-tip="Jogo a decorrer em tempo real.">● EM DIRETO</span>`
+    : (isSameLocalDay(m.date) ? `<span class="badge badge-today" data-tip="Jogo agendado para o dia de hoje.">HOJE</span>` : '');
+
+  const alertBadge = an.hasAlert
+    ? `<span class="badge badge-alert" data-tip="Alerta do Funil: ${escapeHtml(an.alertReasons.join(' + '))}.">⚠ Alerta</span>`
+    : '';
+
+  const statsTag = prov.stats !== 'REAL'
+    ? `<span class="badge badge-test" data-tip="${escapeHtml(prov.statsNote || 'Estatística estimada (TESTE).')}">Stats TESTE</span>`
+    : '';
+
+  let oddsHtml;
+  if (oe.bestOdd && prov.odds === 'REAL') {
+    const evCls = oe.evPct >= 0 ? 'ev-pos' : 'ev-neg';
+    oddsHtml = `<div class="${evCls}" data-tip="Odd real em ${escapeHtml(oe.bestBookmaker)} (${oe.bestOdd}) vs Odd Justa (${oe.fairOdd}).">Odd ${oe.bestOdd} · ${oe.evPct >= 0 ? '+' : ''}${oe.evPct}% EV</div>`;
+  } else if (oe.bestOdd && prov.odds !== 'REAL') {
+    oddsHtml = `<div class="ev-neg" data-tip="Estas odds são de demonstração/teste — não correspondem a corretoras reais."><span class="badge badge-test">Odds TESTE</span> ${oe.bestOdd}</div>`;
+  } else {
+    oddsHtml = `<div class="ev-neg" data-tip="Sem odds reais recebidas da API. Abre o jogo para inserir as odds reais da Betclic/Betano."><span class="badge badge-test">Sem Odds Reais</span> Justa ${oe.fairOdd}</div>`;
+  }
+
+  return `
+    <article class="card ${isDemo ? 'is-demo' : ''}" onclick="openMatchDetail('${escapeHtml(m.id)}')">
+      <div class="card-top">
+        <div class="card-league">
+          ${rankIdx !== null ? `<strong style="color:#60a5fa">#${rankIdx + 1}</strong> · ` : ''}
+          <strong>${escapeHtml(m.category)}</strong> · ${escapeHtml(m.region)} · ${escapeHtml(m.league)}
+        </div>
+        <div class="card-badges">${originBadge}${todayBadge}${alertBadge}${statsTag}</div>
+      </div>
+
+      <div class="teams">
+        <span>${escapeHtml(m.home)}</span>
+        <span class="vs">vs</span>
+        <span style="text-align:right">${escapeHtml(m.away)}</span>
+      </div>
+
+      <div class="date-row">
+        <span>📅 ${escapeHtml(fmtDatePT(m.date))}</span>
+        <span>${escapeHtml(an.bot1.modelLabel)}</span>
+      </div>
+
+      <div>
+        <div class="prob-bar">
+          <div class="prob-h" style="width:${p[0]}%"></div>
+          ${!isTwo ? `<div class="prob-d" style="width:${p[1]}%"></div>` : ''}
+          <div class="prob-a" style="width:${isTwo ? p[1] : p[2]}%"></div>
+        </div>
+        <div class="prob-labels">
+          <span>1: ${p[0]}%</span>
+          ${!isTwo ? `<span>X: ${p[1]}%</span>` : ''}
+          <span>2: ${isTwo ? p[1] : p[2]}%</span>
+        </div>
+      </div>
+
+      <div class="card-foot">
+        <div class="pick-box">
+          <strong>${escapeHtml(an.pickLabel)} (${an.successRate}%)</strong>
+          <span style="color:var(--muted);font-size:11.5px">Moral ${an.bot2.moraleHome}/${an.bot2.moraleAway} · Instab. ${an.bot3.instabilityHome}/${an.bot3.instabilityAway}</span>
+        </div>
+        <div class="metric-box">
+          <div class="stars" data-tip="Classificação estatística 1–5 estrelas (${an.confidence}).">${starsStr}</div>
+          ${oddsHtml}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  const container = document.getElementById('viewContainer');
+  const filterBar = document.getElementById('filterBar');
+  filterBar.style.display = state.tab === 'bots' ? 'none' : 'flex';
+
+  const list = getAllVisibleMatches();
+
+  if (state.tab === 'top20') {
+    const top = list.slice(0, 20);
+    if (top.length === 0) {
+      container.innerHTML = `<div class="empty-state"><h3>Sem jogos para mostrar</h3><p>Clica em <strong>⚡ Carregar Jogos Reais (Hoje + Futuros)</strong> no topo ou desmarca "Ocultar jogos DEMO".</p></div>`;
+      return;
+    }
+    container.innerHTML = `<div class="grid">${top.map((m, idx) => renderMatchCard(m, idx)).join('')}</div>`;
+    return;
+  }
+
+  if (state.tab === 'today') {
+    const todays = list.filter(m => isSameLocalDay(m.date) || m.status === 'LIVE');
+    if (todays.length === 0) {
+      container.innerHTML = `<div class="empty-state"><h3>Nenhum jogo agendado para hoje nos filtros atuais</h3><p>Experimenta carregar jogos reais ou consultar o separador <strong>Categorias & Ligas</strong> para ver os jogos futuros já estabelecidos.</p></div>`;
+      return;
+    }
+    container.innerHTML = `<div class="grid">${todays.map((m) => renderMatchCard(m, null)).join('')}</div>`;
+    return;
+  }
+
+  if (state.tab === 'leagues') {
+    if (list.length === 0) {
+      container.innerHTML = `<div class="empty-state"><h3>Sem jogos carregados</h3></div>`;
+      return;
+    }
+    // Agrupar Categoria -> Região / Liga
+    const byCat = {};
+    for (const m of list) {
+      if (!byCat[m.category]) byCat[m.category] = {};
+      const key = `${m.region} — ${m.league}`;
+      if (!byCat[m.category][key]) byCat[m.category][key] = [];
+      byCat[m.category][key].push(m);
+    }
+    let html = '';
+    for (const [cat, leagues] of Object.entries(byCat)) {
+      html += `<section class="cat-block"><h3 class="cat-title"><span>${escapeHtml(cat)}</span><span style="font-size:12px;color:var(--muted)">${Object.keys(leagues).length} campeonato(s)</span></h3>`;
+      for (const [lg, games] of Object.entries(leagues)) {
+        html += `<div class="league-group"><div class="league-head"><span>${escapeHtml(lg)}</span><span>${games.length} jogo(s)</span></div>`;
+        for (const m of games) {
+          const isDemo = m.dataOrigin === 'DEMO';
+          html += `
+            <div class="league-row" onclick="openMatchDetail('${escapeHtml(m.id)}')">
+              <div>
+                ${isDemo ? '<span class="badge badge-demo">DEMO</span>' : '<span class="badge badge-real">REAL</span>'}
+                <strong style="margin-left:6px">${escapeHtml(m.home)} vs ${escapeHtml(m.away)}</strong>
+                <span style="color:var(--muted);margin-left:8px;font-size:12px">${escapeHtml(fmtDatePT(m.date))}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:12.5px">
+                <span>${escapeHtml(m.analysis.pickLabel)} (<strong>${m.analysis.successRate}%</strong>)</span>
+                <span class="stars">${'★'.repeat(m.analysis.stars)}</span>
+              </div>
+            </div>`;
+        }
+        html += `</div>`;
+      }
+      html += `</section>`;
+    }
+    container.innerHTML = html;
+    return;
+  }
+
+  if (state.tab === 'bots') {
+    const realCount = state.realMatches.length;
+    const demoCount = state.demoMatches.length;
+    container.innerHTML = `
+      <div class="kpi-row" style="margin-bottom:14px">
+        <div class="kpi"><small>Jogos Reais (API + Manual)</small><strong>${realCount}</strong></div>
+        <div class="kpi"><small>Jogos DEMO (Teste)</small><strong>${demoCount}</strong></div>
+        <div class="kpi"><small>Bot 1 · Força Base</small><strong>Dixon-Coles / Elo</strong></div>
+        <div class="kpi"><small>Bot 2 · Contexto</small><strong>Moral 1–5 (sem odds)</strong></div>
+        <div class="kpi"><small>Bot 3 · Notícias RSS</small><strong>Dedup 48h · HL ${state.weights.halfLife}d</strong></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0;font-size:14px">Registo da Última Recolha Real (Node.js)</h3>
+        <button class="btn-real" onclick="fetchFromNode(true)">⚡ Sincronizar Agora</button>
+      </div>
+      <div class="log-box">${escapeHtml(state.logs.length ? state.logs.join('\n') : 'Ainda sem registos de recolha. Clica em "Carregar Jogos Reais (Hoje + Futuros)".')}</div>
+
+      <details style="margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px">
+        <summary style="cursor:pointer;font-weight:700;font-size:13.5px">
+          📋 Ver todas as ligas e taças monitorizadas automaticamente (${state.monitoredLeagues.length || state.totalMonitoredLeagues} competições reais)
+        </summary>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);margin-bottom:8px">
+          Ordenadas primeiro pelas ligas com jogos agendados no horizonte atual. Para Futsal (sem API pública gratuita), usa <strong>+ Jogo Real</strong> com os atalhos prontos.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Categoria</th><th>País / Nação</th><th>Competição</th><th>Jogos Reais</th></tr></thead>
+            <tbody>
+              ${[...state.monitoredLeagues]
+                .sort((a, b) => (b.count || 0) - (a.count || 0) || (a.priority || 3) - (b.priority || 3))
+                .map(l => `
+                  <tr>
+                    <td>${escapeHtml(l.category)}</td>
+                    <td>${escapeHtml(l.region)}</td>
+                    <td><strong>${escapeHtml(l.league)}</strong></td>
+                    <td>${l.count > 0 ? `<span class="badge badge-real">${l.count} jogo(s)</span>` : (l.skipped ? `<span class="badge badge-today">Smart Skip</span>` : `<span style="color:var(--muted)">0 no período</span>`)}</td>
+                  </tr>
+                `).join('') || '<tr><td colspan="4" style="color:var(--muted)">Liga o servidor Node e clica em "Carregar Jogos Reais" para ver o estado de cada liga.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    `;
+  }
+}
+
+// =========================================================================
+// Modal Detalhe do Jogo (com entrada rápida de Odds Reais Betclic/Betano)
+// =========================================================================
+function findMatchById(id) {
+  return state.realMatches.find(m => m.id === id) || state.demoMatches.find(m => m.id === id);
+}
+
+window.openMatchDetail = function(id) {
+  const m = findMatchById(id);
+  if (!m) return;
+  const an = m.analysis;
+  const prov = m.provenance || {};
+  const isTwo = an.bot1.isTwoWay;
+  const isDemo = m.dataOrigin === 'DEMO';
+  const oe = an.oddsEval;
+
+  const oddsRows = Object.entries(m.odds || {}).map(([bk, o]) => `
+    <tr>
+      <td><strong>${escapeHtml(bk)}</strong> ${prov.odds !== 'REAL' ? '<span class="badge badge-test">TESTE</span>' : '<span class="badge badge-real">REAL</span>'}</td>
+      <td>${o.home ?? '-'}</td>
+      ${!isTwo ? `<td>${o.draw ?? '-'}</td>` : ''}
+      <td>${o.away ?? '-'}</td>
+    </tr>
+  `).join('');
+
+  const newsHtml = (an.bot3.dedupedNews || []).length > 0
+    ? an.bot3.dedupedNews.map(n => `
+        <div style="padding:8px 10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);margin-bottom:6px">
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)">
+            <span>${n.isReal ? '<span class="badge badge-real">REAL RSS</span>' : '<span class="badge badge-test">TESTE</span>'} · <strong>${escapeHtml(n.source || '')}</strong></span>
+            <span>Sev. ${n.severity}/5 · ${escapeHtml(fmtDatePT(n.date))}</span>
+          </div>
+          <div style="margin-top:4px;font-weight:600">${escapeHtml(n.title)}</div>
+        </div>
+      `).join('')
+    : `<p style="color:var(--muted);margin:0">Sem notícias críticas encontradas nos feeds RSS para este jogo.</p>`;
+
+  const modal = document.getElementById('matchModal');
+  modal.innerHTML = `
+    <div class="modal-head">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+          ${isDemo ? '<span class="badge badge-demo">DEMO (Simulado)</span>' : `<span class="badge badge-real">REAL · ${escapeHtml(m.sourceName || 'API')}</span>`}
+          <span class="badge ${prov.stats === 'REAL' ? 'badge-real' : 'badge-test'}">Stats: ${prov.stats === 'REAL' ? 'REAL' : 'TESTE'}</span>
+          <span class="badge ${prov.odds === 'REAL' ? 'badge-real' : 'badge-test'}">Odds: ${prov.odds === 'REAL' ? 'REAL' : 'TESTE'}</span>
+        </div>
+        <h2>${escapeHtml(m.home)} vs ${escapeHtml(m.away)}</h2>
+        <small style="color:var(--muted)">${escapeHtml(m.category)} · ${escapeHtml(m.region)} · ${escapeHtml(m.league)} · ${escapeHtml(fmtDatePT(m.date))}</small>
+      </div>
+      <div style="display:flex;gap:6px">
+        ${m.dataOrigin === 'REAL_MANUAL' && state.nodeConnected ? `<button style="border-color:var(--danger);color:#fca5a5" onclick="deleteManualMatch('${escapeHtml(m.id)}')">Eliminar</button>` : ''}
+        <button onclick="closeModal('matchModalOverlay')">✕</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><small>Recomendação Motor</small><strong>${escapeHtml(an.pickLabel)}</strong></div>
+      <div class="kpi"><small>Taxa Sucesso</small><strong>${an.successRate}% (${'★'.repeat(an.stars)})</strong></div>
+      <div class="kpi"><small>Odd Justa Mínima</small><strong>${oe.fairOdd}</strong></div>
+      <div class="kpi"><small>Valor Esperado (+EV)</small><strong>${oe.evPct !== null ? `${oe.evPct >= 0 ? '+' : ''}${oe.evPct}%` : 'Sem odds reais'}</strong></div>
+      <div class="kpi"><small>¼ Kelly Sugerido</small><strong>${oe.kellyQuarterPct !== null ? `${oe.kellyQuarterPct}% banca` : '—'}</strong></div>
+    </div>
+
+    <div>
+      <h3 style="margin:0 0 8px;font-size:14px">1. Odds & Comparador (${escapeHtml(prov.oddsNote || '')})</h3>
+      ${oddsRows ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Corretora</th><th>1 (${escapeHtml(m.home)})</th>${!isTwo ? '<th>X (Empate)</th>' : ''}<th>2 (${escapeHtml(m.away)})</th></tr></thead>
+            <tbody>${oddsRows}</tbody>
+          </table>
+        </div>` : `<p style="color:var(--muted);margin:0 0 8px">Nenhuma odd real recebida da API para este jogo.</p>`}
+
+      ${!isDemo && state.nodeConnected ? `
+        <form onsubmit="submitInlineOdds(event, '${escapeHtml(m.id)}', ${isTwo})" style="margin-top:10px;padding:10px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+          <div style="font-size:12px;font-weight:600;margin-bottom:6px">Inserir Odds Reais da tua corretora (ex.: Betclic PT / Betano):</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <input name="bookmaker" value="Betclic PT" style="flex:1;min-width:110px" required />
+            <input name="oddHome" type="number" step="0.01" min="1.01" placeholder="Odd 1" style="width:85px" required />
+            ${!isTwo ? '<input name="oddDraw" type="number" step="0.01" min="1.01" placeholder="Odd X" style="width:85px" required />' : ''}
+            <input name="oddAway" type="number" step="0.01" min="1.01" placeholder="Odd 2" style="width:85px" required />
+            <button type="submit" class="btn-real">Guardar Odds Reais</button>
+          </div>
+        </form>
+      ` : ''}
+    </div>
+
+    <div>
+      <h3 style="margin:0 0 8px;font-size:14px">2. Breakdown dos 3 Bots</h3>
+      <div class="kpi-row">
+        <div class="kpi">
+          <small>Bot 1 (Força Base · sem odds)</small>
+          <strong style="font-size:13.5px">${escapeHtml(an.bot1.summary)}</strong>
+          <small>${escapeHtml(prov.statsNote || '')}</small>
+        </div>
+        <div class="kpi">
+          <small>Bot 2 (Moral 1–5 · sem odds)</small>
+          <strong style="font-size:13.5px">Casa ${an.bot2.moraleHome} vs Fora ${an.bot2.moraleAway}</strong>
+          <small>Forma: ${escapeHtml(m.context?.formHome || 'N/D')} vs ${escapeHtml(m.context?.formAway || 'N/D')}</small>
+        </div>
+        <div class="kpi">
+          <small>Bot 3 (Instabilidade 1–5)</small>
+          <strong style="font-size:13.5px">Casa ${an.bot3.instabilityHome} vs Fora ${an.bot3.instabilityAway}</strong>
+          <small>Duplicados removidos: ${an.bot3.duplicatesRemoved}</small>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin:0 0 8px;font-size:14px">3. Notícias Analisadas (Bot 3)</h3>
+      ${newsHtml}
+    </div>
+  `;
+
+  openModal('matchModalOverlay');
+};
+
+window.submitInlineOdds = async function(ev, matchId, isTwoWay) {
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  const res = await fetch('/api/manual-odds', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      matchId, isTwoWay,
+      bookmaker: fd.get('bookmaker'),
+      oddHome: fd.get('oddHome'),
+      oddDraw: fd.get('oddDraw'),
+      oddAway: fd.get('oddAway')
+    })
+  });
+  if (res.ok) {
+    showToast('✅ Odds reais guardadas! A recalcular +EV%...');
+    await fetchFromNode(false);
+    openMatchDetail(matchId);
+  } else {
+    showToast('Erro ao guardar odds.');
+  }
+};
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.classList.add('modal-open');
+}
+window.closeModal = function(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.classList.remove('modal-open');
+};
+
+// =========================================================================
+// Motor de Tooltips Inteligentes (2 segundos de atraso por omissão)
+// =========================================================================
+(function initTooltips() {
+  const tipEl = document.getElementById('apex-tooltip');
+  let timer = null;
+  let activeTarget = null;
+
+  function hideTip() {
+    clearTimeout(timer);
+    activeTarget = null;
+    tipEl.classList.remove('show');
+  }
+
+  function showTipFor(el) {
+    const text = el.getAttribute('data-tip');
+    if (!text) return;
+    tipEl.textContent = text;
+    tipEl.classList.add('show');
+    const r = el.getBoundingClientRect();
+    const tw = tipEl.offsetWidth || 260;
+    const th = tipEl.offsetHeight || 48;
+    let left = r.left + r.width / 2 - tw / 2;
+    let top = r.bottom + 8;
+    if (left < 10) left = 10;
+    if (left + tw > window.innerWidth - 10) left = window.innerWidth - tw - 10;
+    if (top + th > window.innerHeight - 10) top = r.top - th - 8;
+    tipEl.style.left = `${left}px`;
+    tipEl.style.top = `${Math.max(10, top)}px`;
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    const t = e.target.closest('[data-tip]');
+    if (!t || t === activeTarget) return;
+    hideTip();
+    activeTarget = t;
+    timer = setTimeout(() => showTipFor(t), state.tooltipDelayMs);
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (activeTarget && !activeTarget.contains(e.relatedTarget)) hideTip();
+  });
+  document.addEventListener('pointerdown', hideTip);
+  window.addEventListener('scroll', hideTip, true);
+})();
+
+// =========================================================================
+// Eventos e Inicialização
+// =========================================================================
+document.getElementById('btnSyncReal').addEventListener('click', async () => {
+  if (state.cloudMode && !state.nodeConnected) {
+    showToast('☁ A recarregar última atualização da Nuvem (GitHub Actions)...');
+    const ok = (await loadFromCloudUrl('./data/real-matches.json')) || (await loadFromCloudUrl(state.cloudUrl));
+    if (!ok) showToast('⚠️ Não foi possível atualizar da nuvem.');
+    return;
+  }
+  fetchFromNode(true);
+});
+document.getElementById('btnSettings').addEventListener('click', () => openModal('settingsOverlay'));
+document.getElementById('btnAddManual').addEventListener('click', () => {
+  const dt = new Date(Date.now() + 2 * 3600000);
+  document.getElementById('manDate').value = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  openModal('manualModalOverlay');
+});
+
+document.getElementById('manCat').addEventListener('change', (e) => {
+  document.getElementById('manDrawWrap').style.display = e.target.value === 'Ténis' ? 'none' : 'flex';
+});
+
+document.getElementById('manualForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  if (!state.nodeConnected) {
+    showToast('⚠️ Liga o servidor Node (INICIAR_APEXSTATS.bat) para guardar jogos reais no disco.');
+    return;
+  }
+  const res = await fetch('/api/manual-match', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+  });
+  if (res.ok) {
+    closeModal('manualModalOverlay');
+    e.target.reset();
+    showToast('✅ Jogo Real guardado e analisado pelos 3 Bots!');
+    await fetchFromNode(false);
+  } else {
+    const err = await res.json().catch(() => ({}));
+    showToast(`Erro: ${err.error || 'não foi possível guardar'}`);
+  }
+});
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.tab = btn.dataset.tab;
+    render();
+  });
+});
+
+document.querySelectorAll('#catPills .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#catPills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.category = btn.dataset.cat;
+    render();
+  });
+});
+
+document.getElementById('selSort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+document.getElementById('txtSearch').addEventListener('input', (e) => { state.search = e.target.value; render(); });
+document.getElementById('chkHideDemo').addEventListener('change', (e) => {
+  state.hideDemo = e.target.checked;
+  updateHeaderAndSummary();
+  render();
+});
+
+// Sliders de Definições
+['W1', 'W2', 'W3'].forEach(k => {
+  const el = document.getElementById('rng' + k);
+  el.addEventListener('input', () => { document.getElementById('val' + k).textContent = el.value + '%'; });
+});
+document.getElementById('rngHL').addEventListener('input', (e) => {
+  document.getElementById('valHL').textContent = e.target.value;
+});
+document.getElementById('rngTip').addEventListener('input', (e) => {
+  state.tooltipDelayMs = Number(e.target.value);
+  document.getElementById('valTip').textContent = (state.tooltipDelayMs / 1000).toFixed(1);
+});
+document.getElementById('btnApplyWeights').addEventListener('click', async () => {
+  state.weights = {
+    w1: Number(document.getElementById('rngW1').value) / 100,
+    w2: Number(document.getElementById('rngW2').value) / 100,
+    w3: Number(document.getElementById('rngW3').value) / 100,
+    halfLife: Number(document.getElementById('rngHL').value)
+  };
+  closeModal('settingsOverlay');
+  if (state.nodeConnected) await fetchFromNode(false);
+  else render();
+  showToast('✅ Pesos atualizados e ranking recalculado.');
+});
+
+// Fechar modais ao clicar fora
+['matchModalOverlay', 'manualModalOverlay', 'settingsOverlay'].forEach(id => {
+  document.getElementById(id).addEventListener('click', (e) => {
+    if (e.target.id === id) closeModal(id);
+  });
+});
+
+window.deleteManualMatch = async function(id) {
+  if (!confirm('Eliminar este jogo manual?')) return;
+  const res = await fetch(`/api/manual-match/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (res.ok) {
+    closeModal('matchModalOverlay');
+    showToast('Jogo manual eliminado.');
+    await fetchFromNode(false);
+  }
+};
+
+document.getElementById('chkAutoLoad').addEventListener('change', (e) => {
+  try { localStorage.setItem('apex_autoload', e.target.checked ? '1' : '0'); } catch {}
+});
+
+function populateRegionFilter() {
+  const sel = document.getElementById('selRegion');
+  const all = [...state.realMatches, ...(state.hideDemo ? [] : state.demoMatches)];
+  const regions = [...new Set(all.map(m => m.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
+  const current = state.region;
+  sel.innerHTML = `<option value="Todas">País/Nação: Todas (${regions.length})</option>` +
+    regions.map(r => `<option value="${escapeHtml(r)}" ${r === current ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('');
+  if (current !== 'Todas' && !regions.includes(current)) {
+    state.region = 'Todas';
+    sel.value = 'Todas';
+  }
+}
+
+function populateManualPresets() {
+  const sel = document.getElementById('manPreset');
+  sel.innerHTML = `<option value="">— Escolher atalho rápido (opcional) —</option>` +
+    state.manualPresets.map((p, idx) => `<option value="${idx}">${escapeHtml(p.label)}</option>`).join('');
+}
+
+document.getElementById('selRegion').addEventListener('change', (e) => {
+  state.region = e.target.value;
+  render();
+});
+
+document.getElementById('manPreset').addEventListener('change', (e) => {
+  const idx = Number(e.target.value);
+  const p = state.manualPresets[idx];
+  if (!p) return;
+  const form = document.getElementById('manualForm');
+  form.elements.category.value = p.category;
+  form.elements.region.value = p.region;
+  form.elements.league.value = p.league;
+  document.getElementById('manDrawWrap').style.display = p.category === 'Ténis' ? 'none' : 'flex';
+});
+
+
+// Registo seguro de Service Worker (PWA instalável apenas em HTTP/HTTPS fora de iframe)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && window.self === window.top) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+
+// =========================================================================
+// Importador em Massa (Futsal / Colar Jornada / Ficheiro .ics)
+// =========================================================================
+function parseBulkLines(rawText) {
+  const cat = document.getElementById('bulkCat').value;
+  const region = document.getElementById('bulkRegion').value.trim() || 'Portugal';
+  const league = document.getElementById('bulkLeague').value.trim() || 'Liga Placard';
+  const bookmaker = document.getElementById('bulkBookie').value.trim() || 'Betclic PT';
+  const year = new Date().getFullYear();
+  const parsed = [];
+
+  // Detetar ficheiro .ics (iCalendar)
+  if (/BEGIN:VEVENT/i.test(rawText)) {
+    const blocks = rawText.split(/BEGIN:VEVENT/i).slice(1);
+    for (const blk of blocks) {
+      const sumM = /SUMMARY[^:]*:([^\r\n]+)/i.exec(blk);
+      const dtM = /DTSTART[^:]*:(\d{8}(?:T\d{6}Z?)?)/i.exec(blk);
+      if (!sumM) continue;
+      const summary = sumM[1].trim();
+      const parts = summary.split(/\s+(?:vs\.?|v|-|–|x)\s+/i);
+      if (parts.length < 2) continue;
+      let isoDate = new Date(Date.now() + 3600000).toISOString();
+      if (dtM) {
+        const d = dtM[1];
+        const y = d.slice(0,4), mo = d.slice(4,6), da = d.slice(6,8);
+        const hr = d.length >= 13 ? d.slice(9,11) : '20';
+        const mi = d.length >= 13 ? d.slice(11,13) : '00';
+        isoDate = `${y}-${mo}-${da}T${hr}:${mi}:00${d.endsWith('Z') ? 'Z' : ''}`;
+      }
+      parsed.push({ category: cat, region, league, bookmaker, date: isoDate, home: parts[0].trim(), away: parts[1].trim() });
+    }
+    return parsed;
+  }
+
+  // Texto simples: 1 jogo por linha
+  const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  for (const line of lines) {
+    const [leftPart, oddsPart] = line.split('|').map(s => (s || '').trim());
+    let work = leftPart;
+    let isoDate = new Date(Date.now() + 2 * 3600000).toISOString();
+
+    // Extrair data opcional no início (DD/MM HH:MM ou DD/MM/YYYY HH:MM ou YYYY-MM-DD HH:MM)
+    const dm = /^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2}))?\s+(.+)$/.exec(work);
+    if (dm) {
+      const da = dm[1].padStart(2, '0');
+      const mo = dm[2].padStart(2, '0');
+      const yr = dm[3] ? (dm[3].length === 2 ? `20${dm[3]}` : dm[3]) : String(year);
+      const hr = (dm[4] || '20').padStart(2, '0');
+      const mi = (dm[5] || '00').padStart(2, '0');
+      isoDate = new Date(`${yr}-${mo}-${da}T${hr}:${mi}:00`).toISOString();
+      work = dm[6].trim();
+    }
+
+    const teams = work.split(/\s+(?:vs\.?|v|-|–|x)\s+/i);
+    if (teams.length < 2) continue;
+
+    const item = { category: cat, region, league, bookmaker, date: isoDate, home: teams[0].trim(), away: teams[1].trim() };
+    if (oddsPart) {
+      const nums = oddsPart.replace(/,/g, '.').split(/\s+/).map(Number).filter(n => Number.isFinite(n) && n > 1.01);
+      if (cat === 'Ténis' && nums.length >= 2) {
+        item.oddHome = nums[0]; item.oddAway = nums[1];
+      } else if (nums.length >= 3) {
+        item.oddHome = nums[0]; item.oddDraw = nums[1]; item.oddAway = nums[2];
+      }
+    }
+    parsed.push(item);
+  }
+  return parsed;
+}
+
+function updateBulkPreview() {
+  const list = parseBulkLines(document.getElementById('bulkText').value);
+  const box = document.getElementById('bulkPreviewBox');
+  if (!list.length) {
+    box.innerHTML = 'Pré-visualização: escreve ou cola jogos acima para validar antes de guardar.';
+    return;
+  }
+  box.innerHTML = `<strong style="color:#6ee7b7">✓ ${list.length} jogo(s) detetado(s):</strong> ` +
+    list.slice(0, 5).map(m => `${escapeHtml(m.home)} vs ${escapeHtml(m.away)}${m.oddHome ? ` (${m.oddHome}/${m.oddDraw || ''}/${m.oddAway})` : ''}`).join(' · ') +
+    (list.length > 5 ? ` ... (+${list.length - 5})` : '');
+}
+
+document.getElementById('btnBulkImport').addEventListener('click', () => {
+  const sel = document.getElementById('bulkPreset');
+  sel.innerHTML = `<option value="">— Escolher atalho rápido (Futsal / PT) —</option>` +
+    state.manualPresets.map((p, idx) => `<option value="${idx}">${escapeHtml(p.label)}</option>`).join('');
+  openModal('bulkModalOverlay');
+});
+
+document.getElementById('bulkPreset').addEventListener('change', (e) => {
+  const p = state.manualPresets[Number(e.target.value)];
+  if (!p) return;
+  document.getElementById('bulkCat').value = p.category;
+  document.getElementById('bulkRegion').value = p.region;
+  document.getElementById('bulkLeague').value = p.league;
+  updateBulkPreview();
+});
+
+document.getElementById('bulkText').addEventListener('input', updateBulkPreview);
+document.getElementById('bulkCat').addEventListener('change', updateBulkPreview);
+document.getElementById('bulkIcsFile').addEventListener('change', (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('bulkText').value = String(reader.result || '');
+    updateBulkPreview();
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('btnConfirmBulk').addEventListener('click', async () => {
+  const list = parseBulkLines(document.getElementById('bulkText').value);
+  if (!list.length) {
+    showToast('Nenhum jogo reconhecido. Usa "Equipa A vs Equipa B" (1 por linha).');
+    return;
+  }
+  if (!state.nodeConnected) {
+    // Fallback offline: adiciona em memória nesta sessão
+    const evaled = list.map((item, i) => evaluateMatchClientSide({
+      id: `local_bulk_${Date.now()}_${i}`, dataOrigin: 'REAL_MANUAL', sourceName: `Real (Manual · ${item.bookmaker})`,
+      ...item,
+      odds: item.oddHome ? { [item.bookmaker]: item.category === 'Ténis' ? { home: item.oddHome, away: item.oddAway } : { home: item.oddHome, draw: item.oddDraw, away: item.oddAway } } : {},
+      stats: {}, context: {}, news: [],
+      provenance: { fixture: 'REAL', stats: 'TESTE', odds: item.oddHome ? 'REAL' : 'TESTE', news: 'REAL' }
+    }));
+    state.realMatches = [...state.realMatches, ...evaled];
+    closeModal('bulkModalOverlay');
+    populateRegionFilter();
+    updateHeaderAndSummary();
+    render();
+    showToast(`✅ ${evaled.length} jogos importados nesta sessão (liga o Node para guardar no disco).`);
+    return;
+  }
+  const res = await fetch('/api/manual-import', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ matches: list })
+  });
+  if (res.ok) {
+    const out = await res.json();
+    closeModal('bulkModalOverlay');
+    document.getElementById('bulkText').value = '';
+    updateBulkPreview();
+    showToast(`✅ ${out.imported} jogos reais importados e guardados no disco!`);
+    await fetchFromNode(false);
+  } else {
+    showToast('Erro ao importar jogos.');
+  }
+});
+
+document.getElementById('btnSaveCloudUrl').addEventListener('click', async () => {
+  const val = document.getElementById('txtCloudUrl').value.trim();
+  state.cloudUrl = val;
+  try { localStorage.setItem('apex_cloud_url', val); } catch {}
+  if (!val) {
+    showToast('URL de Nuvem limpo.');
+    return;
+  }
+  closeModal('settingsOverlay');
+  const ok = await loadFromCloudUrl(val);
+  if (!ok) showToast('⚠️ Não foi possível ler esse URL JSON (verifica se o repositório é público).');
+});
+
+document.getElementById('btnForceFullSync').addEventListener('click', () => {
+  closeModal('settingsOverlay');
+  fetchFromNode(true, true);
+});
+
+document.getElementById('bulkModalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'bulkModalOverlay') closeModal('bulkModalOverlay');
+});
+
+// Arranque: cria DEMO de reserva e liga automaticamente ao servidor Node
+(async function boot() {
+  try {
+    const savedAuto = localStorage.getItem('apex_autoload');
+    if (savedAuto !== null) document.getElementById('chkAutoLoad').checked = savedAuto === '1';
+    const savedCloud = localStorage.getItem('apex_cloud_url') || '';
+    state.cloudUrl = savedCloud;
+    document.getElementById('txtCloudUrl').value = savedCloud;
+  } catch {}
+  state.demoMatches = buildDemoMatches();
+  populateManualPresets();
+  populateRegionFilter();
+  const connected = await fetchFromNode(false);
+  const autoLoad = document.getElementById('chkAutoLoad').checked;
+  const isStale = !state.syncedAt || (Date.now() - Date.parse(state.syncedAt)) > 2 * 3600 * 1000;
+  // Se o servidor Node está ligado e a cache está vazia ou tem mais de 2h, carrega hoje + futuros automaticamente!
+  if (connected && autoLoad && (state.realMatches.length === 0 || isStale)) {
+    await fetchFromNode(true);
+  }
+})();
+</script>
+</body>
+</html>

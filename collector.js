@@ -1,0 +1,1272 @@
+/**
+ * collector.js (v4.3)
+ * Liga TODAS as APIs desportivas gratuitas disponíveis:
+ *
+ * [SEM CHAVE — ATIVAS DE IMEDIATO]
+ *  1) ESPN Public Scoreboard API (88 ligas/taças: Futebol, Soccer, ATP, WTA) + Smart Skip
+ *  2) ClubElo (api.clubelo.com, cache 24h): Elo real de clubes europeus
+ *  3) OpenLigaDB (api.openligadb.de, cache 24h): tabelas reais Bundesliga & 2. Bundesliga
+ *  4) Open Tennis Data (GitHub JeffSackmann ATP & WTA, cache 7d): Elo real por piso + forma real
+ *  5) TheSportsDB Free API (chave pública "3"): eventos reais complementares
+ *  6) 8 Feeds RSS PT/EN (cache 3h + ETag/304): Bot 3 notícias reais
+ *
+ * [COM CHAVE GRATUITA OPCIONAL — .env ou GitHub Secrets]
+ *  7) API-Sports / API-Football (100 req/dia): 1 pedido/dia = futebol mundial todo
+ *  8) football-data.org v4 (cache 24h tabelas): classificações oficiais europeias
+ *  9) The Odds API v4 (janela quente 48h): odds reais multi-corretora europeias
+ */
+
+const fs = require('fs');
+const path = require('path');
+const {
+  ESPN_LEAGUES,
+  RSS_FEEDS,
+  canonicalizeName,
+  makeMatchKey,
+  teamsMatch,
+  classifyHeadline,
+  stripAccents
+} = require('./canonical');
+
+const DATA_DIR = path.join(__dirname, 'data');
+const PUBLIC_DATA_DIR = path.join(__dirname, 'public', 'data');
+const REAL_CACHE_PATH = path.join(DATA_DIR, 'real-matches.json');
+const PUBLIC_REAL_CACHE_PATH = path.join(PUBLIC_DATA_DIR, 'real-matches.json');
+const MANUAL_CACHE_PATH = path.join(DATA_DIR, 'manual-matches.json');
+const HEALTH_PATH = path.join(DATA_DIR, 'league-health.json');
+const CLUBELO_CACHE_PATH = path.join(DATA_DIR, 'clubelo-cache.json');
+const STANDINGS_CACHE_PATH = path.join(DATA_DIR, 'standings-cache.json');
+const OPENLIGA_CACHE_PATH = path.join(DATA_DIR, 'openliga-cache.json');
+const TENNIS_ELO_CACHE_PATH = path.join(DATA_DIR, 'tennis-elo-cache.json');
+const RSS_CACHE_PATH = path.join(DATA_DIR, 'rss-cache.json');
+
+const AMERICAS_COUNTRIES = new Set([
+  'USA', 'Canada', 'Mexico', 'Brazil', 'Argentina', 'Colombia', 'Chile',
+  'Uruguay', 'Ecuador', 'Peru', 'Paraguay', 'Bolivia', 'Venezuela', 'Costa Rica'
+]);
+
+function loadEnv() {
+  const envPath = path.join(__dirname, '.env');
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eq = trimmed.indexOf('=');
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq).trim();
+    const val = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+    if (key && !(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+}
+
+function readJsonFile(p, fallback) {
+  if (!fs.existsSync(p)) return fallback;
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; }
+}
+
+function writeJsonFile(p, obj) {
+  const dir = path.dirname(p);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(p, JSON.stringify(obj, null, 2), 'utf8');
+}
+
+function fmtYYYYMMDD(date) {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}${m}${d}`;
+}
+
+function fmtISODate(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function americanToDecimal(ml) {
+  const n = Number(ml);
+  if (!Number.isFinite(n) || n === 0) return null;
+  if (n > 0) return +(1 + n / 100).toFixed(2);
+  return +(1 + 100 / Math.abs(n)).toFixed(2);
+}
+
+async function fetchJsonSafe(url, headers = {}, timeoutMs = 8000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'ApexStats/4.3 (Real Sports Collector)', ...headers },
+      signal: ctrl.signal
+    });
+    if (res.status === 304) return { ok: true, status: 304, headers: res.headers, data: null };
+    if (!res.ok) return { ok: false, status: res.status, headers: res.headers, error: `HTTP ${res.status}` };
+    const data = await res.json();
+    return { ok: true, status: res.status, headers: res.headers, data };
+  } catch (err) {
+    return { ok: false, status: 0, headers: null, error: err.message || 'Erro de rede' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchTextSafe(url, headers = {}, timeoutMs = 8000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'ApexStats/4.3 Collector', ...headers },
+      signal: ctrl.signal
+    });
+    if (res.status === 304) return { ok: true, status: 304, headers: res.headers, text: null };
+    if (!res.ok) return { ok: false, status: res.status, headers: res.headers, error: `HTTP ${res.status}` };
+    const text = await res.text();
+    return { ok: true, status: res.status, headers: res.headers, text };
+  } catch (err) {
+    return { ok: false, status: 0, headers: null, error: err.message || 'Timeout' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function mapPool(items, concurrency, fn) {
+  if (!items.length) return [];
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const i = idx++;
+      results[i] = await fn(items[i], i);
+    }
+  }
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
+}
+
+function parseRecordToStats(recordSummary) {
+  const parts = String(recordSummary || '').split('-').map(Number);
+  if (parts.length < 2 || parts.some(n => !Number.isFinite(n))) return null;
+  const w = parts[0] || 0;
+  const d = parts.length === 3 ? (parts[1] || 0) : 0;
+  const l = parts.length === 3 ? (parts[2] || 0) : (parts[1] || 0);
+  const played = w + d + l;
+  if (played === 0) return null;
+  const winRate = w / played;
+  const lossRate = l / played;
+  return {
+    played, w, d, l,
+    xgApprox: +(0.95 + winRate * 1.45).toFixed(2),
+    xgaApprox: +(0.75 + lossRate * 1.35).toFixed(2),
+    eloApprox: Math.round(1500 + (winRate - lossRate) * 260)
+  };
+}
+
+function mergeMatchLists(base, incoming) {
+  const result = [...base];
+  for (const m of incoming) {
+    const dup = result.find(x =>
+      x.id === m.id ||
+      (x.category === m.category &&
+       Math.abs(Date.parse(x.date) - Date.parse(m.date)) <= 36 * 3600 * 1000 &&
+       teamsMatch(x.home, m.home) &&
+       teamsMatch(x.away, m.away))
+    );
+    if (!dup) {
+      result.push(m);
+    } else {
+      if (Object.keys(m.odds || {}).length > 0) {
+        dup.odds = { ...(dup.odds || {}), ...m.odds };
+        if (m.provenance?.odds === 'REAL') {
+          dup.provenance.odds = 'REAL';
+          dup.provenance.oddsNote = m.provenance.oddsNote;
+        }
+      }
+      if (m.fdCode && !dup.fdCode) dup.fdCode = m.fdCode;
+      if (m.oddsSportKey && !dup.oddsSportKey) dup.oddsSportKey = m.oddsSportKey;
+    }
+  }
+  return result;
+}
+
+// 1. ESPN Collector (GRÁTIS, SEM CHAVE)
+async function fetchEspnLeagueRange(cfg, rangeParam) {
+  const url = `https://site.api.espn.com/apis/site/v2/sports/${cfg.path}/scoreboard?dates=${rangeParam}&limit=200`;
+  const res = await fetchJsonSafe(url, {}, 7500);
+  if (!res.ok || !res.data) {
+    return { cfg, matches: [], status: res.status === 404 ? 'unavailable' : 'error', error: res.error };
+  }
+
+  const events = Array.isArray(res.data.events) ? res.data.events : [];
+  const leagueMatches = [];
+
+  for (const ev of events) {
+    const compList = [];
+    if (Array.isArray(ev.groupings)) {
+      for (const g of ev.groupings) {
+        if (Array.isArray(g.competitions)) compList.push(...g.competitions);
+      }
+    }
+    if (Array.isArray(ev.competitions)) compList.push(...ev.competitions);
+
+    for (const comp of compList) {
+      const state = comp?.status?.type?.state || ev?.status?.type?.state || 'pre';
+      if (state === 'post') continue;
+
+      const competitors = Array.isArray(comp.competitors) ? comp.competitors : [];
+      if (competitors.length < 2) continue;
+
+      let homeComp, awayComp;
+      if (cfg.category === 'Ténis') {
+        homeComp = competitors[0];
+        awayComp = competitors[1];
+      } else {
+        homeComp = competitors.find(c => c.homeAway === 'home') || competitors[0];
+        awayComp = competitors.find(c => c.homeAway === 'away') || competitors[1];
+      }
+
+      const homeName = homeComp?.team?.displayName || homeComp?.athlete?.displayName || '';
+      const awayName = awayComp?.team?.displayName || awayComp?.athlete?.displayName || '';
+      if (!homeName || !awayName || homeName === 'TBD' || awayName === 'TBD') continue;
+
+      const isoDate = comp.date || ev.date || new Date().toISOString();
+      const recHome = homeComp?.records?.[0]?.summary || '';
+      const recAway = awayComp?.records?.[0]?.summary || '';
+      const stH = parseRecordToStats(recHome);
+      const stA = parseRecordToStats(recAway);
+
+      const oddsObj = {};
+      let hasRealOdds = false;
+      if (Array.isArray(comp.odds) && comp.odds.length > 0) {
+        for (const od of comp.odds) {
+          const provName = od?.provider?.name || 'ESPN Bet';
+          const hDec = americanToDecimal(od?.homeTeamOdds?.moneyLine);
+          const aDec = americanToDecimal(od?.awayTeamOdds?.moneyLine);
+          const dDec = americanToDecimal(od?.drawOdds?.moneyLine);
+          if (cfg.category === 'Ténis' && hDec && aDec) {
+            oddsObj[provName] = { home: hDec, away: aDec };
+            hasRealOdds = true;
+          } else if (cfg.category !== 'Ténis' && hDec && aDec && dDec) {
+            oddsObj[provName] = { home: hDec, draw: dDec, away: aDec };
+            hasRealOdds = true;
+          }
+        }
+      }
+
+      const isGrandSlam = /australian open|roland garros|french open|wimbledon|us open/i.test(ev.name || '');
+
+      leagueMatches.push({
+        id: `espn_${cfg.path.replace('/', '_')}_${comp.id || ev.id}`,
+        matchKey: makeMatchKey(cfg.category, homeName, awayName, isoDate),
+        dataOrigin: 'REAL_API',
+        sourceName: 'ESPN API',
+        category: cfg.category,
+        region: cfg.region,
+        league: cfg.category === 'Ténis' ? (ev.name || cfg.league) : cfg.league,
+        oddsSportKey: cfg.oddsKey,
+        fdCode: cfg.fdCode,
+        priority: cfg.priority || 3,
+        date: isoDate,
+        status: state === 'in' ? 'LIVE' : 'SCHEDULED',
+        statusDetail: comp?.status?.type?.shortDetail || 'Agendado',
+        venue: comp?.venue?.fullName || ev?.venue?.fullName || '',
+        home: homeName,
+        away: awayName,
+        surface: cfg.category === 'Ténis' ? (/clay|roland/i.test(ev.name || '') ? 'Terra Batida' : /grass|wimbledon/i.test(ev.name || '') ? 'Relva' : 'Piso Rápido') : null,
+        format: cfg.category === 'Ténis' ? (isGrandSlam && cfg.path === 'tennis/atp' ? 'Bo5' : 'Bo3') : null,
+        records: { home: recHome || null, away: recAway || null },
+        stats: cfg.category === 'Ténis'
+          ? {
+              eloHome: stH ? stH.eloApprox : 1620,
+              eloAway: stA ? stA.eloApprox : 1600,
+              surfaceBonusHome: 0,
+              surfaceBonusAway: 0
+            }
+          : {
+              xgHome: stH ? stH.xgApprox : 1.40,
+              xgaHome: stH ? stH.xgaApprox : 1.25,
+              xgAway: stA ? stA.xgApprox : 1.25,
+              xgaAway: stA ? stA.xgaApprox : 1.35,
+              playedHome: stH ? stH.played : 0,
+              playedAway: stA ? stA.played : 0
+            },
+        context: {
+          formHome: homeComp?.form || '',
+          formAway: awayComp?.form || '',
+          absencesHome: 0,
+          absencesAway: 0,
+          restDaysHome: 4,
+          restDaysAway: 4
+        },
+        odds: oddsObj,
+        news: [],
+        h2h: [],
+        rosters: { home: [], away: [] },
+        resilienceHome: 3,
+        resilienceAway: 3,
+        provenance: {
+          fixture: 'REAL',
+          stats: (stH && stA) ? 'REAL' : 'TESTE',
+          statsNote: (stH && stA) ? `Registo época real (${recHome} vs ${recAway})` : 'Base estimada (TESTE — a enriquecer)',
+          odds: hasRealOdds ? 'REAL' : 'TESTE',
+          oddsNote: hasRealOdds ? 'Odds reais (ESPN)' : 'Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente',
+          roster: 'TESTE',
+          h2h: 'TESTE',
+          news: 'TESTE'
+        }
+      });
+    }
+  }
+
+  return { cfg, matches: leagueMatches, status: 'ok', error: null };
+}
+
+function shouldSmartSkip(cfg, healthMap, forceFull, skipDays) {
+  if (forceFull) return false;
+  if (cfg.priority === 1 && cfg.category === 'Ténis') return false;
+  const h = healthMap[cfg.path];
+  if (!h) return false;
+  const ageDays = (Date.now() - Date.parse(h.lastChecked || 0)) / 86400000;
+  if (!Number.isFinite(ageDays) || ageDays >= skipDays) return false;
+  if (h.lastStatus === 'unavailable' || (h.lastCount === 0 && (h.lastDaysChecked || 0) >= 7)) {
+    return true;
+  }
+  return false;
+}
+
+// 2. ClubElo (GRÁTIS, SEM CHAVE, cache 24h)
+async function loadClubEloMap(logs) {
+  const todayStr = fmtISODate(new Date());
+  const cached = readJsonFile(CLUBELO_CACHE_PATH, null);
+  if (cached && cached.date === todayStr && cached.ratings && Object.keys(cached.ratings).length > 50) {
+    logs.push(`[ClubElo] Cache 24h ativa (${Object.keys(cached.ratings).length} clubes europeus reais · 0 pedidos).`);
+    return cached.ratings;
+  }
+
+  const url = `http://api.clubelo.com/${todayStr}`;
+  const res = await fetchTextSafe(url, {}, 9000);
+  if (!res.ok || !res.text || !res.text.includes('Club,Country')) {
+    if (cached && cached.ratings) {
+      logs.push(`[ClubElo] Indisponível agora (${res.error}); a usar cache anterior (${cached.date}).`);
+      return cached.ratings;
+    }
+    logs.push(`[ClubElo] Indisponível (${res.error}).`);
+    return {};
+  }
+
+  const ratings = {};
+  const lines = res.text.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(',');
+    if (cols.length < 5) continue;
+    const clubName = cols[1]?.trim();
+    const eloVal = Number(cols[4]);
+    if (clubName && Number.isFinite(eloVal)) {
+      const canon = canonicalizeName(clubName);
+      if (canon) ratings[canon] = Math.round(eloVal);
+    }
+  }
+
+  writeJsonFile(CLUBELO_CACHE_PATH, { date: todayStr, count: Object.keys(ratings).length, ratings });
+  logs.push(`[ClubElo] Descarregado hoje (grátis/sem chave): ${Object.keys(ratings).length} clubes com Elo real.`);
+  return ratings;
+}
+
+function enrichWithClubElo(matches, clubEloMap, logs) {
+  const keys = Object.keys(clubEloMap);
+  if (!keys.length) return matches;
+  let enriched = 0;
+
+  const findElo = (teamName) => {
+    const c = canonicalizeName(teamName);
+    if (!c) return null;
+    if (clubEloMap[c]) return clubEloMap[c];
+    if (c.length >= 5) {
+      const hit = keys.find(k => k.length >= 5 && (k.includes(c) || c.includes(k)));
+      if (hit) return clubEloMap[hit];
+    }
+    return null;
+  };
+
+  for (const m of matches) {
+    if (m.category !== 'Futebol' && m.category !== 'Soccer') continue;
+    const eH = findElo(m.home);
+    const eA = findElo(m.away);
+    if (eH && eA) {
+      m.stats = { ...(m.stats || {}), clubEloHome: eH, clubEloAway: eA };
+      if (m.provenance.stats !== 'REAL') {
+        m.provenance.stats = 'REAL';
+        m.provenance.statsNote = `ClubElo real (${eH} vs ${eA})`;
+      } else if (!String(m.provenance.statsNote || '').includes('ClubElo')) {
+        m.provenance.statsNote = `${m.provenance.statsNote} + ClubElo (${eH} vs ${eA})`;
+      }
+      enriched++;
+    }
+  }
+
+  if (logs) logs.push(`[ClubElo] Elo real aplicado a ${enriched} jogo(s) de Futebol.`);
+  return matches;
+}
+
+// 3. OpenLigaDB (GRÁTIS, SEM CHAVE, cache 24h)
+async function enrichWithOpenLigaDB(matches, logs) {
+  const hasGerman = matches.some(m => m.region === 'Alemanha' && m.league.includes('Bundesliga'));
+  if (!hasGerman) return { matches, active: true };
+
+  const cache = readJsonFile(OPENLIGA_CACHE_PATH, {});
+  const seasonYear = new Date().getUTCMonth() >= 6 ? new Date().getUTCFullYear() : new Date().getUTCFullYear() - 1;
+  const leagues = [
+    { key: 'bl1', matchLeague: 'Bundesliga' },
+    { key: 'bl2', matchLeague: '2. Bundesliga' }
+  ];
+
+  let enriched = 0;
+  let fetched = 0;
+
+  for (const lg of leagues) {
+    let table = null;
+    const entry = cache[lg.key];
+    if (entry && (Date.now() - Date.parse(entry.savedAt || 0)) < 24 * 3600 * 1000 && Array.isArray(entry.table)) {
+      table = entry.table;
+    } else {
+      const res = await fetchJsonSafe(`https://api.openligadb.de/getbltable/${lg.key}/${seasonYear}`, {}, 7000);
+      if (res.ok && Array.isArray(res.data) && res.data.length > 5) {
+        table = res.data;
+        cache[lg.key] = { savedAt: new Date().toISOString(), table };
+        fetched++;
+      }
+    }
+    if (!table) continue;
+
+    for (const m of matches) {
+      if (m.region !== 'Alemanha') continue;
+      if (lg.key === 'bl1' && m.league !== 'Bundesliga') continue;
+      if (lg.key === 'bl2' && m.league !== '2. Bundesliga') continue;
+
+      const rowH = table.find(r => teamsMatch(r.teamName, m.home) || teamsMatch(r.shortName, m.home));
+      const rowA = table.find(r => teamsMatch(r.teamName, m.away) || teamsMatch(r.shortName, m.away));
+      if (rowH && rowA && rowH.matches > 0 && rowA.matches > 0) {
+        m.stats = {
+          ...(m.stats || {}),
+          xgHome: +(rowH.goals / rowH.matches).toFixed(2),
+          xgaHome: +(rowH.opponentGoals / rowH.matches).toFixed(2),
+          xgAway: +(rowA.goals / rowA.matches).toFixed(2),
+          xgaAway: +(rowA.opponentGoals / rowA.matches).toFixed(2),
+          playedHome: rowH.matches,
+          playedAway: rowA.matches,
+          ptsHome: rowH.points,
+          ptsAway: rowA.points
+        };
+        m.records = {
+          home: `${rowH.points} pts (${rowH.won}V-${rowH.draw}E-${rowH.lost}D)`,
+          away: `${rowA.points} pts (${rowA.won}V-${rowA.draw}E-${rowA.lost}D)`
+        };
+        m.provenance.stats = 'REAL';
+        m.provenance.statsNote = `OpenLigaDB tabela real (${lg.key.toUpperCase()} ${seasonYear})`;
+        enriched++;
+      }
+    }
+  }
+
+  if (fetched > 0) writeJsonFile(OPENLIGA_CACHE_PATH, cache);
+  logs.push(`[OpenLigaDB] Grátis/sem chave: ${enriched} jogo(s) alemães enriquecidos com tabela real.`);
+  return { matches, active: true };
+}
+
+// 4. Open Tennis Data — JeffSackmann GitHub ATP & WTA (GRÁTIS, SEM CHAVE, cache 7d)
+async function loadTennisEloRatings(logs) {
+  const cached = readJsonFile(TENNIS_ELO_CACHE_PATH, null);
+  if (cached && (Date.now() - Date.parse(cached.savedAt || 0)) < 7 * 86400 * 1000 && cached.players && Object.keys(cached.players).length > 50) {
+    logs.push(`[Open Tennis ATP/WTA] Cache semanal ativa (${Object.keys(cached.players).length} tenistas com Elo por piso · 0 pedidos).`);
+    return cached.players;
+  }
+
+  const yr = new Date().getUTCFullYear();
+  const candidateUrls = [
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_atp/master/atp_matches_${yr}.csv`,
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_atp/master/atp_matches_${yr - 1}.csv`,
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_wta/master/wta_matches_${yr}.csv`,
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_wta/master/wta_matches_${yr - 1}.csv`
+  ];
+
+  const players = {};
+  const ensure = (name) => {
+    const k = stripAccents(name);
+    if (!k) return null;
+    if (!players[k]) {
+      players[k] = { elo: 1550, surf: { Hard: 1550, Clay: 1550, Grass: 1550 }, form: '', matches: 0 };
+    }
+    return players[k];
+  };
+
+  let csvsLoaded = 0;
+  let totalRows = 0;
+
+  await Promise.all(candidateUrls.map(async (url) => {
+    const res = await fetchTextSafe(url, {}, 9000);
+    if (!res.ok || !res.text || !res.text.includes('winner_name')) return;
+    csvsLoaded++;
+    const lines = res.text.split(/\r?\n/);
+    const header = lines[0].split(',');
+    const iSurf = header.indexOf('surface');
+    const iWin = header.indexOf('winner_name');
+    const iLos = header.indexOf('loser_name');
+    const iScore = header.indexOf('score');
+    if (iWin === -1 || iLos === -1) return;
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(',');
+      if (cols.length <= Math.max(iWin, iLos)) continue;
+      const score = iScore >= 0 ? (cols[iScore] || '') : '';
+      if (/W\/O|DEF|RET/i.test(score)) continue;
+      const pW = ensure(cols[iWin]);
+      const pL = ensure(cols[iLos]);
+      if (!pW || !pL) continue;
+
+      const rawSurf = (cols[iSurf] || 'Hard').trim();
+      const surf = /clay/i.test(rawSurf) ? 'Clay' : /grass/i.test(rawSurf) ? 'Grass' : 'Hard';
+
+      const expW = 1 / (1 + Math.pow(10, (pL.elo - pW.elo) / 400));
+      pW.elo += 28 * (1 - expW);
+      pL.elo -= 28 * (1 - expW);
+
+      const expS = 1 / (1 + Math.pow(10, (pL.surf[surf] - pW.surf[surf]) / 400));
+      pW.surf[surf] += 24 * (1 - expS);
+      pL.surf[surf] -= 24 * (1 - expS);
+
+      pW.form = (pW.form + 'W').slice(-5);
+      pL.form = (pL.form + 'L').slice(-5);
+      pW.matches++;
+      pL.matches++;
+      totalRows++;
+    }
+  }));
+
+  for (const p of Object.values(players)) {
+    p.elo = Math.round(p.elo);
+    p.surf.Hard = Math.round(p.surf.Hard);
+    p.surf.Clay = Math.round(p.surf.Clay);
+    p.surf.Grass = Math.round(p.surf.Grass);
+  }
+
+  if (Object.keys(players).length > 50) {
+    writeJsonFile(TENNIS_ELO_CACHE_PATH, { savedAt: new Date().toISOString(), count: Object.keys(players).length, players });
+    logs.push(`[Open Tennis ATP/WTA] ${csvsLoaded} CSV(s) públicos (${totalRows} encontros reais) → ${Object.keys(players).length} tenistas com Elo por piso.`);
+  } else {
+    logs.push('[Open Tennis ATP/WTA] CSVs públicos indisponíveis nesta tentativa.');
+  }
+  return players;
+}
+
+function enrichWithTennisElo(matches, playersMap, logs) {
+  const keys = Object.keys(playersMap);
+  if (!keys.length) return matches;
+  let enriched = 0;
+
+  const findPlayer = (name) => {
+    const n = stripAccents(name);
+    if (!n) return null;
+    if (playersMap[n]) return playersMap[n];
+    const parts = n.split(' ').filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last && last.length >= 4) {
+      const firstChar = parts[0]?.[0] || '';
+      const hit = keys.find(k => k.endsWith(' ' + last) && (!firstChar || k.startsWith(firstChar)));
+      if (hit) return playersMap[hit];
+    }
+    return null;
+  };
+
+  for (const m of matches) {
+    if (m.category !== 'Ténis') continue;
+    const pH = findPlayer(m.home);
+    const pA = findPlayer(m.away);
+    if (pH && pA) {
+      const sKey = /terra|clay/i.test(m.surface || '') ? 'Clay' : /relva|grass/i.test(m.surface || '') ? 'Grass' : 'Hard';
+      m.stats = {
+        eloHome: pH.elo,
+        eloAway: pA.elo,
+        surfaceBonusHome: Math.round((pH.surf[sKey] - pH.elo) * 0.65),
+        surfaceBonusAway: Math.round((pA.surf[sKey] - pA.elo) * 0.65)
+      };
+      if (pH.form) m.context.formHome = pH.form;
+      if (pA.form) m.context.formAway = pA.form;
+      m.provenance.stats = 'REAL';
+      m.provenance.statsNote = `Open Tennis ATP/WTA Elo real (${pH.elo} vs ${pA.elo} · piso ${sKey})`;
+      enriched++;
+    }
+  }
+
+  if (logs && enriched > 0) logs.push(`[Open Tennis ATP/WTA] Elo por piso e forma real aplicados a ${enriched} encontro(s).`);
+  return matches;
+}
+
+// 5. TheSportsDB Free Public API (chave pública "3", GRÁTIS, SEM REGISTO)
+async function collectFromTheSportsDB(logs) {
+  const leagueIds = [
+    { id: '4344', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal Betclic' },
+    { id: '4628', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal 2 Meu Super' },
+    { id: '4329', category: 'Futebol', region: 'Inglaterra', league: 'EFL Championship' },
+    { id: '4335', category: 'Futebol', region: 'Espanha', league: 'LaLiga' }
+  ];
+
+  const collected = [];
+  const nowMs = Date.now();
+  const maxMs = nowMs + 14 * 86400000;
+
+  await mapPool(leagueIds, 4, async (cfg) => {
+    const url = `https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=${cfg.id}`;
+    const res = await fetchJsonSafe(url, {}, 7000);
+    if (!res.ok || !Array.isArray(res.data?.events)) return;
+
+    for (const ev of res.data.events) {
+      const home = ev.strHomeTeam;
+      const away = ev.strAwayTeam;
+      if (!home || !away) continue;
+      const rawDt = ev.strTimestamp || `${ev.dateEvent}T${ev.strTime || '15:00:00'}Z`;
+      const ts = Date.parse(rawDt);
+      if (!Number.isFinite(ts) || ts < nowMs - 3 * 3600000 || ts > maxMs) continue;
+
+      collected.push({
+        id: `tsdb_${ev.idEvent}`,
+        matchKey: makeMatchKey(cfg.category, home, away, new Date(ts).toISOString()),
+        dataOrigin: 'REAL_API',
+        sourceName: 'TheSportsDB API',
+        category: cfg.category,
+        region: cfg.region,
+        league: cfg.league,
+        priority: 2,
+        date: new Date(ts).toISOString(),
+        status: 'SCHEDULED',
+        statusDetail: ev.intRound ? `Jornada ${ev.intRound}` : 'Agendado',
+        venue: ev.strVenue || '',
+        home,
+        away,
+        records: { home: null, away: null },
+        stats: { xgHome: 1.40, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
+        context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
+        odds: {},
+        news: [],
+        h2h: [],
+        rosters: { home: [], away: [] },
+        resilienceHome: 3,
+        resilienceAway: 3,
+        provenance: {
+          fixture: 'REAL',
+          stats: 'TESTE',
+          statsNote: 'A aguardar ClubElo / classificação',
+          odds: 'TESTE',
+          oddsNote: 'Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente',
+          roster: 'TESTE',
+          h2h: 'TESTE',
+          news: 'TESTE'
+        }
+      });
+    }
+  });
+
+  logs.push(`[TheSportsDB Free] Chave pública gratuita: ${collected.length} jogo(s) próximos obtidos.`);
+  return collected;
+}
+
+// 6. API-Sports / API-Football (OPCIONAL GRÁTIS: 100 pedidos/dia)
+async function collectFromApiSports(daysAhead, logs) {
+  const apiKey = process.env.API_SPORTS_KEY;
+  if (!apiKey) {
+    logs.push('[API-Sports] Opcional (sem API_SPORTS_KEY — 100 req/dia grátis cobre o mundo todo).');
+    return [];
+  }
+
+  const maxDays = Math.min(Math.max(1, Number(process.env.API_SPORTS_DAYS || 5)), daysAhead + 1);
+  const now = new Date();
+  const dates = Array.from({ length: maxDays }, (_, i) => fmtISODate(new Date(now.getTime() + i * 86400000)));
+  const collected = [];
+  let reqOk = 0;
+
+  await mapPool(dates, 3, async (dateStr) => {
+    const url = `https://v3.football.api-sports.io/fixtures?date=${dateStr}`;
+    const res = await fetchJsonSafe(url, { 'x-apisports-key': apiKey }, 10000);
+    if (!res.ok || !Array.isArray(res.data?.response)) {
+      logs.push(`[API-Sports] ${dateStr}: ${res.error || 'resposta inválida'}`);
+      return;
+    }
+    reqOk++;
+    for (const item of res.data.response) {
+      const st = item?.fixture?.status?.short || 'NS';
+      if (['FT', 'AET', 'PEN', 'CANC', 'PST', 'ABD', 'AWD', 'WO'].includes(st)) continue;
+      const homeName = item?.teams?.home?.name || '';
+      const awayName = item?.teams?.away?.name || '';
+      if (!homeName || !awayName) continue;
+
+      const country = item?.league?.country || 'Internacional';
+      const leagueName = item?.league?.name || 'Liga Mundial';
+      const category = AMERICAS_COUNTRIES.has(country) ? 'Soccer' : 'Futebol';
+      const isoDate = item?.fixture?.date || `${dateStr}T12:00:00Z`;
+      const isLive = ['1H', 'HT', '2H', 'ET', 'BT', 'P', 'LIVE'].includes(st);
+
+      collected.push({
+        id: `apisports_${item.fixture.id}`,
+        matchKey: makeMatchKey(category, homeName, awayName, isoDate),
+        dataOrigin: 'REAL_API',
+        sourceName: 'API-Sports (Global)',
+        category,
+        region: country,
+        league: leagueName,
+        priority: 2,
+        date: isoDate,
+        status: isLive ? 'LIVE' : 'SCHEDULED',
+        statusDetail: item?.fixture?.status?.long || 'Agendado',
+        venue: item?.fixture?.venue?.name || '',
+        home: homeName,
+        away: awayName,
+        records: { home: null, away: null },
+        stats: { xgHome: 1.40, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
+        context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
+        odds: {},
+        news: [],
+        h2h: [],
+        rosters: { home: [], away: [] },
+        resilienceHome: 3,
+        resilienceAway: 3,
+        provenance: {
+          fixture: 'REAL',
+          stats: 'TESTE',
+          statsNote: 'A aguardar ClubElo / classificação',
+          odds: 'TESTE',
+          oddsNote: 'Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente',
+          roster: 'TESTE',
+          h2h: 'TESTE',
+          news: 'TESTE'
+        }
+      });
+    }
+  });
+
+  logs.push(`[API-Sports] ${reqOk}/${dates.length} dia(s) consultados → ${collected.length} jogos mundiais.`);
+  return collected;
+}
+
+// 7. football-data.org v4 (OPCIONAL GRÁTIS — cache 24h tabelas)
+async function enrichWithFootballData(matches, daysAhead, logs) {
+  const apiKey = process.env.FOOTBALL_DATA_API_KEY;
+  if (!apiKey) {
+    logs.push('[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).');
+    return matches;
+  }
+
+  const headers = { 'X-Auth-Token': apiKey };
+  const now = new Date();
+  let added = 0;
+  let enriched = 0;
+
+  for (let offset = 0; offset <= daysAhead; offset += 10) {
+    const startD = new Date(now.getTime() + offset * 86400000);
+    const endD = new Date(now.getTime() + Math.min(daysAhead, offset + 9) * 86400000);
+    const url = `https://api.football-data.org/v4/matches?dateFrom=${fmtISODate(startD)}&dateTo=${fmtISODate(endD)}`;
+    const res = await fetchJsonSafe(url, headers, 10000);
+    if (!res.ok || !res.data) {
+      logs.push(`[football-data.org] Aviso (${fmtISODate(startD)}): ${res.error}`);
+      continue;
+    }
+
+    const list = Array.isArray(res.data.matches) ? res.data.matches : [];
+    for (const fm of list) {
+      if (['FINISHED', 'CANCELLED', 'POSTPONED'].includes(fm.status)) continue;
+      const homeName = fm?.homeTeam?.name || '';
+      const awayName = fm?.awayTeam?.name || '';
+      if (!homeName || !awayName) continue;
+
+      const compName = fm?.competition?.name || 'Liga Europeia';
+      const areaName = fm?.area?.name || 'Europa';
+      const fdCode = fm?.competition?.code || null;
+      const category = fdCode === 'BSA' ? 'Soccer' : 'Futebol';
+      const isoDate = fm.utcDate;
+
+      const existing = matches.find(m =>
+        m.category === category &&
+        Math.abs(Date.parse(m.date) - Date.parse(isoDate)) <= 36 * 3600 * 1000 &&
+        teamsMatch(m.home, homeName) &&
+        teamsMatch(m.away, awayName)
+      );
+
+      if (existing) {
+        existing.fdCode = fdCode || existing.fdCode;
+        existing.sourceName = existing.sourceName.includes('football-data') ? existing.sourceName : `${existing.sourceName} + football-data.org`;
+        enriched++;
+      } else {
+        matches.push({
+          id: `fd_${fm.id}`,
+          matchKey: makeMatchKey(category, homeName, awayName, isoDate),
+          dataOrigin: 'REAL_API',
+          sourceName: 'football-data.org',
+          category,
+          region: areaName,
+          league: compName,
+          fdCode,
+          priority: 1,
+          date: isoDate,
+          status: ['IN_PLAY', 'PAUSED'].includes(fm.status) ? 'LIVE' : 'SCHEDULED',
+          statusDetail: fm.status === 'IN_PLAY' ? 'Em direto' : `Jornada ${fm.matchday || '-'}`,
+          venue: '',
+          home: homeName,
+          away: awayName,
+          records: { home: null, away: null },
+          stats: { xgHome: 1.40, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
+          context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
+          odds: {},
+          news: [],
+          h2h: [],
+          rosters: { home: [], away: [] },
+          resilienceHome: 3,
+          resilienceAway: 3,
+          provenance: {
+            fixture: 'REAL',
+            stats: 'TESTE',
+            statsNote: 'A aguardar classificação real',
+            odds: 'TESTE',
+            oddsNote: 'Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente',
+            roster: 'TESTE',
+            h2h: 'TESTE',
+            news: 'TESTE'
+          }
+        });
+        added++;
+      }
+    }
+  }
+
+  const standingsCache = readJsonFile(STANDINGS_CACHE_PATH, {});
+  const activeCodes = [...new Set(matches.map(m => m.fdCode).filter(Boolean))].slice(0, 8);
+  let fromCache = 0;
+  let fetchedNow = 0;
+
+  for (const code of activeCodes) {
+    let table = null;
+    const entry = standingsCache[code];
+    if (entry && (Date.now() - Date.parse(entry.savedAt || 0)) < 24 * 3600 * 1000 && Array.isArray(entry.table)) {
+      table = entry.table;
+      fromCache++;
+    } else {
+      const res = await fetchJsonSafe(`https://api.football-data.org/v4/competitions/${code}/standings`, headers, 9000);
+      if (res.ok && res.data?.standings?.[0]?.table) {
+        table = res.data.standings[0].table;
+        standingsCache[code] = { savedAt: new Date().toISOString(), table };
+        fetchedNow++;
+      }
+    }
+    if (!table) continue;
+
+    for (const m of matches) {
+      if (m.fdCode !== code) continue;
+      const rowH = table.find(r => teamsMatch(r.team?.name, m.home));
+      const rowA = table.find(r => teamsMatch(r.team?.name, m.away));
+      if (rowH && rowA && rowH.playedGames > 0 && rowA.playedGames > 0) {
+        m.stats = {
+          ...(m.stats || {}),
+          xgHome: +(rowH.goalsFor / rowH.playedGames).toFixed(2),
+          xgaHome: +(rowH.goalsAgainst / rowH.playedGames).toFixed(2),
+          xgAway: +(rowA.goalsFor / rowA.playedGames).toFixed(2),
+          xgaAway: +(rowA.goalsAgainst / rowA.playedGames).toFixed(2),
+          playedHome: rowH.playedGames,
+          playedAway: rowA.playedGames,
+          posHome: rowH.position,
+          posAway: rowA.position,
+          ptsHome: rowH.points,
+          ptsAway: rowA.points
+        };
+        if (rowH.form) m.context.formHome = rowH.form.replace(/,/g, '');
+        if (rowA.form) m.context.formAway = rowA.form.replace(/,/g, '');
+        m.records = {
+          home: `${rowH.position}º (${rowH.points} pts · ${rowH.won}V-${rowH.draw}E-${rowH.lost}D)`,
+          away: `${rowA.position}º (${rowA.points} pts · ${rowA.won}V-${rowA.draw}E-${rowA.lost}D)`
+        };
+        m.provenance.stats = 'REAL';
+        m.provenance.statsNote = `Classificação real football-data.org (${code})`;
+      }
+    }
+  }
+
+  if (fetchedNow > 0) writeJsonFile(STANDINGS_CACHE_PATH, standingsCache);
+  logs.push(`[football-data.org] +${added} novos, ${enriched} enriquecidos · Tabelas: ${fromCache} cache 24h + ${fetchedNow} novas.`);
+  return matches;
+}
+
+// 8. The Odds API v4 (OPCIONAL GRÁTIS: 500/mês — só próximas 48h!)
+async function enrichWithTheOddsApi(matches, logs) {
+  const apiKey = process.env.ODDS_API_KEY;
+  if (!apiKey) {
+    logs.push('[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).');
+    return { matches, quotaRemaining: null };
+  }
+
+  const region = process.env.ODDS_REGION || 'eu';
+  const maxLeagues = Math.max(1, Math.min(50, Number(process.env.ODDS_MAX_LEAGUES || 12)));
+  const horizonHours = Math.max(12, Math.min(336, Number(process.env.ODDS_HORIZON_HOURS || 48)));
+  const cutoffMs = Date.now() + horizonHours * 3600 * 1000;
+
+  const keyPriority = new Map();
+  for (const m of matches) {
+    if (!m.oddsSportKey) continue;
+    const ts = Date.parse(m.date);
+    if (!Number.isFinite(ts) || ts > cutoffMs) continue;
+    const p = m.priority || 3;
+    if (!keyPriority.has(m.oddsSportKey) || p < keyPriority.get(m.oddsSportKey)) {
+      keyPriority.set(m.oddsSportKey, p);
+    }
+  }
+
+  const allHotKeys = [...keyPriority.entries()].sort((a, b) => a[1] - b[1]).map(e => e[0]);
+  const selectedKeys = allHotKeys.slice(0, maxLeagues);
+  let matchedCount = 0;
+  let quotaRemaining = null;
+
+  await mapPool(selectedKeys, 4, async (sk) => {
+    const url = `https://api.the-odds-api.com/v4/sports/${sk}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=${encodeURIComponent(region)}&markets=h2h&oddsFormat=decimal`;
+    const res = await fetchJsonSafe(url, {}, 9000);
+    if (res.headers && res.headers.get('x-requests-remaining')) {
+      quotaRemaining = res.headers.get('x-requests-remaining');
+    }
+    if (!res.ok || !Array.isArray(res.data)) {
+      logs.push(`[The Odds API] ${sk}: ${res.error}`);
+      return;
+    }
+
+    for (const ev of res.data) {
+      const target = matches.find(m =>
+        m.oddsSportKey === sk &&
+        Math.abs(Date.parse(m.date) - Date.parse(ev.commence_time)) <= 36 * 3600 * 1000 &&
+        teamsMatch(m.home, ev.home_team) &&
+        teamsMatch(m.away, ev.away_team)
+      );
+      if (!target) continue;
+
+      const parsedOdds = {};
+      for (const bk of (ev.bookmakers || [])) {
+        const h2h = (bk.markets || []).find(mk => mk.key === 'h2h');
+        if (!h2h || !Array.isArray(h2h.outcomes)) continue;
+        const outH = h2h.outcomes.find(o => teamsMatch(o.name, ev.home_team));
+        const outA = h2h.outcomes.find(o => teamsMatch(o.name, ev.away_team));
+        const outD = h2h.outcomes.find(o => /draw|empate/i.test(o.name));
+        if (outH && outA) {
+          parsedOdds[bk.title || bk.key] = target.category === 'Ténis'
+            ? { home: outH.price, away: outA.price }
+            : (outD ? { home: outH.price, draw: outD.price, away: outA.price } : null);
+          if (!parsedOdds[bk.title || bk.key]) delete parsedOdds[bk.title || bk.key];
+        }
+      }
+
+      if (Object.keys(parsedOdds).length > 0) {
+        target.odds = { ...target.odds, ...parsedOdds };
+        target.provenance.odds = 'REAL';
+        target.provenance.oddsNote = `The Odds API (${Object.keys(parsedOdds).length} corretoras reais)`;
+        matchedCount++;
+      }
+    }
+  });
+
+  logs.push(`[The Odds API] Janela quente ${horizonHours}h: ${selectedKeys.length} liga(s) → ${matchedCount} jogo(s) com odds reais. Quota restante: ${quotaRemaining ?? 'N/D'}.`);
+  return { matches, quotaRemaining };
+}
+
+// 9. RSS Bot 3 (GRÁTIS, SEM CHAVE, cache 3h + ETag/304)
+function parseRssItems(xml, sourceName) {
+  const items = [];
+  const itemRegex = /<item\b[^>]*>([\s\S]*?)<\/item>/gi;
+  let m;
+  while ((m = itemRegex.exec(xml)) !== null) {
+    const block = m[1];
+    const extract = (tag) => {
+      const r = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i').exec(block);
+      if (!r) return '';
+      return r[1]
+        .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/\s+/g, ' ').trim();
+    };
+    const title = extract('title');
+    const description = extract('description');
+    const pubDate = extract('pubDate');
+    const link = extract('link');
+    if (title) {
+      const parsedTs = Date.parse(pubDate);
+      items.push({
+        title, description, link, source: sourceName,
+        date: Number.isFinite(parsedTs) ? new Date(parsedTs).toISOString() : new Date().toISOString()
+      });
+    }
+  }
+  return items;
+}
+
+async function enrichWithRealNewsRSS(matches, logs, forceFull = false) {
+  const rssCache = readJsonFile(RSS_CACHE_PATH, { feeds: {} });
+  const allArticles = [];
+  let cachedFeeds = 0;
+  let notModifiedFeeds = 0;
+  let downloadedFeeds = 0;
+
+  await Promise.all(RSS_FEEDS.map(async (feed) => {
+    const prev = rssCache.feeds[feed.url];
+    const ageMs = prev ? (Date.now() - Date.parse(prev.savedAt || 0)) : Infinity;
+
+    if (!forceFull && prev && ageMs < 3 * 3600 * 1000 && Array.isArray(prev.items)) {
+      cachedFeeds++;
+      allArticles.push(...prev.items);
+      return;
+    }
+
+    const reqHeaders = {};
+    if (prev?.etag) reqHeaders['If-None-Match'] = prev.etag;
+    if (prev?.lastModified) reqHeaders['If-Modified-Since'] = prev.lastModified;
+
+    const res = await fetchTextSafe(feed.url, reqHeaders, 6500);
+    if (res.ok && res.status === 304 && Array.isArray(prev?.items)) {
+      notModifiedFeeds++;
+      prev.savedAt = new Date().toISOString();
+      allArticles.push(...prev.items);
+      return;
+    }
+    if (!res.ok || !res.text) {
+      if (Array.isArray(prev?.items)) allArticles.push(...prev.items);
+      return;
+    }
+
+    const items = parseRssItems(res.text, feed.name).slice(0, 45);
+    rssCache.feeds[feed.url] = {
+      savedAt: new Date().toISOString(),
+      etag: res.headers?.get('etag') || null,
+      lastModified: res.headers?.get('last-modified') || null,
+      items
+    };
+    downloadedFeeds++;
+    allArticles.push(...items);
+  }));
+
+  writeJsonFile(RSS_CACHE_PATH, rssCache);
+
+  const indexedArticles = allArticles.map(art => ({
+    ...art,
+    hay: stripAccents(`${art.title} ${art.description}`),
+    cls: classifyHeadline(`${art.title} ${art.description}`)
+  }));
+
+  let attached = 0;
+  for (const m of matches) {
+    const hCanon = canonicalizeName(m.home);
+    const aCanon = canonicalizeName(m.away);
+    const hShort = hCanon.split(' ').filter(w => w.length >= 4);
+    const aShort = aCanon.split(' ').filter(w => w.length >= 4);
+
+    const found = [];
+    for (const art of indexedArticles) {
+      const hitH = (hCanon.length >= 4 && art.hay.includes(hCanon)) || (hShort.length > 0 && hShort.every(w => art.hay.includes(w)));
+      const hitA = (aCanon.length >= 4 && art.hay.includes(aCanon)) || (aShort.length > 0 && aShort.every(w => art.hay.includes(w)));
+      if (!hitH && !hitA) continue;
+      found.push({
+        team: hitH ? m.home : m.away,
+        title: art.title, source: art.source, link: art.link, date: art.date,
+        eventType: art.cls.eventType, severity: art.cls.severity,
+        isReal: true, origin: 'REAL_RSS'
+      });
+      if (found.length >= 8) break;
+    }
+
+    if (found.length > 0) {
+      m.news = found;
+      attached += found.length;
+    }
+    m.provenance.news = 'REAL';
+  }
+
+  logs.push(`[RSS Bot 3] ${downloadedFeeds} novos · ${notModifiedFeeds} ETag-304 · ${cachedFeeds} cache 3h → ${allArticles.length} notícias (${attached} associadas).`);
+  return matches;
+}
+
+// Orquestrador Principal em 2 Fases (todas as 9 APIs + espelho para GitHub Pages)
+async function syncRealMatches(daysAhead = 14, options = {}) {
+  loadEnv();
+  const safeDays = Math.max(0, Math.min(30, Number(daysAhead) || 14));
+  const forceFull = Boolean(options.force);
+  const onProgress = typeof options.onProgress === 'function' ? options.onProgress : () => {};
+  const onPhase1 = typeof options.onPhase1 === 'function' ? options.onPhase1 : () => {};
+
+  const skipDays = Math.max(1, Number(process.env.SMART_SKIP_DAYS || 7));
+  const healthMap = readJsonFile(HEALTH_PATH, {});
+  const tStart = Date.now();
+  const logs = [`[${new Date().toISOString()}] ApexStats v4.3 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
+
+  const now = new Date();
+  const range48h = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + Math.min(safeDays, 2) * 86400000))}`;
+  const rangeFull = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + safeDays * 86400000))}`;
+
+  const skippedLeagues = [];
+  const activeToScan = [];
+  for (const cfg of ESPN_LEAGUES) {
+    if (shouldSmartSkip(cfg, healthMap, forceFull, skipDays)) skippedLeagues.push(cfg);
+    else activeToScan.push(cfg);
+  }
+
+  const phase1Leagues = activeToScan.filter(l => (l.priority || 3) === 1);
+  const phase2Leagues = activeToScan.filter(l => (l.priority || 3) > 1);
+
+  onProgress({ phase: 1, pct: 15, text: `Fase 1 rápida: ${phase1Leagues.length} ligas principais + ClubElo + Open Tennis...` });
+
+  const [p1EspnResults, apiSportsMatches, clubEloMap, tennisEloMap] = await Promise.all([
+    mapPool(phase1Leagues, 12, (cfg) => fetchEspnLeagueRange(cfg, safeDays <= 2 ? rangeFull : range48h)),
+    collectFromApiSports(safeDays, logs),
+    loadClubEloMap(logs),
+    loadTennisEloRatings(logs)
+  ]);
+
+  let phase1Matches = [];
+  for (const r of p1EspnResults) if (r.matches.length) phase1Matches.push(...r.matches);
+  phase1Matches = mergeMatchLists(phase1Matches, apiSportsMatches);
+  enrichWithClubElo(phase1Matches, clubEloMap, null);
+  enrichWithTennisElo(phase1Matches, tennisEloMap, null);
+  phase1Matches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+
+  const p1Elapsed = ((Date.now() - tStart) / 1000).toFixed(1);
+  logs.push(`[Fase 1] Concluída em ${p1Elapsed}s → ${phase1Matches.length} jogos rápidos (Hoje + 48h).`);
+  onProgress({ phase: 1, pct: 45, text: `Fase 1 pronta (${p1Elapsed}s): ${phase1Matches.length} jogos! A carregar restantes ligas, OpenLigaDB, TheSportsDB, Odds e RSS...` });
+  onPhase1(phase1Matches);
+
+  const p2Tasks = [];
+  if (safeDays > 2) for (const cfg of phase1Leagues) p2Tasks.push({ cfg, range: rangeFull });
+  for (const cfg of phase2Leagues) p2Tasks.push({ cfg, range: rangeFull });
+
+  onProgress({ phase: 2, pct: 60, text: `Fase 2: ${p2Tasks.length} ligas (${skippedLeagues.length} Smart Skip) + TheSportsDB...` });
+  const [p2EspnResults, tsdbMatches] = await Promise.all([
+    mapPool(p2Tasks, 12, (t) => fetchEspnLeagueRange(t.cfg, t.range)),
+    collectFromTheSportsDB(logs)
+  ]);
+
+  const finalByPath = new Map();
+  for (const r of p1EspnResults) finalByPath.set(r.cfg.path, r);
+  for (const r of p2EspnResults) finalByPath.set(r.cfg.path, r);
+
+  let allMatches = mergeMatchLists([...apiSportsMatches], tsdbMatches);
+  const monitoredLeagues = [];
+  const nowIso = new Date().toISOString();
+
+  for (const cfg of ESPN_LEAGUES) {
+    if (finalByPath.has(cfg.path)) {
+      const r = finalByPath.get(cfg.path);
+      allMatches = mergeMatchLists(allMatches, r.matches);
+      healthMap[cfg.path] = {
+        lastChecked: nowIso,
+        lastActive: r.matches.length > 0 ? nowIso : (healthMap[cfg.path]?.lastActive || null),
+        lastCount: r.matches.length,
+        lastDaysChecked: safeDays,
+        lastStatus: r.status
+      };
+      monitoredLeagues.push({
+        category: cfg.category, region: cfg.region, league: cfg.league,
+        path: cfg.path, priority: cfg.priority || 3,
+        count: r.matches.length, status: r.status, skipped: false
+      });
+    } else {
+      monitoredLeagues.push({
+        category: cfg.category, region: cfg.region, league: cfg.league,
+        path: cfg.path, priority: cfg.priority || 3,
+        count: 0, status: 'smart-skipped', skipped: true
+      });
+    }
+  }
+
+  writeJsonFile(HEALTH_PATH, healthMap);
+  logs.push(`[Smart Skip] ${skippedLeagues.length}/${ESPN_LEAGUES.length} ligas paradas saltadas · ${activeToScan.length} verificadas.`);
+
+  onProgress({ phase: 2, pct: 80, text: 'A cruzar ClubElo, OpenLigaDB, Open Tennis, football-data, Odds (48h) e RSS...' });
+  allMatches = enrichWithClubElo(allMatches, clubEloMap, logs);
+  allMatches = enrichWithTennisElo(allMatches, tennisEloMap, logs);
+  const olRes = await enrichWithOpenLigaDB(allMatches, logs);
+  allMatches = olRes.matches;
+  allMatches = await enrichWithFootballData(allMatches, safeDays, logs);
+  const oddsRes = await enrichWithTheOddsApi(allMatches, logs);
+  allMatches = oddsRes.matches;
+  allMatches = await enrichWithRealNewsRSS(allMatches, logs, forceFull);
+
+  allMatches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+
+  const todayISO = fmtISODate(new Date());
+  const todayCount = allMatches.filter(m => String(m.date).slice(0, 10) === todayISO).length;
+  const futureCount = allMatches.length - todayCount;
+  const withRealOdds = allMatches.filter(m => m.provenance?.odds === 'REAL').length;
+  const withRealStats = allMatches.filter(m => m.provenance?.stats === 'REAL').length;
+  const totalSec = ((Date.now() - tStart) / 1000).toFixed(1);
+
+  logs.push(`[Concluído em ${totalSec}s] ${allMatches.length} jogos REAIS · Stats reais: ${withRealStats} · Odds reais: ${withRealOdds}.`);
+
+  const payload = {
+    schemaVersion: 4.3,
+    syncedAt: new Date().toISOString(),
+    durationSec: Number(totalSec),
+    daysAhead: safeDays,
+    smartSkippedCount: skippedLeagues.length,
+    totalMonitoredLeagues: ESPN_LEAGUES.length,
+    monitoredLeagues,
+    summary: {
+      totalReal: allMatches.length,
+      todayReal: todayCount,
+      futureReal: futureCount,
+      withRealStats,
+      withRealOdds,
+      withoutRealOdds: allMatches.length - withRealOdds,
+      oddsQuotaRemaining: oddsRes.quotaRemaining
+    },
+    apiStatus: {
+      espn: true,
+      clubElo: Object.keys(clubEloMap).length > 0,
+      openLigaDb: true,
+      openTennis: Object.keys(tennisEloMap).length > 0,
+      theSportsDb: true,
+      rss: true,
+      apiSportsKeyConfigured: Boolean(process.env.API_SPORTS_KEY),
+      footballDataKeyConfigured: Boolean(process.env.FOOTBALL_DATA_API_KEY),
+      oddsApiKeyConfigured: Boolean(process.env.ODDS_API_KEY)
+    },
+    logs,
+    matches: allMatches
+  };
+
+  writeJsonFile(REAL_CACHE_PATH, payload);
+  writeJsonFile(PUBLIC_REAL_CACHE_PATH, payload);
+  onProgress({ phase: 2, pct: 100, text: `Sincronização concluída em ${totalSec}s!` });
+  return payload;
+}
+
+function loadCachedRealMatches() {
+  return readJsonFile(REAL_CACHE_PATH, null) || readJsonFile(PUBLIC_REAL_CACHE_PATH, null);
+}
+
+function loadManualMatches() {
+  const parsed = readJsonFile(MANUAL_CACHE_PATH, []);
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+function saveManualMatches(list) {
+  writeJsonFile(MANUAL_CACHE_PATH, list);
+}
+
+if (require.main === module) {
+  loadEnv();
+  const days = Number(process.argv[2] || process.env.DEFAULT_SYNC_DAYS || 14);
+  const force = process.argv.includes('--force');
+  syncRealMatches(days, { force }).then(res => {
+    console.log(res.logs.join('\n'));
+    console.log(`\nConcluído em ${res.durationSec}s! Total: ${res.summary.totalReal} jogos reais guardados em data/ e public/data/.`);
+  }).catch(err => {
+    console.error('Erro na sincronização:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  loadEnv,
+  syncRealMatches,
+  loadCachedRealMatches,
+  loadManualMatches,
+  saveManualMatches
+};

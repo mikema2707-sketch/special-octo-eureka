@@ -1,0 +1,16 @@
+{
+  "name": "apexstats-node-real",
+  "version": "4.3.0",
+  "description": "ApexStats v4.3 - Motor 3 Bots com todas as APIs gratuitas (ESPN, ClubElo, OpenLigaDB, TheSportsDB, Sackmann ATP/WTA, RSS + API-Sports, football-data, The Odds API) e deploy automatico GitHub Pages + Actions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node collector.js",
+    "sync:full": "node collector.js 14 --force"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["sports", "statistics", "football", "futsal", "tennis", "odds", "clubelo", "github-pages", "nodejs"],
+  "license": "MIT"
+}
