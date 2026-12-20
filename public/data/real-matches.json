@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 4.3,
+  "syncedAt": "2026-12-20T20:57:19.823Z",
+  "durationSec": 10.7,
+  "daysAhead": 14,
+  "smartSkippedCount": 0,
+  "totalMonitoredLeagues": 88,
+  "monitoredLeagues": [
+    {
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Liga Portugal Betclic",
+      "path": "soccer/por.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Liga Portugal 2 Meu Super",
+      "path": "soccer/por.2",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Taça de Portugal",
+      "path": "soccer/por.taca.portugal",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Taça da Liga (Allianz Cup)",
+      "path": "soccer/por.league_cup",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "Premier League",
+      "path": "soccer/eng.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "EFL Championship",
+      "path": "soccer/eng.2",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "EFL League One",
+      "path": "soccer/eng.3",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "EFL League Two",
+      "path": "soccer/eng.4",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "FA Cup",
+      "path": "soccer/eng.fa",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "EFL Cup (Carabao Cup)",
+      "path": "soccer/eng.league_cup",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "Women's Super League",
+      "path": "soccer/eng.w.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "LaLiga",
+      "path": "soccer/esp.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "LaLiga 2 (Hypermotion)",
+      "path": "soccer/esp.2",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "Copa del Rey",
+      "path": "soccer/esp.copa_del_rey",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "Supertaça de Espanha",
+      "path": "soccer/esp.super_cup",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Itália",
+      "league": "Serie A",
+      "path": "soccer/ita.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Itália",
+      "league": "Serie B",
+      "path": "soccer/ita.2",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Itália",
+      "league": "Coppa Italia",
+      "path": "soccer/ita.coppa_italia",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Itália",
+      "league": "Supercoppa Italiana",
+      "path": "soccer/ita.super_cup",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Alemanha",
+      "league": "Bundesliga",
+      "path": "soccer/ger.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Alemanha",
+      "league": "2. Bundesliga",
+      "path": "soccer/ger.2",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Alemanha",
+      "league": "DFB-Pokal",
+      "path": "soccer/ger.dfb_pokal",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "França",
+      "league": "Ligue 1",
+      "path": "soccer/fra.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "França",
+      "league": "Ligue 2",
+      "path": "soccer/fra.2",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "França",
+      "league": "Coupe de France",
+      "path": "soccer/fra.coupe_de_france",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Países Baixos",
+      "league": "Eredivisie",
+      "path": "soccer/ned.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Países Baixos",
+      "league": "Eerste Divisie",
+      "path": "soccer/ned.2",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Países Baixos",
+      "league": "KNVB Beker",
+      "path": "soccer/ned.cup",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Bélgica",
+      "league": "Jupiler Pro League",
+      "path": "soccer/bel.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Escócia",
+      "league": "Scottish Premiership",
+      "path": "soccer/sco.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Escócia",
+      "league": "Scottish Cup",
+      "path": "soccer/sco.tennents",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Turquia",
+      "league": "Süper Lig",
+      "path": "soccer/tur.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Grécia",
+      "league": "Super League Grécia",
+      "path": "soccer/gre.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Áustria",
+      "league": "Admiral Bundesliga",
+      "path": "soccer/aut.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Suíça",
+      "league": "Super League Suíça",
+      "path": "soccer/sui.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Dinamarca",
+      "league": "Superliga Dinamarca",
+      "path": "soccer/den.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Noruega",
+      "league": "Eliteserien",
+      "path": "soccer/nor.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Suécia",
+      "league": "Allsvenskan",
+      "path": "soccer/swe.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Irlanda",
+      "league": "League of Ireland",
+      "path": "soccer/irl.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Polónia",
+      "league": "Ekstraklasa",
+      "path": "soccer/pol.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Chéquia",
+      "league": "Chance Liga (Chéquia)",
+      "path": "soccer/cze.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Roménia",
+      "league": "SuperLiga Roménia",
+      "path": "soccer/rou.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Rússia",
+      "league": "Premier League Rússia",
+      "path": "soccer/rus.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "UEFA Champions League",
+      "path": "soccer/uefa.champions",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "UEFA Europa League",
+      "path": "soccer/uefa.europa",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "UEFA Conference League",
+      "path": "soccer/uefa.europa.conf",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "UEFA Women's Champions League",
+      "path": "soccer/uefa.wchampions",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "UEFA Nations League",
+      "path": "soccer/uefa.nations",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Campeonato da Europa (UEFA Euro)",
+      "path": "soccer/uefa.euro",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "path": "soccer/uefa.euroq",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Campeonato do Mundo FIFA",
+      "path": "soccer/fifa.world",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Mundial de Clubes FIFA",
+      "path": "soccer/fifa.cwc",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Qualificação Mundial — Europa",
+      "path": "soccer/fifa.worldq.uefa",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Qualificação Mundial — América do Sul",
+      "path": "soccer/fifa.worldq.conmebol",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Qualificação Mundial — CONCACAF",
+      "path": "soccer/fifa.worldq.concacaf",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Qualificação Mundial — Ásia",
+      "path": "soccer/fifa.worldq.afc",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Qualificação Mundial — África",
+      "path": "soccer/fifa.worldq.caf",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (Seleções)",
+      "league": "Jogos Particulares (Seleções)",
+      "path": "soccer/fifa.friendly",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "África (CAF)",
+      "league": "Taça das Nações Africanas (CAN)",
+      "path": "soccer/caf.nations",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Ásia (AFC)",
+      "league": "Taça Asiática (AFC)",
+      "path": "soccer/afc.asian.cup",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Copa América",
+      "path": "soccer/conmebol.america",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "América do Norte (CONCACAF)",
+      "league": "Gold Cup",
+      "path": "soccer/concacaf.gold",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Arábia Saudita",
+      "league": "Saudi Pro League",
+      "path": "soccer/ksa.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Japão",
+      "league": "J1 League",
+      "path": "soccer/jpn.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Coreia do Sul",
+      "league": "K League 1",
+      "path": "soccer/kor.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Austrália",
+      "league": "A-League",
+      "path": "soccer/aus.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "China",
+      "league": "Chinese Super League",
+      "path": "soccer/chn.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "EUA / Canadá",
+      "league": "MLS",
+      "path": "soccer/usa.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "EUA",
+      "league": "NWSL (Feminino)",
+      "path": "soccer/usa.nwsl",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "EUA",
+      "league": "US Open Cup",
+      "path": "soccer/usa.open",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "México",
+      "league": "Liga MX",
+      "path": "soccer/mex.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Brasil",
+      "league": "Brasileirão Série A",
+      "path": "soccer/bra.1",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Brasil",
+      "league": "Brasileirão Série B",
+      "path": "soccer/bra.2",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Brasil",
+      "league": "Copa do Brasil",
+      "path": "soccer/bra.copa_do_brasil",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "path": "soccer/arg.1",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Copa Argentina",
+      "path": "soccer/arg.copa",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Colômbia",
+      "league": "Liga BetPlay (Colômbia)",
+      "path": "soccer/col.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Chile",
+      "league": "Primera División Chile",
+      "path": "soccer/chi.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Uruguai",
+      "league": "Primera División Uruguai",
+      "path": "soccer/uru.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Equador",
+      "league": "LigaPro Equador",
+      "path": "soccer/ecu.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Peru",
+      "league": "Liga 1 Peru",
+      "path": "soccer/per.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Paraguai",
+      "league": "Primera División Paraguai",
+      "path": "soccer/par.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Copa Libertadores",
+      "path": "soccer/conmebol.libertadores",
+      "priority": 1,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Copa Sul-Americana",
+      "path": "soccer/conmebol.sudamericana",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Norte (CONCACAF)",
+      "league": "CONCACAF Champions Cup",
+      "path": "soccer/concacaf.champions",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Norte (CONCACAF)",
+      "league": "Leagues Cup",
+      "path": "soccer/concacaf.leagues.cup",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "skipped": false
+    },
+    {
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ATP Tour (Grand Slams, Masters 1000, 500 & 250)",
+      "path": "tennis/atp",
+      "priority": 1,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Ténis",
+      "region": "Mundial (WTA)",
+      "league": "WTA Tour (Grand Slams, WTA 1000, 500 & 250)",
+      "path": "tennis/wta",
+      "priority": 1,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    }
+  ],
+  "summary": {
+    "totalReal": 0,
+    "todayReal": 0,
+    "futureReal": 0,
+    "withRealStats": 0,
+    "withRealOdds": 0,
+    "withoutRealOdds": 0,
+    "oddsQuotaRemaining": null
+  },
+  "apiStatus": {
+    "espn": true,
+    "clubElo": false,
+    "openLigaDb": true,
+    "openTennis": false,
+    "theSportsDb": true,
+    "rss": true,
+    "apiSportsKeyConfigured": false,
+    "footballDataKeyConfigured": false,
+    "oddsApiKeyConfigured": false
+  },
+  "logs": [
+    "[2026-12-20T20:57:09.096Z] ApexStats v4.3 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[API-Sports] Opcional (sem API_SPORTS_KEY — 100 req/dia grátis cobre o mundo todo).",
+    "[Open Tennis ATP/WTA] CSVs públicos indisponíveis nesta tentativa.",
+    "[ClubElo] Indisponível (This operation was aborted).",
+    "[Fase 1] Concluída em 9.1s → 0 jogos rápidos (Hoje + 48h).",
+    "[TheSportsDB Free] Chave pública gratuita: 0 jogo(s) próximos obtidos.",
+    "[Smart Skip] 0/88 ligas paradas saltadas · 88 verificadas.",
+    "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
+    "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
+    "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (0 associadas).",
+    "[Concluído em 10.7s] 0 jogos REAIS · Stats reais: 0 · Odds reais: 0."
+  ],
+  "matches": []
+}
