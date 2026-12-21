@@ -1,19 +1,12 @@
 /**
- * collector.js (v4.3)
- * Liga TODAS as APIs desportivas gratuitas disponíveis:
- *
- * [SEM CHAVE — ATIVAS DE IMEDIATO]
- *  1) ESPN Public Scoreboard API (88 ligas/taças: Futebol, Soccer, ATP, WTA) + Smart Skip
- *  2) ClubElo (api.clubelo.com, cache 24h): Elo real de clubes europeus
- *  3) OpenLigaDB (api.openligadb.de, cache 24h): tabelas reais Bundesliga & 2. Bundesliga
- *  4) Open Tennis Data (GitHub JeffSackmann ATP & WTA, cache 7d): Elo real por piso + forma real
- *  5) TheSportsDB Free API (chave pública "3"): eventos reais complementares
- *  6) 8 Feeds RSS PT/EN (cache 3h + ETag/304): Bot 3 notícias reais
- *
- * [COM CHAVE GRATUITA OPCIONAL — .env ou GitHub Secrets]
- *  7) API-Sports / API-Football (100 req/dia): 1 pedido/dia = futebol mundial todo
- *  8) football-data.org v4 (cache 24h tabelas): classificações oficiais europeias
- *  9) The Odds API v4 (janela quente 48h): odds reais multi-corretora europeias
+ * collector.js (v4.4)
+ * Correções críticas para GitHub Actions + 9 APIs gratuitas:
+ * - Headers realistas de browser + concorrência controlada (5) + timeout 12s (evita bloqueio Akamai/403/429)
+ * - ESPN com fallback automático para endpoint sem ?dates= caso o intervalo longo/viragem de ano dê erro 400
+ * - Fase 2 NUNCA apaga os jogos obtidos na Fase 1 em caso de erro
+ * - TheSportsDB alargado a 12 grandes ligas (Portugal 1/2, Top 5, Champions, MLS, Brasileirão, Championship, Eredivisie)
+ * - OpenLigaDB agora recolhe TAMBÉM jogos futuros da Bundesliga / 2. Bundesliga (além das tabelas)
+ * - Registo detalhado dos erros exatos nos logs para diagnóstico imediato
  */
 
 const fs = require('fs');
@@ -39,6 +32,12 @@ const STANDINGS_CACHE_PATH = path.join(DATA_DIR, 'standings-cache.json');
 const OPENLIGA_CACHE_PATH = path.join(DATA_DIR, 'openliga-cache.json');
 const TENNIS_ELO_CACHE_PATH = path.join(DATA_DIR, 'tennis-elo-cache.json');
 const RSS_CACHE_PATH = path.join(DATA_DIR, 'rss-cache.json');
+
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept': 'application/json, text/plain, */*',
+  'Accept-Language': 'en-US,en;q=0.9,pt;q=0.8'
+};
 
 const AMERICAS_COUNTRIES = new Set([
   'USA', 'Canada', 'Mexico', 'Brazil', 'Argentina', 'Colombia', 'Chile',
@@ -91,12 +90,12 @@ function americanToDecimal(ml) {
   return +(1 + 100 / Math.abs(n)).toFixed(2);
 }
 
-async function fetchJsonSafe(url, headers = {}, timeoutMs = 8000) {
+async function fetchJsonSafe(url, headers = {}, timeoutMs = 12000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'ApexStats/4.3 (Real Sports Collector)', ...headers },
+      headers: { ...BROWSER_HEADERS, ...headers },
       signal: ctrl.signal
     });
     if (res.status === 304) return { ok: true, status: 304, headers: res.headers, data: null };
@@ -104,18 +103,19 @@ async function fetchJsonSafe(url, headers = {}, timeoutMs = 8000) {
     const data = await res.json();
     return { ok: true, status: res.status, headers: res.headers, data };
   } catch (err) {
-    return { ok: false, status: 0, headers: null, error: err.message || 'Erro de rede' };
+    const reason = err?.cause?.code || err?.name || err?.message || 'Erro de rede';
+    return { ok: false, status: 0, headers: null, error: String(reason) };
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function fetchTextSafe(url, headers = {}, timeoutMs = 8000) {
+async function fetchTextSafe(url, headers = {}, timeoutMs = 11000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'ApexStats/4.3 Collector', ...headers },
+      headers: { ...BROWSER_HEADERS, ...headers },
       signal: ctrl.signal
     });
     if (res.status === 304) return { ok: true, status: 304, headers: res.headers, text: null };
@@ -123,7 +123,8 @@ async function fetchTextSafe(url, headers = {}, timeoutMs = 8000) {
     const text = await res.text();
     return { ok: true, status: res.status, headers: res.headers, text };
   } catch (err) {
-    return { ok: false, status: 0, headers: null, error: err.message || 'Timeout' };
+    const reason = err?.cause?.code || err?.name || err?.message || 'Timeout';
+    return { ok: false, status: 0, headers: null, error: String(reason) };
   } finally {
     clearTimeout(timer);
   }
@@ -189,15 +190,8 @@ function mergeMatchLists(base, incoming) {
   return result;
 }
 
-// 1. ESPN Collector (GRÁTIS, SEM CHAVE)
-async function fetchEspnLeagueRange(cfg, rangeParam) {
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${cfg.path}/scoreboard?dates=${rangeParam}&limit=200`;
-  const res = await fetchJsonSafe(url, {}, 7500);
-  if (!res.ok || !res.data) {
-    return { cfg, matches: [], status: res.status === 404 ? 'unavailable' : 'error', error: res.error };
-  }
-
-  const events = Array.isArray(res.data.events) ? res.data.events : [];
+function parseEspnEvents(cfg, data) {
+  const events = Array.isArray(data?.events) ? data.events : [];
   const leagueMatches = [];
 
   for (const ev of events) {
@@ -317,8 +311,36 @@ async function fetchEspnLeagueRange(cfg, rangeParam) {
       });
     }
   }
+  return leagueMatches;
+}
 
-  return { cfg, matches: leagueMatches, status: 'ok', error: null };
+// 1. ESPN Collector (GRÁTIS, SEM CHAVE — com headers browser + fallback sem ?dates=)
+async function fetchEspnLeagueRange(cfg, rangeParam) {
+  const baseUrl = `https://site.api.espn.com/apis/site/v2/sports/${cfg.path}/scoreboard`;
+  let res = await fetchJsonSafe(`${baseUrl}?dates=${rangeParam}&limit=200`, {}, 12000);
+
+  if (!res.ok && res.status !== 404) {
+    const fallback = await fetchJsonSafe(baseUrl, {}, 12000);
+    if (fallback.ok && fallback.data) {
+      res = fallback;
+    }
+  }
+
+  if (!res.ok || !res.data) {
+    return {
+      cfg,
+      matches: [],
+      status: res.status === 404 ? 'unavailable' : 'error',
+      error: res.error || 'Sem resposta'
+    };
+  }
+
+  return {
+    cfg,
+    matches: parseEspnEvents(cfg, res.data),
+    status: 'ok',
+    error: null
+  };
 }
 
 function shouldSmartSkip(cfg, healthMap, forceFull, skipDays) {
@@ -326,9 +348,10 @@ function shouldSmartSkip(cfg, healthMap, forceFull, skipDays) {
   if (cfg.priority === 1 && cfg.category === 'Ténis') return false;
   const h = healthMap[cfg.path];
   if (!h) return false;
+  if (h.lastStatus === 'error') return false;
   const ageDays = (Date.now() - Date.parse(h.lastChecked || 0)) / 86400000;
   if (!Number.isFinite(ageDays) || ageDays >= skipDays) return false;
-  if (h.lastStatus === 'unavailable' || (h.lastCount === 0 && (h.lastDaysChecked || 0) >= 7)) {
+  if (h.lastStatus === 'unavailable' || (h.lastStatus === 'ok' && h.lastCount === 0 && (h.lastDaysChecked || 0) >= 7)) {
     return true;
   }
   return false;
@@ -344,7 +367,7 @@ async function loadClubEloMap(logs) {
   }
 
   const url = `http://api.clubelo.com/${todayStr}`;
-  const res = await fetchTextSafe(url, {}, 9000);
+  const res = await fetchTextSafe(url, {}, 10000);
   if (!res.ok || !res.text || !res.text.includes('Club,Country')) {
     if (cached && cached.ratings) {
       logs.push(`[ClubElo] Indisponível agora (${res.error}); a usar cache anterior (${cached.date}).`);
@@ -408,7 +431,70 @@ function enrichWithClubElo(matches, clubEloMap, logs) {
   return matches;
 }
 
-// 3. OpenLigaDB (GRÁTIS, SEM CHAVE, cache 24h)
+// 3. OpenLigaDB (GRÁTIS, SEM CHAVE) — Jogos futuros + Classificações reais Alemanha (BL1/BL2)
+async function collectFromOpenLigaDB(daysAhead, logs) {
+  const leagues = [
+    { key: 'bl1', name: 'Bundesliga' },
+    { key: 'bl2', name: '2. Bundesliga' }
+  ];
+  const nowMs = Date.now();
+  const maxMs = nowMs + daysAhead * 86400000;
+  const collected = [];
+
+  for (const lg of leagues) {
+    const res = await fetchJsonSafe(`https://api.openligadb.de/getmatchdata/${lg.key}`, {}, 9000);
+    if (!res.ok || !Array.isArray(res.data)) continue;
+    for (const ev of res.data) {
+      if (ev.matchIsFinished) continue;
+      const home = ev?.team1?.teamName || '';
+      const away = ev?.team2?.teamName || '';
+      const isoDate = ev.matchDateTimeUTC || ev.matchDateTime;
+      const ts = Date.parse(isoDate);
+      if (!home || !away || !Number.isFinite(ts) || ts < nowMs - 3 * 3600000 || ts > maxMs) continue;
+
+      collected.push({
+        id: `openliga_${ev.matchID}`,
+        matchKey: makeMatchKey('Futebol', home, away, new Date(ts).toISOString()),
+        dataOrigin: 'REAL_API',
+        sourceName: 'OpenLigaDB API',
+        category: 'Futebol',
+        region: 'Alemanha',
+        league: lg.name,
+        oddsSportKey: lg.key === 'bl1' ? 'soccer_germany_bundesliga' : 'soccer_germany_bundesliga2',
+        fdCode: lg.key === 'bl1' ? 'BL1' : null,
+        priority: lg.key === 'bl1' ? 1 : 2,
+        date: new Date(ts).toISOString(),
+        status: ts <= nowMs ? 'LIVE' : 'SCHEDULED',
+        statusDetail: ev?.group?.groupName || 'Agendado',
+        venue: ev?.location?.locationStadium || '',
+        home,
+        away,
+        records: { home: null, away: null },
+        stats: { xgHome: 1.45, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
+        context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
+        odds: {},
+        news: [],
+        h2h: [],
+        rosters: { home: [], away: [] },
+        resilienceHome: 3,
+        resilienceAway: 3,
+        provenance: {
+          fixture: 'REAL',
+          stats: 'TESTE',
+          statsNote: 'A aguardar tabela OpenLigaDB',
+          odds: 'TESTE',
+          oddsNote: 'Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente',
+          roster: 'TESTE',
+          h2h: 'TESTE',
+          news: 'TESTE'
+        }
+      });
+    }
+  }
+  logs.push(`[OpenLigaDB] Jogos futuros recolhidos (grátis/sem chave): ${collected.length} jogo(s) BL1/BL2.`);
+  return collected;
+}
+
 async function enrichWithOpenLigaDB(matches, logs) {
   const hasGerman = matches.some(m => m.region === 'Alemanha' && m.league.includes('Bundesliga'));
   if (!hasGerman) return { matches, active: true };
@@ -429,7 +515,7 @@ async function enrichWithOpenLigaDB(matches, logs) {
     if (entry && (Date.now() - Date.parse(entry.savedAt || 0)) < 24 * 3600 * 1000 && Array.isArray(entry.table)) {
       table = entry.table;
     } else {
-      const res = await fetchJsonSafe(`https://api.openligadb.de/getbltable/${lg.key}/${seasonYear}`, {}, 7000);
+      const res = await fetchJsonSafe(`https://api.openligadb.de/getbltable/${lg.key}/${seasonYear}`, {}, 9000);
       if (res.ok && Array.isArray(res.data) && res.data.length > 5) {
         table = res.data;
         cache[lg.key] = { savedAt: new Date().toISOString(), table };
@@ -469,7 +555,7 @@ async function enrichWithOpenLigaDB(matches, logs) {
   }
 
   if (fetched > 0) writeJsonFile(OPENLIGA_CACHE_PATH, cache);
-  logs.push(`[OpenLigaDB] Grátis/sem chave: ${enriched} jogo(s) alemães enriquecidos com tabela real.`);
+  logs.push(`[OpenLigaDB] Tabelas reais aplicadas a ${enriched} jogo(s) alemães.`);
   return { matches, active: true };
 }
 
@@ -485,8 +571,10 @@ async function loadTennisEloRatings(logs) {
   const candidateUrls = [
     `https://raw.githubusercontent.com/JeffSackmann/tennis_atp/master/atp_matches_${yr}.csv`,
     `https://raw.githubusercontent.com/JeffSackmann/tennis_atp/master/atp_matches_${yr - 1}.csv`,
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_atp/master/atp_matches_${yr - 2}.csv`,
     `https://raw.githubusercontent.com/JeffSackmann/tennis_wta/master/wta_matches_${yr}.csv`,
-    `https://raw.githubusercontent.com/JeffSackmann/tennis_wta/master/wta_matches_${yr - 1}.csv`
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_wta/master/wta_matches_${yr - 1}.csv`,
+    `https://raw.githubusercontent.com/JeffSackmann/tennis_wta/master/wta_matches_${yr - 2}.csv`
   ];
 
   const players = {};
@@ -503,7 +591,7 @@ async function loadTennisEloRatings(logs) {
   let totalRows = 0;
 
   await Promise.all(candidateUrls.map(async (url) => {
-    const res = await fetchTextSafe(url, {}, 9000);
+    const res = await fetchTextSafe(url, {}, 10000);
     if (!res.ok || !res.text || !res.text.includes('winner_name')) return;
     csvsLoaded++;
     const lines = res.text.split(/\r?\n/);
@@ -601,23 +689,33 @@ function enrichWithTennisElo(matches, playersMap, logs) {
   return matches;
 }
 
-// 5. TheSportsDB Free Public API (chave pública "3", GRÁTIS, SEM REGISTO)
-async function collectFromTheSportsDB(logs) {
+// 5. TheSportsDB Free Public API (chave pública "3", 12 grandes ligas!)
+async function collectFromTheSportsDB(daysAhead, logs) {
   const leagueIds = [
-    { id: '4344', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal Betclic' },
-    { id: '4628', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal 2 Meu Super' },
-    { id: '4329', category: 'Futebol', region: 'Inglaterra', league: 'EFL Championship' },
-    { id: '4335', category: 'Futebol', region: 'Espanha', league: 'LaLiga' }
+    { id: '4344', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal Betclic', oddsKey: 'soccer_portugal_primeira_liga', fdCode: 'PPL' },
+    { id: '4628', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal 2 Meu Super', oddsKey: null, fdCode: null },
+    { id: '4328', category: 'Futebol', region: 'Inglaterra', league: 'Premier League', oddsKey: 'soccer_epl', fdCode: 'PL' },
+    { id: '4329', category: 'Futebol', region: 'Inglaterra', league: 'EFL Championship', oddsKey: 'soccer_efl_champ', fdCode: 'ELC' },
+    { id: '4335', category: 'Futebol', region: 'Espanha', league: 'LaLiga', oddsKey: 'soccer_spain_la_liga', fdCode: 'PD' },
+    { id: '4332', category: 'Futebol', region: 'Itália', league: 'Serie A', oddsKey: 'soccer_italy_serie_a', fdCode: 'SA' },
+    { id: '4331', category: 'Futebol', region: 'Alemanha', league: 'Bundesliga', oddsKey: 'soccer_germany_bundesliga', fdCode: 'BL1' },
+    { id: '4334', category: 'Futebol', region: 'França', league: 'Ligue 1', oddsKey: 'soccer_france_ligue_1', fdCode: 'FL1' },
+    { id: '4337', category: 'Futebol', region: 'Países Baixos', league: 'Eredivisie', oddsKey: 'soccer_netherlands_eredivisie', fdCode: 'DED' },
+    { id: '4480', category: 'Futebol', region: 'Europa (UEFA)', league: 'UEFA Champions League', oddsKey: 'soccer_uefa_champs_league', fdCode: 'CL' },
+    { id: '4346', category: 'Soccer', region: 'EUA / Canadá', league: 'MLS', oddsKey: 'soccer_usa_mls', fdCode: null },
+    { id: '4351', category: 'Soccer', region: 'Brasil', league: 'Brasileirão Série A', oddsKey: 'soccer_brazil_campeonato', fdCode: 'BSA' }
   ];
 
   const collected = [];
   const nowMs = Date.now();
-  const maxMs = nowMs + 14 * 86400000;
+  const maxMs = nowMs + Math.max(7, daysAhead) * 86400000;
+  let errors = 0;
 
-  await mapPool(leagueIds, 4, async (cfg) => {
+  await mapPool(leagueIds, 3, async (cfg) => {
     const url = `https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=${cfg.id}`;
-    const res = await fetchJsonSafe(url, {}, 7000);
-    if (!res.ok || !Array.isArray(res.data?.events)) return;
+    const res = await fetchJsonSafe(url, {}, 9000);
+    if (!res.ok) { errors++; return; }
+    if (!Array.isArray(res.data?.events)) return;
 
     for (const ev of res.data.events) {
       const home = ev.strHomeTeam;
@@ -635,7 +733,9 @@ async function collectFromTheSportsDB(logs) {
         category: cfg.category,
         region: cfg.region,
         league: cfg.league,
-        priority: 2,
+        oddsSportKey: cfg.oddsKey,
+        fdCode: cfg.fdCode,
+        priority: 1,
         date: new Date(ts).toISOString(),
         status: 'SCHEDULED',
         statusDetail: ev.intRound ? `Jornada ${ev.intRound}` : 'Agendado',
@@ -665,7 +765,7 @@ async function collectFromTheSportsDB(logs) {
     }
   });
 
-  logs.push(`[TheSportsDB Free] Chave pública gratuita: ${collected.length} jogo(s) próximos obtidos.`);
+  logs.push(`[TheSportsDB Free] 12 ligas consultadas (${errors} erros) → ${collected.length} jogo(s) próximos obtidos.`);
   return collected;
 }
 
@@ -685,7 +785,7 @@ async function collectFromApiSports(daysAhead, logs) {
 
   await mapPool(dates, 3, async (dateStr) => {
     const url = `https://v3.football.api-sports.io/fixtures?date=${dateStr}`;
-    const res = await fetchJsonSafe(url, { 'x-apisports-key': apiKey }, 10000);
+    const res = await fetchJsonSafe(url, { 'x-apisports-key': apiKey }, 12000);
     if (!res.ok || !Array.isArray(res.data?.response)) {
       logs.push(`[API-Sports] ${dateStr}: ${res.error || 'resposta inválida'}`);
       return;
@@ -763,7 +863,7 @@ async function enrichWithFootballData(matches, daysAhead, logs) {
     const startD = new Date(now.getTime() + offset * 86400000);
     const endD = new Date(now.getTime() + Math.min(daysAhead, offset + 9) * 86400000);
     const url = `https://api.football-data.org/v4/matches?dateFrom=${fmtISODate(startD)}&dateTo=${fmtISODate(endD)}`;
-    const res = await fetchJsonSafe(url, headers, 10000);
+    const res = await fetchJsonSafe(url, headers, 11000);
     if (!res.ok || !res.data) {
       logs.push(`[football-data.org] Aviso (${fmtISODate(startD)}): ${res.error}`);
       continue;
@@ -847,7 +947,7 @@ async function enrichWithFootballData(matches, daysAhead, logs) {
       table = entry.table;
       fromCache++;
     } else {
-      const res = await fetchJsonSafe(`https://api.football-data.org/v4/competitions/${code}/standings`, headers, 9000);
+      const res = await fetchJsonSafe(`https://api.football-data.org/v4/competitions/${code}/standings`, headers, 10000);
       if (res.ok && res.data?.standings?.[0]?.table) {
         table = res.data.standings[0].table;
         standingsCache[code] = { savedAt: new Date().toISOString(), table };
@@ -922,7 +1022,7 @@ async function enrichWithTheOddsApi(matches, logs) {
 
   await mapPool(selectedKeys, 4, async (sk) => {
     const url = `https://api.the-odds-api.com/v4/sports/${sk}/odds/?apiKey=${encodeURIComponent(apiKey)}&regions=${encodeURIComponent(region)}&markets=h2h&oddsFormat=decimal`;
-    const res = await fetchJsonSafe(url, {}, 9000);
+    const res = await fetchJsonSafe(url, {}, 10000);
     if (res.headers && res.headers.get('x-requests-remaining')) {
       quotaRemaining = res.headers.get('x-requests-remaining');
     }
@@ -1021,7 +1121,7 @@ async function enrichWithRealNewsRSS(matches, logs, forceFull = false) {
     if (prev?.etag) reqHeaders['If-None-Match'] = prev.etag;
     if (prev?.lastModified) reqHeaders['If-Modified-Since'] = prev.lastModified;
 
-    const res = await fetchTextSafe(feed.url, reqHeaders, 6500);
+    const res = await fetchTextSafe(feed.url, reqHeaders, 8500);
     if (res.ok && res.status === 304 && Array.isArray(prev?.items)) {
       notModifiedFeeds++;
       prev.savedAt = new Date().toISOString();
@@ -1084,7 +1184,7 @@ async function enrichWithRealNewsRSS(matches, logs, forceFull = false) {
   return matches;
 }
 
-// Orquestrador Principal em 2 Fases (todas as 9 APIs + espelho para GitHub Pages)
+// Orquestrador Principal em 2 Fases (v4.4 anti-bloqueio + merge seguro)
 async function syncRealMatches(daysAhead = 14, options = {}) {
   loadEnv();
   const safeDays = Math.max(0, Math.min(30, Number(daysAhead) || 14));
@@ -1095,11 +1195,12 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   const skipDays = Math.max(1, Number(process.env.SMART_SKIP_DAYS || 7));
   const healthMap = readJsonFile(HEALTH_PATH, {});
   const tStart = Date.now();
-  const logs = [`[${new Date().toISOString()}] ApexStats v4.3 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
+  const logs = [`[${new Date().toISOString()}] ApexStats v4.4 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
 
   const now = new Date();
   const range48h = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + Math.min(safeDays, 2) * 86400000))}`;
-  const rangeFull = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + safeDays * 86400000))}`;
+  const espnDays = Math.min(safeDays, 7);
+  const rangeEspn = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + espnDays * 86400000))}`;
 
   const skippedLeagues = [];
   const activeToScan = [];
@@ -1111,48 +1212,69 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   const phase1Leagues = activeToScan.filter(l => (l.priority || 3) === 1);
   const phase2Leagues = activeToScan.filter(l => (l.priority || 3) > 1);
 
-  onProgress({ phase: 1, pct: 15, text: `Fase 1 rápida: ${phase1Leagues.length} ligas principais + ClubElo + Open Tennis...` });
+  onProgress({ phase: 1, pct: 15, text: `Fase 1 rápida: ${phase1Leagues.length} ligas principais + ClubElo + OpenLigaDB...` });
 
-  const [p1EspnResults, apiSportsMatches, clubEloMap, tennisEloMap] = await Promise.all([
-    mapPool(phase1Leagues, 12, (cfg) => fetchEspnLeagueRange(cfg, safeDays <= 2 ? rangeFull : range48h)),
+  const [p1EspnResults, apiSportsMatches, openLigaMatches, clubEloMap, tennisEloMap] = await Promise.all([
+    mapPool(phase1Leagues, 5, (cfg) => fetchEspnLeagueRange(cfg, safeDays <= 2 ? rangeEspn : range48h)),
     collectFromApiSports(safeDays, logs),
+    collectFromOpenLigaDB(safeDays, logs),
     loadClubEloMap(logs),
     loadTennisEloRatings(logs)
   ]);
 
-  let phase1Matches = [];
-  for (const r of p1EspnResults) if (r.matches.length) phase1Matches.push(...r.matches);
-  phase1Matches = mergeMatchLists(phase1Matches, apiSportsMatches);
+  let phase1Matches = mergeMatchLists([...apiSportsMatches], openLigaMatches);
+  for (const r of p1EspnResults) {
+    if (r.matches.length) phase1Matches = mergeMatchLists(phase1Matches, r.matches);
+  }
   enrichWithClubElo(phase1Matches, clubEloMap, null);
   enrichWithTennisElo(phase1Matches, tennisEloMap, null);
   phase1Matches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
   const p1Elapsed = ((Date.now() - tStart) / 1000).toFixed(1);
-  logs.push(`[Fase 1] Concluída em ${p1Elapsed}s → ${phase1Matches.length} jogos rápidos (Hoje + 48h).`);
-  onProgress({ phase: 1, pct: 45, text: `Fase 1 pronta (${p1Elapsed}s): ${phase1Matches.length} jogos! A carregar restantes ligas, OpenLigaDB, TheSportsDB, Odds e RSS...` });
+  logs.push(`[Fase 1] Concluída em ${p1Elapsed}s → ${phase1Matches.length} jogos rápidos.`);
+  onProgress({ phase: 1, pct: 45, text: `Fase 1 pronta (${p1Elapsed}s): ${phase1Matches.length} jogos! A carregar restantes ligas, TheSportsDB, Odds e RSS...` });
   onPhase1(phase1Matches);
 
   const p2Tasks = [];
-  if (safeDays > 2) for (const cfg of phase1Leagues) p2Tasks.push({ cfg, range: rangeFull });
-  for (const cfg of phase2Leagues) p2Tasks.push({ cfg, range: rangeFull });
+  if (safeDays > 2) for (const cfg of phase1Leagues) p2Tasks.push({ cfg, range: rangeEspn });
+  for (const cfg of phase2Leagues) p2Tasks.push({ cfg, range: rangeEspn });
 
-  onProgress({ phase: 2, pct: 60, text: `Fase 2: ${p2Tasks.length} ligas (${skippedLeagues.length} Smart Skip) + TheSportsDB...` });
+  onProgress({ phase: 2, pct: 60, text: `Fase 2: ${p2Tasks.length} ligas (${skippedLeagues.length} Smart Skip) + TheSportsDB (12 ligas)...` });
   const [p2EspnResults, tsdbMatches] = await Promise.all([
-    mapPool(p2Tasks, 12, (t) => fetchEspnLeagueRange(t.cfg, t.range)),
-    collectFromTheSportsDB(logs)
+    mapPool(p2Tasks, 5, (t) => fetchEspnLeagueRange(t.cfg, t.range)),
+    collectFromTheSportsDB(safeDays, logs)
   ]);
 
   const finalByPath = new Map();
   for (const r of p1EspnResults) finalByPath.set(r.cfg.path, r);
-  for (const r of p2EspnResults) finalByPath.set(r.cfg.path, r);
+  for (const r of p2EspnResults) {
+    const prev = finalByPath.get(r.cfg.path);
+    if (!prev) {
+      finalByPath.set(r.cfg.path, r);
+    } else if (r.status === 'ok') {
+      finalByPath.set(r.cfg.path, {
+        ...r,
+        matches: mergeMatchLists(prev.matches || [], r.matches || [])
+      });
+    }
+  }
 
-  let allMatches = mergeMatchLists([...apiSportsMatches], tsdbMatches);
+  let allMatches = mergeMatchLists(mergeMatchLists([...apiSportsMatches], openLigaMatches), tsdbMatches);
   const monitoredLeagues = [];
   const nowIso = new Date().toISOString();
+  const sampleErrors = new Set();
+  let espnOkCount = 0;
+  let espnErrCount = 0;
 
   for (const cfg of ESPN_LEAGUES) {
     if (finalByPath.has(cfg.path)) {
       const r = finalByPath.get(cfg.path);
+      if (r.status === 'ok') espnOkCount++;
+      else if (r.status === 'error') {
+        espnErrCount++;
+        if (r.error && sampleErrors.size < 5) sampleErrors.add(`${cfg.path}: ${r.error}`);
+      }
+
       allMatches = mergeMatchLists(allMatches, r.matches);
       healthMap[cfg.path] = {
         lastChecked: nowIso,
@@ -1164,7 +1286,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
       monitoredLeagues.push({
         category: cfg.category, region: cfg.region, league: cfg.league,
         path: cfg.path, priority: cfg.priority || 3,
-        count: r.matches.length, status: r.status, skipped: false
+        count: r.matches.length, status: r.status, error: r.error || undefined, skipped: false
       });
     } else {
       monitoredLeagues.push({
@@ -1176,7 +1298,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   }
 
   writeJsonFile(HEALTH_PATH, healthMap);
-  logs.push(`[Smart Skip] ${skippedLeagues.length}/${ESPN_LEAGUES.length} ligas paradas saltadas · ${activeToScan.length} verificadas.`);
+  logs.push(`[ESPN] ${espnOkCount} ligas OK · ${espnErrCount} erros · ${skippedLeagues.length} Smart Skip.${sampleErrors.size ? ` Exemplos erro: ${[...sampleErrors].join(' | ')}` : ''}`);
 
   onProgress({ phase: 2, pct: 80, text: 'A cruzar ClubElo, OpenLigaDB, Open Tennis, football-data, Odds (48h) e RSS...' });
   allMatches = enrichWithClubElo(allMatches, clubEloMap, logs);
@@ -1200,7 +1322,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   logs.push(`[Concluído em ${totalSec}s] ${allMatches.length} jogos REAIS · Stats reais: ${withRealStats} · Odds reais: ${withRealOdds}.`);
 
   const payload = {
-    schemaVersion: 4.3,
+    schemaVersion: 4.4,
     syncedAt: new Date().toISOString(),
     durationSec: Number(totalSec),
     daysAhead: safeDays,
@@ -1217,7 +1339,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
       oddsQuotaRemaining: oddsRes.quotaRemaining
     },
     apiStatus: {
-      espn: true,
+      espn: espnOkCount > 0,
       clubElo: Object.keys(clubEloMap).length > 0,
       openLigaDb: true,
       openTennis: Object.keys(tennisEloMap).length > 0,
