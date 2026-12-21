@@ -1,9 +1,9 @@
 {
   "schemaVersion": 4.4,
-  "syncedAt": "2026-12-21T21:07:55.584Z",
-  "durationSec": 14,
+  "syncedAt": "2026-12-21T21:08:48.789Z",
+  "durationSec": 11.6,
   "daysAhead": 14,
-  "smartSkippedCount": 0,
+  "smartSkippedCount": 72,
   "totalMonitoredLeagues": 88,
   "monitoredLeagues": [
     {
@@ -34,8 +34,8 @@
       "path": "soccer/por.taca.portugal",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -65,8 +65,8 @@
       "path": "soccer/eng.2",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -85,8 +85,8 @@
       "path": "soccer/eng.4",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -95,8 +95,8 @@
       "path": "soccer/eng.fa",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -105,8 +105,8 @@
       "path": "soccer/eng.league_cup",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -115,8 +115,8 @@
       "path": "soccer/eng.w.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -145,8 +145,8 @@
       "path": "soccer/esp.copa_del_rey",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -165,8 +165,8 @@
       "path": "soccer/ita.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -175,8 +175,8 @@
       "path": "soccer/ita.2",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -185,8 +185,8 @@
       "path": "soccer/ita.coppa_italia",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -205,8 +205,8 @@
       "path": "soccer/ger.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -215,8 +215,8 @@
       "path": "soccer/ger.2",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -225,8 +225,8 @@
       "path": "soccer/ger.dfb_pokal",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -235,8 +235,8 @@
       "path": "soccer/fra.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -245,8 +245,8 @@
       "path": "soccer/fra.2",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -255,8 +255,8 @@
       "path": "soccer/fra.coupe_de_france",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -265,8 +265,8 @@
       "path": "soccer/ned.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -275,8 +275,8 @@
       "path": "soccer/ned.2",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -285,8 +285,8 @@
       "path": "soccer/ned.cup",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -295,8 +295,8 @@
       "path": "soccer/bel.1",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -305,8 +305,8 @@
       "path": "soccer/sco.1",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -315,8 +315,8 @@
       "path": "soccer/sco.tennents",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -325,8 +325,8 @@
       "path": "soccer/tur.1",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -345,8 +345,8 @@
       "path": "soccer/aut.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -355,8 +355,8 @@
       "path": "soccer/sui.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -365,8 +365,8 @@
       "path": "soccer/den.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -375,8 +375,8 @@
       "path": "soccer/nor.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -385,8 +385,8 @@
       "path": "soccer/swe.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -395,8 +395,8 @@
       "path": "soccer/irl.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -416,8 +416,8 @@
       "path": "soccer/cze.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -426,8 +426,8 @@
       "path": "soccer/rou.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -436,8 +436,8 @@
       "path": "soccer/rus.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -446,8 +446,8 @@
       "path": "soccer/uefa.champions",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -456,8 +456,8 @@
       "path": "soccer/uefa.europa",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -466,8 +466,8 @@
       "path": "soccer/uefa.europa.conf",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -476,8 +476,8 @@
       "path": "soccer/uefa.wchampions",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -486,8 +486,8 @@
       "path": "soccer/uefa.nations",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -496,8 +496,8 @@
       "path": "soccer/uefa.euro",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -516,8 +516,8 @@
       "path": "soccer/fifa.world",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -526,8 +526,8 @@
       "path": "soccer/fifa.cwc",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -536,8 +536,8 @@
       "path": "soccer/fifa.worldq.uefa",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -546,8 +546,8 @@
       "path": "soccer/fifa.worldq.conmebol",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -556,8 +556,8 @@
       "path": "soccer/fifa.worldq.concacaf",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -566,8 +566,8 @@
       "path": "soccer/fifa.worldq.afc",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -576,8 +576,8 @@
       "path": "soccer/fifa.worldq.caf",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -586,8 +586,8 @@
       "path": "soccer/fifa.friendly",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -596,8 +596,8 @@
       "path": "soccer/caf.nations",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -606,8 +606,8 @@
       "path": "soccer/afc.asian.cup",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -616,8 +616,8 @@
       "path": "soccer/conmebol.america",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -626,8 +626,8 @@
       "path": "soccer/concacaf.gold",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -636,8 +636,8 @@
       "path": "soccer/ksa.1",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -646,8 +646,8 @@
       "path": "soccer/jpn.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -667,8 +667,8 @@
       "path": "soccer/aus.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -677,8 +677,8 @@
       "path": "soccer/chn.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -687,8 +687,8 @@
       "path": "soccer/usa.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -697,8 +697,8 @@
       "path": "soccer/usa.nwsl",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -707,8 +707,8 @@
       "path": "soccer/usa.open",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -717,8 +717,8 @@
       "path": "soccer/mex.1",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -727,8 +727,8 @@
       "path": "soccer/bra.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -737,8 +737,8 @@
       "path": "soccer/bra.2",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -758,8 +758,8 @@
       "path": "soccer/arg.1",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -768,8 +768,8 @@
       "path": "soccer/arg.copa",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -778,8 +778,8 @@
       "path": "soccer/col.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -788,8 +788,8 @@
       "path": "soccer/chi.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -798,8 +798,8 @@
       "path": "soccer/uru.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -808,8 +808,8 @@
       "path": "soccer/ecu.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -818,8 +818,8 @@
       "path": "soccer/per.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -828,8 +828,8 @@
       "path": "soccer/par.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -838,8 +838,8 @@
       "path": "soccer/conmebol.libertadores",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -848,8 +848,8 @@
       "path": "soccer/conmebol.sudamericana",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -858,8 +858,8 @@
       "path": "soccer/concacaf.champions",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -868,8 +868,8 @@
       "path": "soccer/concacaf.leagues.cup",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Ténis",
@@ -913,18 +913,18 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-21T21:07:41.536Z] ApexStats v4.4 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-21T21:08:37.224Z] ApexStats v4.4 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] Opcional (sem API_SPORTS_KEY — 100 req/dia grátis cobre o mundo todo).",
     "[Open Tennis ATP/WTA] CSVs públicos indisponíveis nesta tentativa.",
     "[OpenLigaDB] Jogos futuros recolhidos (grátis/sem chave): 0 jogo(s) BL1/BL2.",
     "[ClubElo] Indisponível (AbortError).",
     "[Fase 1] Concluída em 10.1s → 3 jogos rápidos.",
     "[TheSportsDB Free] 12 ligas consultadas (12 erros) → 0 jogo(s) próximos obtidos.",
-    "[ESPN] 83 ligas OK · 5 erros · 0 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/kor.1: HTTP 400 | soccer/bra.copa_do_brasil: HTTP 400",
+    "[ESPN] 11 ligas OK · 5 erros · 72 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/kor.1: HTTP 400 | soccer/bra.copa_do_brasil: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
     "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (18 associadas).",
-    "[Concluído em 14.0s] 20 jogos REAIS · Stats reais: 6 · Odds reais: 0."
+    "[Concluído em 11.6s] 20 jogos REAIS · Stats reais: 6 · Odds reais: 0."
   ],
   "matches": [
     {
@@ -940,7 +940,7 @@
       "priority": 2,
       "date": "2026-12-21T19:30Z",
       "status": "LIVE",
-      "statusDetail": "74'",
+      "statusDetail": "75'",
       "venue": "Balaidos",
       "home": "RC Celta Fortuna",
       "away": "Eldense",
@@ -999,7 +999,7 @@
       "priority": 1,
       "date": "2026-12-21T20:00Z",
       "status": "LIVE",
-      "statusDetail": "49'",
+      "statusDetail": "50'",
       "venue": "Stamford Bridge",
       "home": "Chelsea",
       "away": "Aston Villa",
@@ -1151,7 +1151,7 @@
       "priority": 1,
       "date": "2026-12-21T20:45Z",
       "status": "LIVE",
-      "statusDetail": "19'",
+      "statusDetail": "20'",
       "venue": "Estádio Municipal 22 de Junho",
       "home": "FC Famalicao",
       "away": "FC Porto",
