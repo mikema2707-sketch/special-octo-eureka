@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 4.3,
-  "syncedAt": "2026-12-21T14:35:55.656Z",
-  "durationSec": 10.3,
+  "schemaVersion": 4.4,
+  "syncedAt": "2026-12-21T21:07:55.584Z",
+  "durationSec": 14,
   "daysAhead": 14,
-  "smartSkippedCount": 86,
+  "smartSkippedCount": 0,
   "totalMonitoredLeagues": 88,
   "monitoredLeagues": [
     {
@@ -12,9 +12,9 @@
       "league": "Liga Portugal Betclic",
       "path": "soccer/por.1",
       "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -23,8 +23,9 @@
       "path": "soccer/por.2",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -33,8 +34,8 @@
       "path": "soccer/por.taca.portugal",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -43,8 +44,9 @@
       "path": "soccer/por.league_cup",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -52,9 +54,9 @@
       "league": "Premier League",
       "path": "soccer/eng.1",
       "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -63,8 +65,8 @@
       "path": "soccer/eng.2",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -72,9 +74,9 @@
       "league": "EFL League One",
       "path": "soccer/eng.3",
       "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -83,8 +85,8 @@
       "path": "soccer/eng.4",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -93,8 +95,8 @@
       "path": "soccer/eng.fa",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -103,8 +105,8 @@
       "path": "soccer/eng.league_cup",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -113,8 +115,8 @@
       "path": "soccer/eng.w.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -122,9 +124,9 @@
       "league": "LaLiga",
       "path": "soccer/esp.1",
       "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -132,9 +134,9 @@
       "league": "LaLiga 2 (Hypermotion)",
       "path": "soccer/esp.2",
       "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -143,8 +145,8 @@
       "path": "soccer/esp.copa_del_rey",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -152,9 +154,9 @@
       "league": "Supertaça de Espanha",
       "path": "soccer/esp.super_cup",
       "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -163,8 +165,8 @@
       "path": "soccer/ita.1",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -173,8 +175,8 @@
       "path": "soccer/ita.2",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -183,8 +185,8 @@
       "path": "soccer/ita.coppa_italia",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -192,9 +194,9 @@
       "league": "Supercoppa Italiana",
       "path": "soccer/ita.super_cup",
       "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -203,8 +205,8 @@
       "path": "soccer/ger.1",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -213,8 +215,8 @@
       "path": "soccer/ger.2",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -223,8 +225,8 @@
       "path": "soccer/ger.dfb_pokal",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -233,8 +235,8 @@
       "path": "soccer/fra.1",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -243,8 +245,8 @@
       "path": "soccer/fra.2",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -253,8 +255,8 @@
       "path": "soccer/fra.coupe_de_france",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -263,8 +265,8 @@
       "path": "soccer/ned.1",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -273,8 +275,8 @@
       "path": "soccer/ned.2",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -283,8 +285,8 @@
       "path": "soccer/ned.cup",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -293,8 +295,8 @@
       "path": "soccer/bel.1",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -303,8 +305,8 @@
       "path": "soccer/sco.1",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -313,8 +315,8 @@
       "path": "soccer/sco.tennents",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -323,8 +325,8 @@
       "path": "soccer/tur.1",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -332,9 +334,9 @@
       "league": "Super League Grécia",
       "path": "soccer/gre.1",
       "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 1,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -343,8 +345,8 @@
       "path": "soccer/aut.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -353,8 +355,8 @@
       "path": "soccer/sui.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -363,8 +365,8 @@
       "path": "soccer/den.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -373,8 +375,8 @@
       "path": "soccer/nor.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -383,8 +385,8 @@
       "path": "soccer/swe.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -393,8 +395,8 @@
       "path": "soccer/irl.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -403,8 +405,9 @@
       "path": "soccer/pol.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -413,8 +416,8 @@
       "path": "soccer/cze.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -423,8 +426,8 @@
       "path": "soccer/rou.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -433,8 +436,8 @@
       "path": "soccer/rus.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -443,8 +446,8 @@
       "path": "soccer/uefa.champions",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -453,8 +456,8 @@
       "path": "soccer/uefa.europa",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -463,8 +466,8 @@
       "path": "soccer/uefa.europa.conf",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -473,8 +476,8 @@
       "path": "soccer/uefa.wchampions",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -483,8 +486,8 @@
       "path": "soccer/uefa.nations",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -493,8 +496,8 @@
       "path": "soccer/uefa.euro",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -502,9 +505,9 @@
       "league": "Qualificação UEFA Euro",
       "path": "soccer/uefa.euroq",
       "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "count": 12,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -513,8 +516,8 @@
       "path": "soccer/fifa.world",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -523,8 +526,8 @@
       "path": "soccer/fifa.cwc",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -533,8 +536,8 @@
       "path": "soccer/fifa.worldq.uefa",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -543,8 +546,8 @@
       "path": "soccer/fifa.worldq.conmebol",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -553,8 +556,8 @@
       "path": "soccer/fifa.worldq.concacaf",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -563,8 +566,8 @@
       "path": "soccer/fifa.worldq.afc",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -573,8 +576,8 @@
       "path": "soccer/fifa.worldq.caf",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -583,8 +586,8 @@
       "path": "soccer/fifa.friendly",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -593,8 +596,8 @@
       "path": "soccer/caf.nations",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -603,8 +606,8 @@
       "path": "soccer/afc.asian.cup",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -613,8 +616,8 @@
       "path": "soccer/conmebol.america",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -623,8 +626,8 @@
       "path": "soccer/concacaf.gold",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -633,8 +636,8 @@
       "path": "soccer/ksa.1",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -643,8 +646,8 @@
       "path": "soccer/jpn.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -653,8 +656,9 @@
       "path": "soccer/kor.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -663,8 +667,8 @@
       "path": "soccer/aus.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -673,8 +677,8 @@
       "path": "soccer/chn.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -683,8 +687,8 @@
       "path": "soccer/usa.1",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -693,8 +697,8 @@
       "path": "soccer/usa.nwsl",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -703,8 +707,8 @@
       "path": "soccer/usa.open",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -713,8 +717,8 @@
       "path": "soccer/mex.1",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -723,8 +727,8 @@
       "path": "soccer/bra.1",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -733,8 +737,8 @@
       "path": "soccer/bra.2",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -743,8 +747,9 @@
       "path": "soccer/bra.copa_do_brasil",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -753,8 +758,8 @@
       "path": "soccer/arg.1",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -763,8 +768,8 @@
       "path": "soccer/arg.copa",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -773,8 +778,8 @@
       "path": "soccer/col.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -783,8 +788,8 @@
       "path": "soccer/chi.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -793,8 +798,8 @@
       "path": "soccer/uru.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -803,8 +808,8 @@
       "path": "soccer/ecu.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -813,8 +818,8 @@
       "path": "soccer/per.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -823,8 +828,8 @@
       "path": "soccer/par.1",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -833,8 +838,8 @@
       "path": "soccer/conmebol.libertadores",
       "priority": 1,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -843,8 +848,8 @@
       "path": "soccer/conmebol.sudamericana",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -853,8 +858,8 @@
       "path": "soccer/concacaf.champions",
       "priority": 2,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Soccer",
@@ -863,8 +868,8 @@
       "path": "soccer/concacaf.leagues.cup",
       "priority": 3,
       "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Ténis",
@@ -888,12 +893,12 @@
     }
   ],
   "summary": {
-    "totalReal": 0,
-    "todayReal": 0,
-    "futureReal": 0,
-    "withRealStats": 0,
+    "totalReal": 20,
+    "todayReal": 4,
+    "futureReal": 16,
+    "withRealStats": 6,
     "withRealOdds": 0,
-    "withoutRealOdds": 0,
+    "withoutRealOdds": 20,
     "oddsQuotaRemaining": null
   },
   "apiStatus": {
@@ -908,17 +913,1403 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-21T14:35:45.381Z] ApexStats v4.3 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-21T21:07:41.536Z] ApexStats v4.4 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] Opcional (sem API_SPORTS_KEY — 100 req/dia grátis cobre o mundo todo).",
     "[Open Tennis ATP/WTA] CSVs públicos indisponíveis nesta tentativa.",
-    "[ClubElo] Indisponível (This operation was aborted).",
-    "[Fase 1] Concluída em 9.0s → 0 jogos rápidos (Hoje + 48h).",
-    "[TheSportsDB Free] Chave pública gratuita: 0 jogo(s) próximos obtidos.",
-    "[Smart Skip] 86/88 ligas paradas saltadas · 2 verificadas.",
+    "[OpenLigaDB] Jogos futuros recolhidos (grátis/sem chave): 0 jogo(s) BL1/BL2.",
+    "[ClubElo] Indisponível (AbortError).",
+    "[Fase 1] Concluída em 10.1s → 3 jogos rápidos.",
+    "[TheSportsDB Free] 12 ligas consultadas (12 erros) → 0 jogo(s) próximos obtidos.",
+    "[ESPN] 83 ligas OK · 5 erros · 0 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/kor.1: HTTP 400 | soccer/bra.copa_do_brasil: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
-    "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (0 associadas).",
-    "[Concluído em 10.3s] 0 jogos REAIS · Stats reais: 0 · Odds reais: 0."
+    "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (18 associadas).",
+    "[Concluído em 14.0s] 20 jogos REAIS · Stats reais: 6 · Odds reais: 0."
   ],
-  "matches": []
+  "matches": [
+    {
+      "id": "espn_soccer_esp.2_401883300",
+      "matchKey": "Futebol|2026-12-21|celta fortuna|eldense",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "LaLiga 2 (Hypermotion)",
+      "oddsSportKey": "soccer_spain_segunda_division",
+      "fdCode": null,
+      "priority": 2,
+      "date": "2026-12-21T19:30Z",
+      "status": "LIVE",
+      "statusDetail": "74'",
+      "venue": "Balaidos",
+      "home": "RC Celta Fortuna",
+      "away": "Eldense",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "3-7-8",
+        "away": "6-3-9"
+      },
+      "stats": {
+        "xgHome": 1.19,
+        "xgaHome": 1.35,
+        "xgAway": 1.43,
+        "xgaAway": 1.43,
+        "playedHome": 18,
+        "playedAway": 18
+      },
+      "context": {
+        "formHome": "DLDDL",
+        "formAway": "LDLWL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (3-7-8 vs 6-3-9)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_eng.1_401879202",
+      "matchKey": "Futebol|2026-12-21|chelsea|aston villa",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "Premier League",
+      "oddsSportKey": "soccer_epl",
+      "fdCode": "PL",
+      "priority": 1,
+      "date": "2026-12-21T20:00Z",
+      "status": "LIVE",
+      "statusDetail": "49'",
+      "venue": "Stamford Bridge",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "7-2-6",
+        "away": "5-7-3"
+      },
+      "stats": {
+        "xgHome": 1.63,
+        "xgaHome": 1.29,
+        "xgAway": 1.43,
+        "xgaAway": 1.02,
+        "playedHome": 15,
+        "playedAway": 15
+      },
+      "context": {
+        "formHome": "DWWLL",
+        "formAway": "WDDWD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [
+        {
+          "team": "Chelsea",
+          "title": "Alysson scores again to double Aston Villa's lead at Chelsea LIVE!",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/chelsea-vs-aston-villa/live/559598",
+          "date": "2026-12-21T18:30:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Chelsea",
+          "title": "WSL latest: Buurman signs new deal at Chelsea",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/live-blog/12040/13208899/wsl-news-transfers-rumours-gossip-and-womens-football-latest",
+          "date": "2026-12-21T13:30:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Chelsea",
+          "title": "Man City put five past Everton to keep pressure on leaders Chelsea",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/videos/ckj00827ge0do?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-20T18:05:58.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (7-2-6 vs 5-7-3)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_esp.1_401882765",
+      "matchKey": "Futebol|2026-12-21|athletic bilbao|real betis",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "LaLiga",
+      "oddsSportKey": "soccer_spain_la_liga",
+      "fdCode": "PD",
+      "priority": 1,
+      "date": "2026-12-21T20:00Z",
+      "status": "LIVE",
+      "statusDetail": "HT",
+      "venue": "San Mamés",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "6-6-4",
+        "away": "9-4-3"
+      },
+      "stats": {
+        "xgHome": 1.49,
+        "xgaHome": 1.09,
+        "xgAway": 1.77,
+        "xgaAway": 1,
+        "playedHome": 16,
+        "playedAway": 16
+      },
+      "context": {
+        "formHome": "WDWDW",
+        "formAway": "WDDWW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (6-6-4 vs 9-4-3)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_por.1_401885362",
+      "matchKey": "Futebol|2026-12-21|fc famalicao|fc porto",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Liga Portugal Betclic",
+      "oddsSportKey": "soccer_portugal_primeira_liga",
+      "fdCode": "PPL",
+      "priority": 1,
+      "date": "2026-12-21T20:45Z",
+      "status": "LIVE",
+      "statusDetail": "19'",
+      "venue": "Estádio Municipal 22 de Junho",
+      "home": "FC Famalicao",
+      "away": "FC Porto",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "4-5-5",
+        "away": "13-1-0"
+      },
+      "stats": {
+        "xgHome": 1.36,
+        "xgaHome": 1.23,
+        "xgAway": 2.3,
+        "xgaAway": 0.75,
+        "playedHome": 14,
+        "playedAway": 14
+      },
+      "context": {
+        "formHome": "DWLWL",
+        "formAway": "WWWDW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [
+        {
+          "team": "FC Famalicao",
+          "title": "Famalicão-FC Porto (equipas): Farioli muda nove e recupera Pablo Rosario",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/liga/famalicao/famalicao-fc-porto-equipas-farioli-muda-nove-e-recupera-pablo-rosario",
+          "date": "2026-12-21T19:54:34.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "FC Porto",
+          "title": "Mafra \"sem stress\" no Dragão: \"Na Taça é onde podemos viver sonhos\"",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/futebol/taca-portugal/mafra-sem-stress-no-dragao-na-taca-e-onde-podemos-viver-sonhos",
+          "date": "2026-12-21T17:46:37.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "FC Famalicao",
+          "title": "FC Famalicão 0-1 FC Porto ao minuto",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/fc-famalicao-0-1-fc-porto-ao-minuto/1293249",
+          "date": "2026-12-21T21:03:32.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "FC Porto",
+          "title": "Thomas, o big balls de Souness na Luz: «O FC Porto era o mais forte»",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/thomas-o-big-balls-de-souness-na-luz-o-fc-porto-era-o-mais-forte/1293017",
+          "date": "2026-12-21T10:44:04.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "FC Porto",
+          "title": "Violência no desporto diminuiu 13,8 por cento em 2025/26",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/violencia-no-desporto-diminuiu-13-8-por-cento-em-2025-26/1292966",
+          "date": "2026-12-21T10:06:48.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "FC Famalicao",
+          "title": "FC Famalicão x FC Porto: antevisão, ausências e onzes prováveis",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/fc-famalicao-x-fc-porto-antevisao-ausencias-e-onzes-provaveis/1292579",
+          "date": "2026-12-20T23:15:01.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "FC Porto",
+          "title": "FC Porto reage a possível participação disciplinar contra Francesco Farioli",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/fc-porto-reage-a-possivel-participacao-disciplinar-contra-francesco-farioli/1292784",
+          "date": "2026-12-20T22:34:17.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (4-5-5 vs 13-1-0)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_eng.3_401880833",
+      "matchKey": "Futebol|2026-12-22|mansfield town|leyton orient",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Inglaterra",
+      "league": "EFL League One",
+      "oddsSportKey": "soccer_england_league1",
+      "fdCode": null,
+      "priority": 3,
+      "date": "2026-12-22T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "One Call Stadium",
+      "home": "Mansfield Town",
+      "away": "Leyton Orient",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "5-6-7",
+        "away": "8-2-8"
+      },
+      "stats": {
+        "xgHome": 1.35,
+        "xgaHome": 1.27,
+        "xgAway": 1.59,
+        "xgaAway": 1.35,
+        "playedHome": 18,
+        "playedAway": 18
+      },
+      "context": {
+        "formHome": "DLWLL",
+        "formAway": "LLWWW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (5-6-7 vs 8-2-8)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_ita.super_cup_401928184",
+      "matchKey": "Futebol|2026-12-22|inter milan|ss lazio",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Itália",
+      "league": "Supercoppa Italiana",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2026-12-22T20:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "San Siro",
+      "home": "Internazionale",
+      "away": "Lazio",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "WDLDW",
+        "formAway": "WWDWW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [
+        {
+          "team": "Lazio",
+          "title": "Fan protests, relegation fears - Lazio are Serie A's surprise leaders",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmn0d6wep3eko?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-17T16:29:22.000Z",
+          "eventType": "direcao",
+          "severity": 5,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Lazio",
+          "title": "Presidente do Napoli confirma continuidade de Allegri",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/presidente-do-napoli-confirma-continuidade-de-allegri/1293122",
+          "date": "2026-12-21T14:35:14.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_gre.1_401896717",
+      "matchKey": "Futebol|2026-12-23|olympiacos|aek athens",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Grécia",
+      "league": "Super League Grécia",
+      "oddsSportKey": "soccer_greece_super_league",
+      "fdCode": null,
+      "priority": 2,
+      "date": "2026-12-23T18:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Georgios Karaiskakis Stadium",
+      "home": "Olympiacos",
+      "away": "AEK Athens",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "11-2-1",
+        "away": "10-3-1"
+      },
+      "stats": {
+        "xgHome": 2.09,
+        "xgaHome": 0.85,
+        "xgAway": 1.99,
+        "xgaAway": 0.85,
+        "playedHome": 14,
+        "playedAway": 14
+      },
+      "context": {
+        "formHome": "DWDWL",
+        "formAway": "DWWDW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (11-2-1 vs 10-3-1)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_esp.super_cup_401892163",
+      "matchKey": "Futebol|2027-02-02|fc barcelona|atletico madrid",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Espanha",
+      "league": "Supertaça de Espanha",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-02-02T19:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Şükrü Saracoğlu Stadium",
+      "home": "Barcelona",
+      "away": "Atlético Madrid",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "WWWWW",
+        "formAway": "WWDDL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938885",
+      "matchKey": "Futebol|2027-03-26|azerbaijan|san marino",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T17:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Azerbaijan",
+      "away": "San Marino",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "DWWDD",
+        "formAway": "LLLLL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938894",
+      "matchKey": "Futebol|2027-03-26|turkiye|slovakia",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T17:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Türkiye",
+      "away": "Slovakia",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "DLLLL",
+        "formAway": "DDWDW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938890",
+      "matchKey": "Futebol|2027-03-26|albania|finland",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Albania",
+      "away": "Finland",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "WWWLW",
+        "formAway": "WLLWD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401939018",
+      "matchKey": "Futebol|2027-03-26|andorra|italy",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Andorra",
+      "away": "Italy",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "DWLLD",
+        "formAway": "LWWDW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [
+        {
+          "team": "Italy",
+          "title": "Italy beat Spain in doubles decider to lift Davis Cup",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/videos/cxyvd83gr2lpo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-11-29T23:31:33.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Italy",
+          "title": "'For my nation and my friends' - Musetti leads Italy to fourth straight Davis Cup",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-11-29T23:53:23.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Italy",
+          "title": "'Too good' - Alcaraz beats Cobolli to set up Davis Cup doubles decider",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/videos/cq62p5dn6y22o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-11-29T19:58:46.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Italy",
+          "title": "Brilliant Musetti beats Jodar in incredible Davis Cup encounter",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/videos/c6kgrk2jv9z4o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-11-29T18:01:57.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401939010",
+      "matchKey": "Futebol|2027-03-26|greece|kazakhstan",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Greece",
+      "away": "Kazakhstan",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "WLDDW",
+        "formAway": "DLDLL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938901",
+      "matchKey": "Futebol|2027-03-26|kosovo|austria",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Kosovo",
+      "away": "Austria",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "LDDDL",
+        "formAway": "DWDDW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401939011",
+      "matchKey": "Futebol|2027-03-26|liechtenstein|ukraine",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Liechtenstein",
+      "away": "Ukraine",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "LLLDL",
+        "formAway": "WLLLD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401939009",
+      "matchKey": "Futebol|2027-03-26|luxembourg|lithuania",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Luxembourg",
+      "away": "Lithuania",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "LLLLL",
+        "formAway": "WDLWD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938889",
+      "matchKey": "Futebol|2027-03-26|malta|scotland",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Malta",
+      "away": "Scotland",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "DDWDW",
+        "formAway": "LWLWL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [
+        {
+          "team": "Scotland",
+          "title": "Pocognoli - from humble beginnings to Scotland job",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T09:20:06.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938897",
+      "matchKey": "Futebol|2027-03-26|moldova|gibraltar",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Moldova",
+      "away": "Gibraltar",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "LWLWD",
+        "formAway": "DLWDD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401938896",
+      "matchKey": "Futebol|2027-03-26|northern ireland|montenegro",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Northern Ireland",
+      "away": "Montenegro",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "DWDWD",
+        "formAway": "WWDWW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [
+        {
+          "team": "Northern Ireland",
+          "title": "Berlanga to fight Northern Ireland's Coyle on January 29 live on Sky",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/boxing/news/12040/13626542/edgar-berlanga-will-fight-northern-irelands-unbeaten-connor-coyle-on-january-29-in-las-vegas-live-on-sky-sports",
+          "date": "2026-12-21T16:00:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_uefa.euroq_401939023",
+      "matchKey": "Futebol|2027-03-26|switzerland|latvia",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação UEFA Euro",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-03-26T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "",
+      "home": "Switzerland",
+      "away": "Latvia",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "0-0-0",
+        "away": "0-0-0"
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "WDWWW",
+        "formAway": "DLLLD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    }
+  ]
 }

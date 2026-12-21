@@ -1,615 +1,615 @@
 {
   "soccer/por.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/por.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "error"
   },
   "soccer/por.taca.portugal": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/por.league_cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "error"
   },
   "soccer/eng.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/eng.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/eng.3": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/eng.4": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/eng.fa": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/eng.league_cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/eng.w.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/esp.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/esp.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/esp.copa_del_rey": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/esp.super_cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ita.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ita.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ita.coppa_italia": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ita.super_cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ger.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ger.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ger.dfb_pokal": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fra.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fra.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fra.coupe_de_france": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ned.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ned.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ned.cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/bel.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/sco.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/sco.tennents": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/tur.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/gre.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 1,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/aut.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/sui.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/den.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/nor.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/swe.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/irl.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/pol.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "error"
   },
   "soccer/cze.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/rou.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/rus.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.champions": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.europa": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.europa.conf": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.wchampions": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.nations": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.euro": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uefa.euroq": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
-    "lastActive": null,
-    "lastCount": 0,
+    "lastChecked": "2026-12-21T21:07:54.288Z",
+    "lastActive": "2026-12-21T21:07:54.288Z",
+    "lastCount": 12,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.world": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.cwc": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.worldq.uefa": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.worldq.conmebol": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.worldq.concacaf": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.worldq.afc": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.worldq.caf": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/fifa.friendly": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/caf.nations": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/afc.asian.cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/conmebol.america": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/concacaf.gold": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ksa.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/jpn.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/kor.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "error"
   },
   "soccer/aus.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/chn.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/usa.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/usa.nwsl": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/usa.open": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/mex.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/bra.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/bra.2": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/bra.copa_do_brasil": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "error"
   },
   "soccer/arg.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/arg.copa": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/col.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/chi.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/uru.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/ecu.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/per.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/par.1": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/conmebol.libertadores": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/conmebol.sudamericana": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/concacaf.champions": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "soccer/concacaf.leagues.cup": {
-    "lastChecked": "2026-12-20T20:57:18.890Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
-    "lastStatus": "error"
+    "lastStatus": "ok"
   },
   "tennis/atp": {
-    "lastChecked": "2026-12-21T14:35:54.586Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "ok"
   },
   "tennis/wta": {
-    "lastChecked": "2026-12-21T14:35:54.586Z",
+    "lastChecked": "2026-12-21T21:07:54.288Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
