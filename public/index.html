@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>ApexStats v4.3 — Motor Estatístico com APIs Reais</title>
+<title>ApexStats v4.4 — Motor Estatístico com APIs Reais</title>
 <meta name="theme-color" content="#0b0f17" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -304,7 +304,7 @@
     <div class="brand">
       <div class="logo">AS</div>
       <div>
-        <h1>ApexStats v4.3</h1>
+        <h1>ApexStats v4.4</h1>
         <small>Motor 3 Bots · APIs Reais + Separação Estrita REAL vs TESTE/DEMO</small>
       </div>
     </div>
@@ -934,13 +934,16 @@ async function loadFromCloudUrl(customUrl = '') {
     const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const rawMatches = Array.isArray(data.matches) ? data.matches : [];
-    if (!rawMatches.length) return false;
+    if (!data || !Array.isArray(data.matches)) return false;
     state.cloudMode = true;
     state.nodeConnected = false;
-    const evaluated = rawMatches.map(evaluateMatchClientSide);
-    applyServerPayload({ ...data, matches: evaluated }, true);
-    showToast(`☁ Modo Nuvem instantâneo: ${evaluated.length} jogos reais carregados!`);
+    const evaluated = data.matches.map(evaluateMatchClientSide);
+    applyServerPayload({ ...data, matches: evaluated }, evaluated.length > 0);
+    if (evaluated.length > 0) {
+      showToast(`☁ Modo Nuvem: ${evaluated.length} jogos reais carregados!`);
+    } else {
+      showToast('☁ Ficheiro da Nuvem ligado, mas com 0 jogos. Abre "Motores, APIs & Logs" para ver o detalhe.', 5500);
+    }
     return true;
   } catch (err) {
     return false;
@@ -1545,11 +1548,13 @@ window.closeModal = function(id) {
 // =========================================================================
 // Eventos e Inicialização
 // =========================================================================
+const IS_STATIC_HOST = /github\.io|netlify\.app|pages\.dev|vercel\.app/i.test(location.hostname);
+
 document.getElementById('btnSyncReal').addEventListener('click', async () => {
-  if (state.cloudMode && !state.nodeConnected) {
+  if ((state.cloudMode || IS_STATIC_HOST) && !state.nodeConnected) {
     showToast('☁ A recarregar última atualização da Nuvem (GitHub Actions)...');
-    const ok = (await loadFromCloudUrl('./data/real-matches.json')) || (await loadFromCloudUrl(state.cloudUrl));
-    if (!ok) showToast('⚠️ Não foi possível atualizar da nuvem.');
+    const ok = (await loadFromCloudUrl('./data/real-matches.json?t=' + Date.now())) || (await loadFromCloudUrl(state.cloudUrl));
+    if (!ok) showToast('⚠️ Ainda sem dados publicados no GitHub Actions. Corre o workflow em Actions.');
     return;
   }
   fetchFromNode(true);
