@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4.3,
-  "syncedAt": "2026-12-21T04:41:44.309Z",
-  "durationSec": 10.5,
+  "syncedAt": "2026-12-21T14:35:55.656Z",
+  "durationSec": 10.3,
   "daysAhead": 14,
   "smartSkippedCount": 86,
   "totalMonitoredLeagues": 88,
@@ -908,7 +908,7 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-21T04:41:33.805Z] ApexStats v4.3 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-21T14:35:45.381Z] ApexStats v4.3 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] Opcional (sem API_SPORTS_KEY — 100 req/dia grátis cobre o mundo todo).",
     "[Open Tennis ATP/WTA] CSVs públicos indisponíveis nesta tentativa.",
     "[ClubElo] Indisponível (This operation was aborted).",
@@ -918,7 +918,7 @@
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
     "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (0 associadas).",
-    "[Concluído em 10.5s] 0 jogos REAIS · Stats reais: 0 · Odds reais: 0."
+    "[Concluído em 10.3s] 0 jogos REAIS · Stats reais: 0 · Odds reais: 0."
   ],
   "matches": []
 }

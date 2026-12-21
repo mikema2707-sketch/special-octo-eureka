@@ -602,14 +602,14 @@
     "lastStatus": "error"
   },
   "tennis/atp": {
-    "lastChecked": "2026-12-21T04:41:42.964Z",
+    "lastChecked": "2026-12-21T14:35:54.586Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
     "lastStatus": "ok"
   },
   "tennis/wta": {
-    "lastChecked": "2026-12-21T04:41:42.964Z",
+    "lastChecked": "2026-12-21T14:35:54.586Z",
     "lastActive": null,
     "lastCount": 0,
     "lastDaysChecked": 14,
