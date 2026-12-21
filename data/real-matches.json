@@ -1,9 +1,9 @@
 {
   "schemaVersion": 4.4,
-  "syncedAt": "2026-12-21T21:32:50.149Z",
-  "durationSec": 11.9,
+  "syncedAt": "2026-12-21T21:51:24.584Z",
+  "durationSec": 11.4,
   "daysAhead": 14,
-  "smartSkippedCount": 72,
+  "smartSkippedCount": 73,
   "totalMonitoredLeagues": 88,
   "monitoredLeagues": [
     {
@@ -135,8 +135,8 @@
       "path": "soccer/esp.2",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -913,7 +913,7 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-21T21:32:38.257Z] ApexStats v4.4 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-21T21:51:13.217Z] ApexStats v4.4 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] 2026-12-21: TypeError",
     "[API-Sports] 2026-12-22: TypeError",
     "[API-Sports] 2026-12-23: TypeError",
@@ -925,11 +925,11 @@
     "[ClubElo] Indisponível (AbortError).",
     "[Fase 1] Concluída em 10.1s → 3 jogos rápidos.",
     "[TheSportsDB Free] 12 ligas consultadas (12 erros) → 0 jogo(s) próximos obtidos.",
-    "[ESPN] 11 ligas OK · 5 erros · 72 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/kor.1: HTTP 400 | soccer/bra.copa_do_brasil: HTTP 400",
+    "[ESPN] 10 ligas OK · 5 erros · 73 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/kor.1: HTTP 400 | soccer/bra.copa_do_brasil: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
     "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (19 associadas).",
-    "[Concluído em 11.9s] 19 jogos REAIS · Stats reais: 5 · Odds reais: 0."
+    "[Concluído em 11.4s] 19 jogos REAIS · Stats reais: 5 · Odds reais: 0."
   ],
   "matches": [
     {
@@ -945,7 +945,7 @@
       "priority": 1,
       "date": "2026-12-21T20:00Z",
       "status": "LIVE",
-      "statusDetail": "74'",
+      "statusDetail": "90'+3'",
       "venue": "Stamford Bridge",
       "home": "Chelsea",
       "away": "Aston Villa",
@@ -986,7 +986,7 @@
         },
         {
           "team": "Chelsea",
-          "title": "Alysson has red overturned as 10-man Villa hold two-goal lead at Chelsea LIVE!",
+          "title": "Chelsea have another goal disallowed as 10-man Villa hold two-goal lead LIVE!",
           "source": "Sky Sports Football",
           "link": "https://www.skysports.com/football/chelsea-vs-aston-villa/live/559598",
           "date": "2026-12-21T18:30:00.000Z",
@@ -1038,7 +1038,7 @@
       "priority": 1,
       "date": "2026-12-21T20:00Z",
       "status": "LIVE",
-      "statusDetail": "69'",
+      "statusDetail": "88'",
       "venue": "San Mamés",
       "home": "Athletic Club",
       "away": "Real Betis",
@@ -1097,7 +1097,7 @@
       "priority": 1,
       "date": "2026-12-21T20:45Z",
       "status": "LIVE",
-      "statusDetail": "44'",
+      "statusDetail": "HT",
       "venue": "Estádio Municipal 22 de Junho",
       "home": "FC Famalicao",
       "away": "FC Porto",
@@ -1159,22 +1159,22 @@
           "origin": "REAL_RSS"
         },
         {
-          "team": "FC Porto",
-          "title": "Ricardo Pereira treinou com a equipa B do FC Porto: «Preparado para o que aí vem»",
+          "team": "FC Famalicao",
+          "title": "FC Famalicão 1-3 FC Porto ao intervalo",
           "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/ricardo-pereira-treinou-com-a-equipa-b-do-fc-porto-preparado-para-o-que-ai-vem/1293267",
-          "date": "2026-12-21T21:21:29.000Z",
+          "link": "https://www.zerozero.pt/noticias/fc-famalicao-1-3-fc-porto-ao-intervalo/1293249",
+          "date": "2026-12-21T21:36:59.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
         },
         {
-          "team": "FC Famalicao",
-          "title": "FC Famalicão 1-2 FC Porto ao minuto",
+          "team": "FC Porto",
+          "title": "Ricardo Pereira treinou com a equipa B do FC Porto: «Preparado para o que aí vem»",
           "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/fc-famalicao-1-2-fc-porto-ao-minuto/1293249",
-          "date": "2026-12-21T21:18:49.000Z",
+          "link": "https://www.zerozero.pt/noticias/ricardo-pereira-treinou-com-a-equipa-b-do-fc-porto-preparado-para-o-que-ai-vem/1293267",
+          "date": "2026-12-21T21:21:29.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
