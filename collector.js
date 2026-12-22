@@ -1,5 +1,5 @@
 /**
- * collector.js (v4.8)
+ * collector.js (v4.8.1)
  * Correções críticas para GitHub Actions + 9 APIs gratuitas:
  * - Headers realistas de browser + concorrência controlada (5) + timeout 12s (evita bloqueio Akamai/403/429)
  * - ESPN com fallback automático para endpoint sem ?dates= caso o intervalo longo/viragem de ano dê erro 400
@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const {
+  TOP7_COUNTRIES,
   ESPN_LEAGUES,
   RSS_FEEDS,
   canonicalizeName,
@@ -373,9 +374,48 @@ async function fetchEspnLeagueRange(cfg, rangeParam) {
   };
 }
 
+
+// Divide o intervalo em blocos <= 7 dias sem cruzar a viragem de ano (evita erro HTTP 400 na ESPN no Natal/Ano Novo!)
+function buildEspnDateChunks(startDate, daysAhead) {
+  const safe = Math.max(0, Math.min(30, Number(daysAhead) || 14));
+  const chunks = [];
+  let cursor = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth(), startDate.getUTCDate()));
+  const end = new Date(cursor.getTime() + safe * 86400000);
+
+  while (cursor <= end) {
+    let chunkEnd = new Date(Math.min(end.getTime(), cursor.getTime() + 6 * 86400000));
+    // Se cruzar de 31 Dez para 1 Jan, partir exatamente na viragem do ano
+    if (chunkEnd.getUTCFullYear() !== cursor.getUTCFullYear()) {
+      chunkEnd = new Date(Date.UTC(cursor.getUTCFullYear(), 11, 31));
+    }
+    chunks.push(`${fmtYYYYMMDD(cursor)}-${fmtYYYYMMDD(chunkEnd)}`);
+    cursor = new Date(chunkEnd.getTime() + 86400000);
+  }
+  return chunks.length ? chunks : [`${fmtYYYYMMDD(startDate)}-${fmtYYYYMMDD(startDate)}`];
+}
+
+async function fetchEspnLeagueMultiRange(cfg, rangeList) {
+  const ranges = Array.isArray(rangeList) ? rangeList : [rangeList];
+  let merged = [];
+  let bestStatus = 'error';
+  let lastError = null;
+
+  for (const rng of ranges) {
+    const r = await fetchEspnLeagueRange(cfg, rng);
+    if (r.status === 'ok') {
+      bestStatus = 'ok';
+      if (r.matches.length) merged = mergeMatchLists(merged, r.matches);
+    } else if (bestStatus !== 'ok') {
+      bestStatus = r.status;
+      lastError = r.error;
+    }
+  }
+  return { cfg, matches: merged, status: bestStatus, error: bestStatus === 'ok' ? null : lastError };
+}
+
 function shouldSmartSkip(cfg, healthMap, forceFull, skipDays) {
   if (forceFull) return false;
-  if (cfg.priority === 1 && cfg.category === 'Ténis') return false;
+  if (cfg.priority === 1 || TOP7_COUNTRIES.includes(cfg.region)) return false;
   const h = healthMap[cfg.path];
   if (!h) return false;
   if (h.lastStatus === 'error') return false;
@@ -999,7 +1039,7 @@ async function enrichWithFootballData(matches, daysAhead, logs) {
       if (!homeName || !awayName) continue;
 
       const compName = fm?.competition?.name || 'Liga Europeia';
-      const areaName = fm?.area?.name || 'Europa';
+      const areaName = normalizeCountryPT(fm?.area?.name || 'Europa');
       const fdCode = fm?.competition?.code || null;
       const category = fdCode === 'BSA' ? 'Soccer' : 'Futebol';
       const isoDate = fm.utcDate;
@@ -1127,6 +1167,9 @@ async function enrichWithTheOddsApi(matches, logs) {
   const cutoffMs = Date.now() + horizonHours * 3600 * 1000;
 
   const keyPriority = new Map();
+  // Garantir que Liga Portugal Betclic é sempre verificada na The Odds API (mesmo que a ESPN esteja em pausa/cache)
+  keyPriority.set('soccer_portugal_primeira_liga', 0);
+
   for (const m of matches) {
     if (!m.oddsSportKey) continue;
     const ts = Date.parse(m.date);
@@ -1169,12 +1212,60 @@ async function enrichWithTheOddsApi(matches, logs) {
 
     for (const ev of res.data) {
       const isTennisKey = /^tennis_/i.test(sk);
-      const target = matches.find(m =>
+      let target = matches.find(m =>
         (m.oddsSportKey === sk || (isTennisKey && m.category === 'Ténis')) &&
         Math.abs(Date.parse(m.date) - Date.parse(ev.commence_time)) <= 36 * 3600 * 1000 &&
         teamsMatch(m.home, ev.home_team) &&
         teamsMatch(m.away, ev.away_team)
       );
+      // Se a ESPN/TheSportsDB não devolveu este jogo mas a The Odds API tem-no agendado com odds reais, cria-o!
+      if (!target && ev.home_team && ev.away_team && ev.commence_time) {
+        const meta = ESPN_LEAGUES.find(l => l.oddsKey === sk);
+        const cat = isTennisKey ? 'Ténis' : (meta?.category || (/basketball/i.test(sk) ? 'Basquetebol' : 'Futebol'));
+        const reg = meta?.region || (sk.includes('portugal') ? 'Portugal' : 'Internacional');
+        const lgName = meta?.league || ev.sport_title || sk;
+        const isTwoWayNew = cat === 'Ténis' || cat === 'Basquetebol';
+        target = {
+          id: `oddsapi_${ev.id || `${sk}_${Date.parse(ev.commence_time)}`}`,
+          matchKey: makeMatchKey(cat, ev.home_team, ev.away_team, ev.commence_time),
+          dataOrigin: 'REAL_API',
+          sourceName: 'The Odds API',
+          category: cat,
+          region: reg,
+          league: lgName,
+          oddsSportKey: sk,
+          fdCode: meta?.fdCode || null,
+          priority: meta?.priority || 1,
+          date: ev.commence_time,
+          status: Date.parse(ev.commence_time) <= Date.now() ? 'LIVE' : 'SCHEDULED',
+          statusDetail: 'Agendado',
+          venue: '',
+          home: ev.home_team,
+          away: ev.away_team,
+          records: { home: null, away: null },
+          stats: isTwoWayNew
+            ? { eloHome: 1580, eloAway: 1560, playedHome: 0, playedAway: 0 }
+            : { xgHome: 1.40, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
+          context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
+          odds: {},
+          news: [],
+          h2h: [],
+          rosters: { home: [], away: [] },
+          resilienceHome: 3,
+          resilienceAway: 3,
+          provenance: {
+            fixture: 'REAL',
+            stats: 'TESTE',
+            statsNote: 'A aguardar ClubElo / classificação',
+            odds: 'TESTE',
+            oddsNote: 'A recolher odds...',
+            roster: 'TESTE',
+            h2h: 'TESTE',
+            news: 'TESTE'
+          }
+        };
+        matches.push(target);
+      }
       if (!target) continue;
 
       const parsedOdds = {};
@@ -1381,12 +1472,12 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   const skipDays = Math.max(1, Number(process.env.SMART_SKIP_DAYS || 7));
   const healthMap = readJsonFile(HEALTH_PATH, {});
   const tStart = Date.now();
-  const logs = [`[${new Date().toISOString()}] ApexStats v4.8 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
+  const logs = [`[${new Date().toISOString()}] ApexStats v4.8.1 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
 
   const now = new Date();
-  const range48h = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + Math.min(safeDays, 2) * 86400000))}`;
-  const espnDays = Math.min(safeDays, 7);
-  const rangeEspn = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + espnDays * 86400000))}`;
+  const chunks48h = buildEspnDateChunks(now, Math.min(safeDays, 2));
+  const chunksFull = buildEspnDateChunks(now, Math.min(safeDays, 14));
+  const chunksWeek = buildEspnDateChunks(now, Math.min(safeDays, 7));
 
   const skippedLeagues = [];
   const activeToScan = [];
@@ -1401,7 +1492,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   onProgress({ phase: 1, pct: 15, text: `Fase 1 rápida: ${phase1Leagues.length} ligas principais + ClubElo + OpenLigaDB...` });
 
   const [p1EspnResults, apiSportsMatches, apiSportsBasketMatches, openLigaMatches, clubEloMap, tennisEloMap] = await Promise.all([
-    mapPool(phase1Leagues, 5, (cfg) => fetchEspnLeagueRange(cfg, safeDays <= 2 ? rangeEspn : range48h)),
+    mapPool(phase1Leagues, 5, (cfg) => fetchEspnLeagueMultiRange(cfg, chunks48h)),
     collectFromApiSports(safeDays, logs),
     collectFromApiSportsBasketball(safeDays, logs),
     collectFromOpenLigaDB(safeDays, logs),
@@ -1423,12 +1514,18 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   onPhase1(phase1Matches);
 
   const p2Tasks = [];
-  if (safeDays > 2) for (const cfg of phase1Leagues) p2Tasks.push({ cfg, range: rangeEspn });
-  for (const cfg of phase2Leagues) p2Tasks.push({ cfg, range: rangeEspn });
+  if (safeDays > 2) {
+    // Ligas Priority 1 (incl. Portugal, Top 7, NBA, Ténis) consultam TODOS os blocos até 14 dias (mesmo na viragem do ano!)
+    for (const cfg of phase1Leagues) p2Tasks.push({ cfg, ranges: chunksFull });
+  }
+  for (const cfg of phase2Leagues) {
+    const useFull = TOP7_COUNTRIES.includes(cfg.region);
+    p2Tasks.push({ cfg, ranges: useFull ? chunksFull : chunksWeek });
+  }
 
   onProgress({ phase: 2, pct: 60, text: `Fase 2: ${p2Tasks.length} ligas (${skippedLeagues.length} Smart Skip) + TheSportsDB (23 ligas)...` });
   const [p2EspnResults, tsdbMatches] = await Promise.all([
-    mapPool(p2Tasks, 5, (t) => fetchEspnLeagueRange(t.cfg, t.range)),
+    mapPool(p2Tasks, 5, (t) => fetchEspnLeagueMultiRange(t.cfg, t.ranges)),
     collectFromTheSportsDB(safeDays, logs)
   ]);
 
@@ -1488,14 +1585,14 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   logs.push(`[ESPN] ${espnOkCount} ligas OK · ${espnErrCount} erros · ${skippedLeagues.length} Smart Skip.${sampleErrors.size ? ` Exemplos erro: ${[...sampleErrors].join(' | ')}` : ''}`);
 
   onProgress({ phase: 2, pct: 80, text: 'A cruzar ClubElo, OpenLigaDB, Open Tennis, football-data, Odds (48h) e RSS...' });
-  allMatches = enrichWithClubElo(allMatches, clubEloMap, logs);
-  allMatches = enrichWithTennisElo(allMatches, tennisEloMap, logs);
-  const olRes = await enrichWithOpenLigaDB(allMatches, logs);
-  allMatches = olRes.matches;
   allMatches = await enrichWithFootballData(allMatches, safeDays, logs);
   const oddsRes = await enrichWithTheOddsApi(allMatches, logs);
   allMatches = oddsRes.matches;
   allMatches = await enrichWithApiSportsOdds(allMatches, logs);
+  allMatches = enrichWithClubElo(allMatches, clubEloMap, logs);
+  allMatches = enrichWithTennisElo(allMatches, tennisEloMap, logs);
+  const olRes = await enrichWithOpenLigaDB(allMatches, logs);
+  allMatches = olRes.matches;
   allMatches = await enrichWithRealNewsRSS(allMatches, logs, forceFull);
 
   allMatches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -1510,7 +1607,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   logs.push(`[Concluído em ${totalSec}s] ${allMatches.length} jogos REAIS · Stats reais: ${withRealStats} · Odds reais: ${withRealOdds}.`);
 
   const payload = {
-    schemaVersion: 4.8,
+    schemaVersion: 4.81,
     syncedAt: new Date().toISOString(),
     durationSec: Number(totalSec),
     daysAhead: safeDays,
