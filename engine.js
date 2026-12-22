@@ -1,6 +1,6 @@
 /**
- * engine.js (v4.2)
- * Motor estatístico ApexStats v4.2:
+ * engine.js (v4.8)
+ * Motor estatístico ApexStats v4.8:
  * - Bot 1 (Força Base, sem odds):
  *     * Futebol/Soccer: Poisson Dixon-Coles 0..10 (suporta xG/golos reais e/ou ClubElo real)
  *     * Futsal: Poisson ritmo & eficácia
@@ -113,10 +113,26 @@ function timeDecayWeight(isoDate, nowMs = Date.now(), halfLifeDays = 4) {
 
 // Bot 1: Força Base (ZERO odds)
 function runBot1(match) {
-  const isTwoWay = match.category === 'Ténis';
+  const isTennis = match.category === 'Ténis';
+  const isBasket = match.category === 'Basquetebol';
   const s = match.stats || {};
 
-  if (isTwoWay) {
+  if (isBasket) {
+    const eloH = Number.isFinite(s.eloHome) ? s.eloHome : 1560;
+    const eloA = Number.isFinite(s.eloAway) ? s.eloAway : 1550;
+    // Fator casa em Basquetebol (~+65 Elo ≈ +2.5 a +3 pontos médios)
+    const homeAdv = match.neutralVenue ? 0 : 65;
+    const diff = (eloH - eloA) + homeAdv;
+    const pH = clamp(1 / (1 + Math.pow(10, -diff / 400)), 0.05, 0.95);
+    return {
+      isTwoWay: true,
+      probs: [pH, 1 - pH],
+      modelLabel: 'Elo Basquetebol (2-Way · c/ Prolong.)',
+      summary: `Elo ${Math.round(eloH)}${homeAdv ? ' (+65 casa)' : ''} vs ${Math.round(eloA)}`
+    };
+  }
+
+  if (isTennis) {
     const eloH = Number.isFinite(s.eloHome) ? s.eloHome : 1600;
     const eloA = Number.isFinite(s.eloAway) ? s.eloAway : 1600;
     const surfDelta = (Number(s.surfaceBonusHome) || 0) - (Number(s.surfaceBonusAway) || 0);
@@ -310,19 +326,23 @@ function evaluateOdds(match, finalProbs, bestIdx) {
   const bookmakers = Object.keys(oddsMap).filter(bk => {
     const o = oddsMap[bk];
     if (!o) return false;
-    return match.category === 'Ténis'
+    return (match.category === 'Ténis' || match.category === 'Basquetebol')
       ? (o.home > 1.01 && o.away > 1.01)
       : (o.home > 1.01 && o.draw > 1.01 && o.away > 1.01);
   });
 
   if (bookmakers.length === 0) {
-    const fairOdd = +(1 / clamp(finalProbs[bestIdx], 0.02, 0.99)).toFixed(2);
+    const pModel = clamp(finalProbs[bestIdx], 0.02, 0.98);
+    const fairOdd = +(1 / pModel).toFixed(2);
+    // Odd de mercado estimada com margem típica de corretora (~5%) — SEMPRE sinalizada como estimada/TESTE
+    const estimatedMarketOdd = +Math.max(1.03, (1 / (pModel * 1.05))).toFixed(2);
     return {
       hasRealOdds: false,
       refBookmaker: null,
       bestBookmaker: null,
       bestOdd: null,
       fairOdd,
+      estimatedMarketOdd,
       marketProb: null,
       evPct: null,
       kellyQuarterPct: null,
@@ -332,14 +352,14 @@ function evaluateOdds(match, finalProbs, bestIdx) {
 
   const refBk = bookmakers.find(b => b.toLowerCase().includes('pinnacle')) || bookmakers[0];
   const refObj = oddsMap[refBk];
-  const refArr = match.category === 'Ténis'
+  const refArr = (match.category === 'Ténis' || match.category === 'Basquetebol')
     ? [refObj.home, refObj.away]
     : [refObj.home, refObj.draw, refObj.away];
 
   const vigPct = +((refArr.reduce((s, o) => s + 1 / o, 0) - 1) * 100).toFixed(2);
   const noVigProbs = removeVigPower(refArr);
 
-  const keyName = match.category === 'Ténis'
+  const keyName = (match.category === 'Ténis' || match.category === 'Basquetebol')
     ? (bestIdx === 0 ? 'home' : 'away')
     : (bestIdx === 0 ? 'home' : bestIdx === 1 ? 'draw' : 'away');
 
@@ -359,12 +379,14 @@ function evaluateOdds(match, finalProbs, bestIdx) {
   const rawKelly = bestOdd > 1 ? ((pModel * (bestOdd - 1) - (1 - pModel)) / (bestOdd - 1)) : 0;
   const kellyQuarterPct = +clamp(rawKelly * 0.25 * 100, 0, 3.0).toFixed(2);
 
+  const estimatedMarketOdd = +Math.max(1.03, (1 / (pModel * 1.05))).toFixed(2);
   return {
     hasRealOdds: match.provenance?.odds === 'REAL',
     refBookmaker: refBk,
     bestBookmaker,
     bestOdd: +bestOdd.toFixed(2),
     fairOdd,
+    estimatedMarketOdd,
     marketProb: noVigProbs ? +(noVigProbs[bestIdx] * 100).toFixed(1) : null,
     evPct,
     kellyQuarterPct,

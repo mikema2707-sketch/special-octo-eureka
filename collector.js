@@ -1,5 +1,5 @@
 /**
- * collector.js (v4.4)
+ * collector.js (v4.8)
  * Correções críticas para GitHub Actions + 9 APIs gratuitas:
  * - Headers realistas de browser + concorrência controlada (5) + timeout 12s (evita bloqueio Akamai/403/429)
  * - ESPN com fallback automático para endpoint sem ?dates= caso o intervalo longo/viragem de ano dê erro 400
@@ -38,6 +38,25 @@ const BROWSER_HEADERS = {
   'Accept': 'application/json, text/plain, */*',
   'Accept-Language': 'en-US,en;q=0.9,pt;q=0.8'
 };
+
+const COUNTRY_PT_MAP = {
+  'Portugal': 'Portugal', 'England': 'Inglaterra', 'Spain': 'Espanha', 'Italy': 'Itália',
+  'Germany': 'Alemanha', 'France': 'França', 'Netherlands': 'Países Baixos', 'Belgium': 'Bélgica',
+  'Scotland': 'Escócia', 'Turkey': 'Turquia', 'Greece': 'Grécia', 'Austria': 'Áustria',
+  'Switzerland': 'Suíça', 'Denmark': 'Dinamarca', 'Norway': 'Noruega', 'Sweden': 'Suécia',
+  'Finland': 'Finlândia', 'Ireland': 'Irlanda', 'Poland': 'Polónia', 'Czech-Republic': 'Chéquia',
+  'Romania': 'Roménia', 'Croatia': 'Croácia', 'Serbia': 'Sérvia', 'Ukraine': 'Ucrânia',
+  'Hungary': 'Hungria', 'Bulgaria': 'Bulgária', 'Cyprus': 'Chipre', 'Wales': 'País de Gales',
+  'Russia': 'Rússia', 'Saudi-Arabia': 'Arábia Saudita', 'Japan': 'Japão', 'South-Korea': 'Coreia do Sul',
+  'Australia': 'Austrália', 'India': 'Índia', 'Thailand': 'Tailândia', 'Malaysia': 'Malásia',
+  'Indonesia': 'Indonésia', 'Singapore': 'Singapura', 'Qatar': 'Catar', 'United-Arab-Emirates': 'Emirados Árabes',
+  'Brazil': 'Brasil', 'Mexico': 'México', 'Colombia': 'Colômbia', 'Uruguay': 'Uruguai',
+  'Ecuador': 'Equador', 'Paraguay': 'Paraguai', 'Bolivia': 'Bolívia', 'Costa-Rica': 'Costa Rica',
+  'USA': 'EUA / Canadá', 'Canada': 'EUA / Canadá', 'South-Africa': 'África do Sul', 'Egypt': 'Egito'
+};
+function normalizeCountryPT(raw) {
+  return COUNTRY_PT_MAP[raw] || raw || 'Internacional';
+}
 
 const AMERICAS_COUNTRIES = new Set([
   'USA', 'Canada', 'Mexico', 'Brazil', 'Argentina', 'Colombia', 'Chile',
@@ -234,13 +253,22 @@ function parseEspnEvents(cfg, data) {
       if (Array.isArray(comp.odds) && comp.odds.length > 0) {
         for (const od of comp.odds) {
           const provName = od?.provider?.name || 'ESPN Bet';
-          const hDec = americanToDecimal(od?.homeTeamOdds?.moneyLine);
-          const aDec = americanToDecimal(od?.awayTeamOdds?.moneyLine);
-          const dDec = americanToDecimal(od?.drawOdds?.moneyLine);
-          if (cfg.category === 'Ténis' && hDec && aDec) {
+          const toDec = (val) => {
+            if (val === null || val === undefined || val === '') return null;
+            const num = Number(String(val).replace('+', ''));
+            if (!Number.isFinite(num) || num === 0) return null;
+            // Se estiver entre 1.01 e 40 e tiver decimais ou < 100 positivo sem sinal, pode já ser decimal
+            if (num > 1.01 && num < 50 && String(val).includes('.')) return +num.toFixed(2);
+            return americanToDecimal(num);
+          };
+          const hDec = toDec(od?.homeTeamOdds?.moneyLine ?? od?.moneyline?.home?.close?.odds ?? od?.moneyline?.home?.open?.odds);
+          const aDec = toDec(od?.awayTeamOdds?.moneyLine ?? od?.moneyline?.away?.close?.odds ?? od?.moneyline?.away?.open?.odds);
+          const dDec = toDec(od?.drawOdds?.moneyLine ?? od?.moneyline?.draw?.close?.odds ?? od?.moneyline?.draw?.open?.odds);
+          const isTwoWaySport = cfg.category === 'Ténis' || cfg.category === 'Basquetebol';
+          if (isTwoWaySport && hDec && aDec) {
             oddsObj[provName] = { home: hDec, away: aDec };
             hasRealOdds = true;
-          } else if (cfg.category !== 'Ténis' && hDec && aDec && dDec) {
+          } else if (!isTwoWaySport && hDec && aDec && dDec) {
             oddsObj[provName] = { home: hDec, draw: dDec, away: aDec };
             hasRealOdds = true;
           }
@@ -269,12 +297,14 @@ function parseEspnEvents(cfg, data) {
         surface: cfg.category === 'Ténis' ? (/clay|roland/i.test(ev.name || '') ? 'Terra Batida' : /grass|wimbledon/i.test(ev.name || '') ? 'Relva' : 'Piso Rápido') : null,
         format: cfg.category === 'Ténis' ? (isGrandSlam && cfg.path === 'tennis/atp' ? 'Bo5' : 'Bo3') : null,
         records: { home: recHome || null, away: recAway || null },
-        stats: cfg.category === 'Ténis'
+        stats: (cfg.category === 'Ténis' || cfg.category === 'Basquetebol')
           ? {
-              eloHome: stH ? stH.eloApprox : 1620,
-              eloAway: stA ? stA.eloApprox : 1600,
+              eloHome: stH ? stH.eloApprox : (cfg.category === 'Basquetebol' ? 1560 : 1620),
+              eloAway: stA ? stA.eloApprox : (cfg.category === 'Basquetebol' ? 1550 : 1600),
               surfaceBonusHome: 0,
-              surfaceBonusAway: 0
+              surfaceBonusAway: 0,
+              playedHome: stH ? stH.played : 0,
+              playedAway: stA ? stA.played : 0
             }
           : {
               xgHome: stH ? stH.xgApprox : 1.40,
@@ -692,18 +722,33 @@ function enrichWithTennisElo(matches, playersMap, logs) {
 // 5. TheSportsDB Free Public API (chave pública "3", 12 grandes ligas!)
 async function collectFromTheSportsDB(daysAhead, logs) {
   const leagueIds = [
+    // Portugal (Top 7)
     { id: '4344', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal Betclic', oddsKey: 'soccer_portugal_primeira_liga', fdCode: 'PPL' },
     { id: '4628', category: 'Futebol', region: 'Portugal', league: 'Liga Portugal 2 Meu Super', oddsKey: null, fdCode: null },
+    { id: '4510', category: 'Futebol', region: 'Portugal', league: 'Taça de Portugal', oddsKey: null, fdCode: null },
+    // Resto Top 7 Europa
     { id: '4328', category: 'Futebol', region: 'Inglaterra', league: 'Premier League', oddsKey: 'soccer_epl', fdCode: 'PL' },
     { id: '4329', category: 'Futebol', region: 'Inglaterra', league: 'EFL Championship', oddsKey: 'soccer_efl_champ', fdCode: 'ELC' },
     { id: '4335', category: 'Futebol', region: 'Espanha', league: 'LaLiga', oddsKey: 'soccer_spain_la_liga', fdCode: 'PD' },
+    { id: '4400', category: 'Futebol', region: 'Espanha', league: 'LaLiga 2 (Hypermotion)', oddsKey: 'soccer_spain_segunda_division', fdCode: null },
     { id: '4332', category: 'Futebol', region: 'Itália', league: 'Serie A', oddsKey: 'soccer_italy_serie_a', fdCode: 'SA' },
     { id: '4331', category: 'Futebol', region: 'Alemanha', league: 'Bundesliga', oddsKey: 'soccer_germany_bundesliga', fdCode: 'BL1' },
     { id: '4334', category: 'Futebol', region: 'França', league: 'Ligue 1', oddsKey: 'soccer_france_ligue_1', fdCode: 'FL1' },
+    { id: '4401', category: 'Futebol', region: 'França', league: 'Ligue 2', oddsKey: 'soccer_france_ligue_two', fdCode: null },
     { id: '4337', category: 'Futebol', region: 'Países Baixos', league: 'Eredivisie', oddsKey: 'soccer_netherlands_eredivisie', fdCode: 'DED' },
     { id: '4480', category: 'Futebol', region: 'Europa (UEFA)', league: 'UEFA Champions League', oddsKey: 'soccer_uefa_champs_league', fdCode: 'CL' },
+    // Américas (América Latina + Norte)
+    { id: '4351', category: 'Soccer', region: 'Brasil', league: 'Brasileirão Série A', oddsKey: 'soccer_brazil_campeonato', fdCode: 'BSA' },
+    { id: '4406', category: 'Soccer', region: 'Argentina', league: 'Liga Profesional Argentina', oddsKey: 'soccer_argentina_primera_division', fdCode: null },
+    { id: '4350', category: 'Soccer', region: 'México', league: 'Liga MX', oddsKey: 'soccer_mexico_ligamx', fdCode: null },
     { id: '4346', category: 'Soccer', region: 'EUA / Canadá', league: 'MLS', oddsKey: 'soccer_usa_mls', fdCode: null },
-    { id: '4351', category: 'Soccer', region: 'Brasil', league: 'Brasileirão Série A', oddsKey: 'soccer_brazil_campeonato', fdCode: 'BSA' }
+    // Basquetebol (Américas & Europa)
+    { id: '4387', category: 'Basquetebol', region: 'EUA / Canadá', league: 'NBA', oddsKey: 'basketball_nba', fdCode: null },
+    { id: '4546', category: 'Basquetebol', region: 'Europa', league: 'EuroLeague Basketball', oddsKey: 'basketball_euroleague', fdCode: null },
+    { id: '4547', category: 'Basquetebol', region: 'Europa', league: 'EuroCup Basketball', oddsKey: null, fdCode: null },
+    { id: '4408', category: 'Basquetebol', region: 'Espanha', league: 'Liga ACB (Endesa)', oddsKey: null, fdCode: null },
+    { id: '4475', category: 'Basquetebol', region: 'Turquia', league: 'Basketbol Süper Ligi (Turquia)', oddsKey: null, fdCode: null },
+    { id: '4431', category: 'Basquetebol', region: 'Inglaterra', league: 'British Basketball League', oddsKey: null, fdCode: null }
   ];
 
   const collected = [];
@@ -743,7 +788,9 @@ async function collectFromTheSportsDB(daysAhead, logs) {
         home,
         away,
         records: { home: null, away: null },
-        stats: { xgHome: 1.40, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
+        stats: cfg.category === 'Basquetebol'
+          ? { eloHome: 1560, eloAway: 1550, playedHome: 0, playedAway: 0 }
+          : { xgHome: 1.40, xgaHome: 1.25, xgAway: 1.25, xgaAway: 1.35, playedHome: 0, playedAway: 0 },
         context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
         odds: {},
         news: [],
@@ -765,7 +812,7 @@ async function collectFromTheSportsDB(daysAhead, logs) {
     }
   });
 
-  logs.push(`[TheSportsDB Free] 12 ligas consultadas (${errors} erros) → ${collected.length} jogo(s) próximos obtidos.`);
+  logs.push(`[TheSportsDB Free] 23 ligas consultadas (Top 7, Europa, Américas & Basquetebol) (${errors} erros) → ${collected.length} jogo(s) próximos obtidos.`);
   return collected;
 }
 
@@ -798,9 +845,10 @@ async function collectFromApiSports(daysAhead, logs) {
       const awayName = item?.teams?.away?.name || '';
       if (!homeName || !awayName) continue;
 
-      const country = item?.league?.country || 'Internacional';
+      const rawCountry = item?.league?.country || 'Internacional';
+      const country = normalizeCountryPT(rawCountry);
       const leagueName = item?.league?.name || 'Liga Mundial';
-      const category = AMERICAS_COUNTRIES.has(country) ? 'Soccer' : 'Futebol';
+      const category = AMERICAS_COUNTRIES.has(rawCountry) ? 'Soccer' : 'Futebol';
       const isoDate = item?.fixture?.date || `${dateStr}T12:00:00Z`;
       const isLive = ['1H', 'HT', '2H', 'ET', 'BT', 'P', 'LIVE'].includes(st);
 
@@ -843,6 +891,80 @@ async function collectFromApiSports(daysAhead, logs) {
   });
 
   logs.push(`[API-Sports] ${reqOk}/${dates.length} dia(s) consultados → ${collected.length} jogos mundiais.`);
+  return collected;
+}
+
+
+// 6b. API-Sports Basketball (OPCIONAL GRÁTIS: 100 pedidos/dia na mesma API_SPORTS_KEY — cobre NBA, EuroLeague, Liga Betclic PT, ACB!)
+async function collectFromApiSportsBasketball(daysAhead, logs) {
+  const apiKey = process.env.API_SPORTS_KEY;
+  if (!apiKey) return [];
+
+  const maxDays = Math.min(Math.max(1, Number(process.env.API_SPORTS_BASKET_DAYS || 3)), daysAhead + 1);
+  const now = new Date();
+  const dates = Array.from({ length: maxDays }, (_, i) => fmtISODate(new Date(now.getTime() + i * 86400000)));
+  const collected = [];
+  let reqOk = 0;
+
+  await mapPool(dates, 2, async (dateStr) => {
+    const url = `https://v1.basketball.api-sports.io/games?date=${dateStr}`;
+    const res = await fetchJsonSafe(url, { 'x-apisports-key': apiKey }, 11000);
+    if (!res.ok || !Array.isArray(res.data?.response)) return;
+    reqOk++;
+    for (const item of res.data.response) {
+      const st = item?.status?.short || 'NS';
+      if (['FT', 'AOT', 'POST', 'CANC', 'SUSP', 'AWD', 'ABD'].includes(st)) continue;
+      const homeName = item?.teams?.home?.name || '';
+      const awayName = item?.teams?.away?.name || '';
+      if (!homeName || !awayName) continue;
+
+      const country = normalizeCountryPT(item?.country?.name || 'Internacional');
+      const leagueName = item?.league?.name || 'Liga Basquetebol';
+      const isoDate = item?.date || `${dateStr}T19:00:00Z`;
+      const isLive = ['Q1', 'Q2', 'Q3', 'Q4', 'OT', 'BT', 'HT'].includes(st);
+
+      collected.push({
+        id: `apisports_bk_${item.id}`,
+        matchKey: makeMatchKey('Basquetebol', homeName, awayName, isoDate),
+        dataOrigin: 'REAL_API',
+        sourceName: 'API-Sports Basketball',
+        category: 'Basquetebol',
+        region: country,
+        league: leagueName,
+        oddsSportKey: /nba/i.test(leagueName) ? 'basketball_nba' : /euroleague/i.test(leagueName) ? 'basketball_euroleague' : null,
+        priority: /nba|euroleague|portugal|acb/i.test(`${leagueName} ${country}`) ? 1 : 2,
+        date: isoDate,
+        status: isLive ? 'LIVE' : 'SCHEDULED',
+        statusDetail: item?.status?.long || 'Agendado',
+        venue: '',
+        home: homeName,
+        away: awayName,
+        records: { home: null, away: null },
+        stats: { eloHome: 1560, eloAway: 1550, playedHome: 0, playedAway: 0 },
+        context: { formHome: '', formAway: '', absencesHome: 0, absencesAway: 0, restDaysHome: 3, restDaysAway: 3 },
+        odds: {},
+        news: [],
+        h2h: [],
+        rosters: { home: [], away: [] },
+        resilienceHome: 3,
+        resilienceAway: 3,
+        provenance: {
+          fixture: 'REAL',
+          stats: 'TESTE',
+          statsNote: 'Elo base Basquetebol (TESTE)',
+          odds: 'TESTE',
+          oddsNote: 'Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente',
+          roster: 'TESTE',
+          h2h: 'TESTE',
+          news: 'TESTE'
+        }
+      });
+    }
+  });
+
+  if (reqOk > 0) {
+    logs.push(`[API-Sports Basketball] ${reqOk}/${dates.length} dia(s) → ${collected.length} jogos mundiais de Basquetebol.`);
+  }
   return collected;
 }
 
@@ -1000,8 +1122,8 @@ async function enrichWithTheOddsApi(matches, logs) {
   }
 
   const region = process.env.ODDS_REGION || 'eu';
-  const maxLeagues = Math.max(1, Math.min(50, Number(process.env.ODDS_MAX_LEAGUES || 12)));
-  const horizonHours = Math.max(12, Math.min(336, Number(process.env.ODDS_HORIZON_HOURS || 48)));
+  const maxLeagues = Math.max(1, Math.min(50, Number(process.env.ODDS_MAX_LEAGUES || 16)));
+  const horizonHours = Math.max(12, Math.min(336, Number(process.env.ODDS_HORIZON_HOURS || 72)));
   const cutoffMs = Date.now() + horizonHours * 3600 * 1000;
 
   const keyPriority = new Map();
@@ -1012,6 +1134,20 @@ async function enrichWithTheOddsApi(matches, logs) {
     const p = m.priority || 3;
     if (!keyPriority.has(m.oddsSportKey) || p < keyPriority.get(m.oddsSportKey)) {
       keyPriority.set(m.oddsSportKey, p);
+    }
+  }
+
+  // Se houver jogos de Ténis nas próximas 48h, descobre automaticamente torneios ATP/WTA ativos (pedido /v4/sports custa 0 créditos!)
+  const hasHotTennis = matches.some(m => m.category === 'Ténis' && Number.isFinite(Date.parse(m.date)) && Date.parse(m.date) <= cutoffMs);
+  if (hasHotTennis) {
+    const spRes = await fetchJsonSafe(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(apiKey)}`, {}, 8000);
+    if (spRes.ok && Array.isArray(spRes.data)) {
+      const tennisKeys = spRes.data
+        .filter(s => s.active && /^tennis_(atp|wta)_/i.test(s.key))
+        .slice(0, 3);
+      for (const tk of tennisKeys) {
+        if (!keyPriority.has(tk.key)) keyPriority.set(tk.key, 1);
+      }
     }
   }
 
@@ -1032,8 +1168,9 @@ async function enrichWithTheOddsApi(matches, logs) {
     }
 
     for (const ev of res.data) {
+      const isTennisKey = /^tennis_/i.test(sk);
       const target = matches.find(m =>
-        m.oddsSportKey === sk &&
+        (m.oddsSportKey === sk || (isTennisKey && m.category === 'Ténis')) &&
         Math.abs(Date.parse(m.date) - Date.parse(ev.commence_time)) <= 36 * 3600 * 1000 &&
         teamsMatch(m.home, ev.home_team) &&
         teamsMatch(m.away, ev.away_team)
@@ -1048,7 +1185,7 @@ async function enrichWithTheOddsApi(matches, logs) {
         const outA = h2h.outcomes.find(o => teamsMatch(o.name, ev.away_team));
         const outD = h2h.outcomes.find(o => /draw|empate/i.test(o.name));
         if (outH && outA) {
-          parsedOdds[bk.title || bk.key] = target.category === 'Ténis'
+          parsedOdds[bk.title || bk.key] = (target.category === 'Ténis' || target.category === 'Basquetebol')
             ? { home: outH.price, away: outA.price }
             : (outD ? { home: outH.price, draw: outD.price, away: outA.price } : null);
           if (!parsedOdds[bk.title || bk.key]) delete parsedOdds[bk.title || bk.key];
@@ -1066,6 +1203,55 @@ async function enrichWithTheOddsApi(matches, logs) {
 
   logs.push(`[The Odds API] Janela quente ${horizonHours}h: ${selectedKeys.length} liga(s) → ${matchedCount} jogo(s) com odds reais. Quota restante: ${quotaRemaining ?? 'N/D'}.`);
   return { matches, quotaRemaining };
+}
+
+
+// 8b. API-Sports Pre-Match Odds (OPCIONAL GRÁTIS: usa a mesma API_SPORTS_KEY — apenas 2 pedidos para hoje + amanhã!)
+async function enrichWithApiSportsOdds(matches, logs) {
+  const apiKey = process.env.API_SPORTS_KEY;
+  if (!apiKey) return matches;
+
+  const now = new Date();
+  const dates = [fmtISODate(now), fmtISODate(new Date(now.getTime() + 86400000))];
+  let matched = 0;
+
+  for (const dateStr of dates) {
+    const url = `https://v3.football.api-sports.io/odds?date=${dateStr}&bet=1`;
+    const res = await fetchJsonSafe(url, { 'x-apisports-key': apiKey }, 12000);
+    if (!res.ok || !Array.isArray(res.data?.response)) continue;
+
+    for (const row of res.data.response) {
+      const fixId = row?.fixture?.id;
+      if (!fixId) continue;
+      const target = matches.find(m => m.id === `apisports_${fixId}`);
+      if (!target) continue;
+
+      const parsed = {};
+      for (const bk of (row.bookmakers || []).slice(0, 6)) {
+        const mw = (bk.bets || []).find(b => b.id === 1 || /match winner/i.test(b.name || ''));
+        if (!mw || !Array.isArray(mw.values)) continue;
+        const vH = mw.values.find(v => v.value === 'Home');
+        const vD = mw.values.find(v => v.value === 'Draw');
+        const vA = mw.values.find(v => v.value === 'Away');
+        const oH = Number(vH?.odd), oD = Number(vD?.odd), oA = Number(vA?.odd);
+        if (oH > 1.01 && oD > 1.01 && oA > 1.01) {
+          parsed[bk.name || `Bookie ${bk.id}`] = { home: +oH.toFixed(2), draw: +oD.toFixed(2), away: +oA.toFixed(2) };
+        }
+      }
+
+      if (Object.keys(parsed).length > 0) {
+        target.odds = { ...(target.odds || {}), ...parsed };
+        target.provenance.odds = 'REAL';
+        target.provenance.oddsNote = `API-Sports Odds (${Object.keys(parsed).length} corretoras reais)`;
+        matched++;
+      }
+    }
+  }
+
+  if (matched > 0) {
+    logs.push(`[API-Sports Odds] Odds reais pré-jogo associadas a ${matched} jogo(s) de hoje/amanhã.`);
+  }
+  return matches;
 }
 
 // 9. RSS Bot 3 (GRÁTIS, SEM CHAVE, cache 3h + ETag/304)
@@ -1195,7 +1381,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   const skipDays = Math.max(1, Number(process.env.SMART_SKIP_DAYS || 7));
   const healthMap = readJsonFile(HEALTH_PATH, {});
   const tStart = Date.now();
-  const logs = [`[${new Date().toISOString()}] ApexStats v4.4 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
+  const logs = [`[${new Date().toISOString()}] ApexStats v4.8 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
 
   const now = new Date();
   const range48h = `${fmtYYYYMMDD(now)}-${fmtYYYYMMDD(new Date(now.getTime() + Math.min(safeDays, 2) * 86400000))}`;
@@ -1214,15 +1400,16 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
 
   onProgress({ phase: 1, pct: 15, text: `Fase 1 rápida: ${phase1Leagues.length} ligas principais + ClubElo + OpenLigaDB...` });
 
-  const [p1EspnResults, apiSportsMatches, openLigaMatches, clubEloMap, tennisEloMap] = await Promise.all([
+  const [p1EspnResults, apiSportsMatches, apiSportsBasketMatches, openLigaMatches, clubEloMap, tennisEloMap] = await Promise.all([
     mapPool(phase1Leagues, 5, (cfg) => fetchEspnLeagueRange(cfg, safeDays <= 2 ? rangeEspn : range48h)),
     collectFromApiSports(safeDays, logs),
+    collectFromApiSportsBasketball(safeDays, logs),
     collectFromOpenLigaDB(safeDays, logs),
     loadClubEloMap(logs),
     loadTennisEloRatings(logs)
   ]);
 
-  let phase1Matches = mergeMatchLists([...apiSportsMatches], openLigaMatches);
+  let phase1Matches = mergeMatchLists(mergeMatchLists([...apiSportsMatches], apiSportsBasketMatches), openLigaMatches);
   for (const r of p1EspnResults) {
     if (r.matches.length) phase1Matches = mergeMatchLists(phase1Matches, r.matches);
   }
@@ -1239,7 +1426,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   if (safeDays > 2) for (const cfg of phase1Leagues) p2Tasks.push({ cfg, range: rangeEspn });
   for (const cfg of phase2Leagues) p2Tasks.push({ cfg, range: rangeEspn });
 
-  onProgress({ phase: 2, pct: 60, text: `Fase 2: ${p2Tasks.length} ligas (${skippedLeagues.length} Smart Skip) + TheSportsDB (12 ligas)...` });
+  onProgress({ phase: 2, pct: 60, text: `Fase 2: ${p2Tasks.length} ligas (${skippedLeagues.length} Smart Skip) + TheSportsDB (23 ligas)...` });
   const [p2EspnResults, tsdbMatches] = await Promise.all([
     mapPool(p2Tasks, 5, (t) => fetchEspnLeagueRange(t.cfg, t.range)),
     collectFromTheSportsDB(safeDays, logs)
@@ -1259,7 +1446,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
     }
   }
 
-  let allMatches = mergeMatchLists(mergeMatchLists([...apiSportsMatches], openLigaMatches), tsdbMatches);
+  let allMatches = mergeMatchLists(mergeMatchLists(mergeMatchLists([...apiSportsMatches], apiSportsBasketMatches), openLigaMatches), tsdbMatches);
   const monitoredLeagues = [];
   const nowIso = new Date().toISOString();
   const sampleErrors = new Set();
@@ -1308,6 +1495,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   allMatches = await enrichWithFootballData(allMatches, safeDays, logs);
   const oddsRes = await enrichWithTheOddsApi(allMatches, logs);
   allMatches = oddsRes.matches;
+  allMatches = await enrichWithApiSportsOdds(allMatches, logs);
   allMatches = await enrichWithRealNewsRSS(allMatches, logs, forceFull);
 
   allMatches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -1322,7 +1510,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   logs.push(`[Concluído em ${totalSec}s] ${allMatches.length} jogos REAIS · Stats reais: ${withRealStats} · Odds reais: ${withRealOdds}.`);
 
   const payload = {
-    schemaVersion: 4.4,
+    schemaVersion: 4.8,
     syncedAt: new Date().toISOString(),
     durationSec: Number(totalSec),
     daysAhead: safeDays,

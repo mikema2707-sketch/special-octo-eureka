@@ -1,6 +1,6 @@
 /**
- * server.js (v4.2)
- * Servidor local ApexStats v4.3 (Node.js 18+, ZERO dependências externas).
+ * server.js (v4.8)
+ * Servidor local ApexStats v4.8 (Node.js 18+, ZERO dependências externas).
  * - GET  /api/status        -> estado do servidor, APIs e chaves
  * - GET  /api/matches       -> jogos reais em cache + manuais + cálculos dos 3 Bots
  * - GET  /api/sync-stream   -> Sincronização em 2 tempos via SSE (Fase 1 Hoje+48h imediata -> Fase 2 completa)
@@ -119,7 +119,7 @@ function buildCombinedPayload(queryParams, overrideMatches = null) {
 
   return {
     nodeConnected: true,
-    version: '4.3.0',
+    version: '4.8.0',
     isSyncing,
     syncedAt: cached?.syncedAt || null,
     durationSec: cached?.durationSec || null,
@@ -165,10 +165,11 @@ function createManualMatchObject(body, idxSuffix = 0) {
   const oD = Number(body.oddDraw);
   const oA = Number(body.oddAway);
   let hasOdds = false;
-  if (body.category === 'Ténis' && oH > 1.01 && oA > 1.01) {
+  const isTwoWay = body.category === 'Ténis' || body.category === 'Basquetebol';
+  if (isTwoWay && oH > 1.01 && oA > 1.01) {
     odds[bk] = { home: oH, away: oA };
     hasOdds = true;
-  } else if (body.category !== 'Ténis' && oH > 1.01 && oD > 1.01 && oA > 1.01) {
+  } else if (!isTwoWay && oH > 1.01 && oD > 1.01 && oA > 1.01) {
     odds[bk] = { home: oH, draw: oD, away: oA };
     hasOdds = true;
   }
@@ -190,8 +191,8 @@ function createManualMatchObject(body, idxSuffix = 0) {
     away: String(body.away).trim(),
     surface: body.category === 'Ténis' ? (body.surface || 'Piso Rápido') : null,
     format: body.category === 'Ténis' ? (body.format || 'Bo3') : null,
-    stats: body.category === 'Ténis'
-      ? { eloHome: Number(body.eloHome) || 1680, eloAway: Number(body.eloAway) || 1620, surfaceBonusHome: 0, surfaceBonusAway: 0 }
+    stats: (body.category === 'Ténis' || body.category === 'Basquetebol')
+      ? { eloHome: Number(body.eloHome) || (body.category === 'Basquetebol' ? 1600 : 1680), eloAway: Number(body.eloAway) || (body.category === 'Basquetebol' ? 1560 : 1620), surfaceBonusHome: 0, surfaceBonusAway: 0 }
       : {
           xgHome: Number(body.xgHome) || (body.category === 'Futsal' ? 3.5 : 1.55),
           xgaHome: Number(body.xgaHome) || (body.category === 'Futsal' ? 2.4 : 1.15),
@@ -241,7 +242,7 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, {
       ok: true,
       nodeConnected: true,
-      version: '4.3.0',
+      version: '4.8.0',
       isSyncing,
       syncedAt: cached?.syncedAt || null,
       cachedCount: cached?.matches?.length || 0,
@@ -409,7 +410,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log('=======================================================');
-  console.log(`  ApexStats v4.3 (Smart Skip + SSE + ClubElo) ativo em:`);
+  console.log(`  ApexStats v4.8 (Smart Skip + SSE + ClubElo) ativo em:`);
   console.log(`  --> http://localhost:${PORT}`);
   console.log('=======================================================');
   if (AUTO_SYNC_MINUTES > 0) {
