@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4.8,
-  "syncedAt": "2026-12-22T13:35:29.097Z",
-  "durationSec": 11.2,
+  "syncedAt": "2026-12-22T13:36:19.125Z",
+  "durationSec": 11.6,
   "daysAhead": 14,
   "smartSkippedCount": 94,
   "totalMonitoredLeagues": 118,
@@ -1219,7 +1219,7 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-22T13:35:17.931Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-22T13:36:07.560Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] 2026-12-22: TypeError",
     "[API-Sports] 2026-12-23: TypeError",
     "[API-Sports] 2026-12-24: TypeError",
@@ -1229,13 +1229,13 @@
     "[Open Tennis ATP/WTA] CSVs públicos indisponíveis nesta tentativa.",
     "[OpenLigaDB] Jogos futuros recolhidos (grátis/sem chave): 0 jogo(s) BL1/BL2.",
     "[ClubElo] Indisponível (AbortError).",
-    "[Fase 1] Concluída em 10.0s → 0 jogos rápidos.",
+    "[Fase 1] Concluída em 10.1s → 0 jogos rápidos.",
     "[TheSportsDB Free] 23 ligas consultadas (Top 7, Europa, Américas & Basquetebol) (23 erros) → 0 jogo(s) próximos obtidos.",
     "[ESPN] 13 ligas OK · 11 erros · 94 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/cro.1: HTTP 400 | soccer/srb.1: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
     "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (15 associadas).",
-    "[Concluído em 11.2s] 25 jogos REAIS · Stats reais: 6 · Odds reais: 5."
+    "[Concluído em 11.6s] 25 jogos REAIS · Stats reais: 6 · Odds reais: 5."
   ],
   "matches": [
     {
@@ -1606,17 +1606,6 @@
       "news": [
         {
           "team": "Ayr United",
-          "title": "US to host Billie Jean King Cup Finals from 2027",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-21T14:25:59.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Ayr United",
           "title": "Man Utd want Espanyol's Fernandez - Tuesday's gossip",
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sport/football/articles/cm7885gnddp0o?at_medium=RSS&at_campaign=rss",
@@ -1687,6 +1676,17 @@
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sounds/play/p0pvhhhd?at_medium=RSS&at_campaign=rss",
           "date": "2026-12-21T21:12:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "US to host Billie Jean King Cup Finals from 2027",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T14:25:59.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -2519,10 +2519,10 @@
       "news": [
         {
           "team": "Scotland",
-          "title": "The Briton who remains in demand in NBA at 74",
-          "source": "BBC Sport Basketball",
-          "link": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-04-14T06:15:15.000Z",
+          "title": "Pocognoli - from humble beginnings to Scotland job",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T09:20:06.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -2530,10 +2530,10 @@
         },
         {
           "team": "Scotland",
-          "title": "Pocognoli - from humble beginnings to Scotland job",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-21T09:20:06.000Z",
+          "title": "The Briton who remains in demand in NBA at 74",
+          "source": "BBC Sport Basketball",
+          "link": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-04-14T06:15:15.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
