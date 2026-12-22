@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4.8,
-  "syncedAt": "2026-12-22T13:41:30.015Z",
-  "durationSec": 11.3,
+  "syncedAt": "2026-12-22T20:57:23.189Z",
+  "durationSec": 11.7,
   "daysAhead": 14,
   "smartSkippedCount": 94,
   "totalMonitoredLeagues": 118,
@@ -671,7 +671,7 @@
       "league": "Indian Super League (ISL)",
       "path": "soccer/ind.1",
       "priority": 3,
-      "count": 1,
+      "count": 0,
       "status": "ok",
       "skipped": false
     },
@@ -1199,13 +1199,13 @@
     }
   ],
   "summary": {
-    "totalReal": 25,
-    "todayReal": 3,
+    "totalReal": 24,
+    "todayReal": 2,
     "futureReal": 22,
-    "withRealStats": 6,
+    "withRealStats": 5,
     "withRealOdds": 5,
-    "withoutRealOdds": 20,
-    "oddsQuotaRemaining": null
+    "withoutRealOdds": 19,
+    "oddsQuotaRemaining": "498"
   },
   "apiStatus": {
     "espn": true,
@@ -1216,10 +1216,10 @@
     "rss": true,
     "apiSportsKeyConfigured": true,
     "footballDataKeyConfigured": false,
-    "oddsApiKeyConfigured": false
+    "oddsApiKeyConfigured": true
   },
   "logs": [
-    "[2026-12-22T13:41:18.725Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-22T20:57:11.486Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] 2026-12-22: TypeError",
     "[API-Sports] 2026-12-23: TypeError",
     "[API-Sports] 2026-12-24: TypeError",
@@ -1233,70 +1233,11 @@
     "[TheSportsDB Free] 23 ligas consultadas (Top 7, Europa, Américas & Basquetebol) (23 erros) → 0 jogo(s) próximos obtidos.",
     "[ESPN] 13 ligas OK · 11 erros · 94 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/cro.1: HTTP 400 | soccer/srb.1: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
-    "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
-    "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (15 associadas).",
-    "[Concluído em 11.3s] 25 jogos REAIS · Stats reais: 6 · Odds reais: 5."
+    "[The Odds API] Janela quente 72h: 2 liga(s) → 1 jogo(s) com odds reais. Quota restante: 498.",
+    "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (18 associadas).",
+    "[Concluído em 11.7s] 24 jogos REAIS · Stats reais: 5 · Odds reais: 5."
   ],
   "matches": [
-    {
-      "id": "espn_soccer_ind.1_401925378",
-      "matchKey": "Futebol|2026-12-22|goa|mohun bagan super giant",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Índia",
-      "league": "Indian Super League (ISL)",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 3,
-      "date": "2026-12-22T14:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Pandit Jawaharlal Nehru Stadium",
-      "home": "FC GOA",
-      "away": "Mohun Bagan Super Giant",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "4-3-2",
-        "away": "6-2-2"
-      },
-      "stats": {
-        "xgHome": 1.59,
-        "xgaHome": 1.05,
-        "xgAway": 1.82,
-        "xgaAway": 1.02,
-        "playedHome": 9,
-        "playedAway": 10
-      },
-      "context": {
-        "formHome": "DWWLW",
-        "formAway": "DLDWW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (4-3-2 vs 6-2-2)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
     {
       "id": "espn_soccer_eng.3_401880833",
       "matchKey": "Futebol|2026-12-22|mansfield town|leyton orient",
@@ -1309,8 +1250,8 @@
       "fdCode": null,
       "priority": 2,
       "date": "2026-12-22T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
+      "status": "LIVE",
+      "statusDetail": "56'",
       "venue": "One Call Stadium",
       "home": "Mansfield Town",
       "away": "Leyton Orient",
@@ -1338,9 +1279,74 @@
       },
       "odds": {
         "DraftKings": {
-          "home": 2,
-          "draw": 3.65,
-          "away": 3.55
+          "home": 2.05,
+          "draw": 3.5,
+          "away": 3.45
+        },
+        "Unibet (NL)": {
+          "home": 1.32,
+          "draw": 4,
+          "away": 10
+        },
+        "LeoVegas (SE)": {
+          "home": 1.24,
+          "draw": 3.85,
+          "away": 10
+        },
+        "Unibet (SE)": {
+          "home": 1.3,
+          "draw": 4.2,
+          "away": 10.5
+        },
+        "Coolbet": {
+          "home": 1.36,
+          "draw": 4,
+          "away": 12
+        },
+        "Pinnacle": {
+          "home": 1.35,
+          "draw": 4.42,
+          "away": 10.43
+        },
+        "Marathon Bet": {
+          "home": 1.27,
+          "draw": 4.3,
+          "away": 10.25
+        },
+        "888sport": {
+          "home": 1.33,
+          "draw": 4.2,
+          "away": 9
+        },
+        "William Hill": {
+          "home": 1.35,
+          "draw": 4.2,
+          "away": 9.5
+        },
+        "Matchbook": {
+          "home": 1.39,
+          "draw": 4.7,
+          "away": 12.5
+        },
+        "Tipico": {
+          "home": 1.35,
+          "draw": 4.3,
+          "away": 7.5
+        },
+        "Betfair": {
+          "home": 1.39,
+          "draw": 4.7,
+          "away": 13
+        },
+        "Nordic Bet": {
+          "home": 1.31,
+          "draw": 3.9,
+          "away": 10.5
+        },
+        "Betsson": {
+          "home": 1.31,
+          "draw": 3.9,
+          "away": 10.5
         }
       },
       "news": [],
@@ -1356,7 +1362,7 @@
         "stats": "REAL",
         "statsNote": "Registo época real (5-6-7 vs 8-2-8)",
         "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
+        "oddsNote": "The Odds API (13 corretoras reais)",
         "roster": "TESTE",
         "h2h": "TESTE",
         "news": "REAL"
@@ -1374,8 +1380,8 @@
       "fdCode": null,
       "priority": 2,
       "date": "2026-12-22T20:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
+      "status": "LIVE",
+      "statusDetail": "HT",
       "venue": "San Siro",
       "home": "Internazionale",
       "away": "Lazio",
@@ -1403,12 +1409,24 @@
       },
       "odds": {
         "DraftKings": {
-          "home": 1.77,
-          "draw": 4.1,
-          "away": 4.2
+          "home": 1.8,
+          "draw": 4,
+          "away": 4.1
         }
       },
-      "news": [],
+      "news": [
+        {
+          "team": "Lazio",
+          "title": "Fan protests, relegation fears - Lazio are Serie A's surprise leaders",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmn0d6wep3eko?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-17T16:29:22.000Z",
+          "eventType": "direcao",
+          "severity": 5,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
       "h2h": [],
       "rosters": {
         "home": [],
@@ -1468,8 +1486,8 @@
       },
       "odds": {
         "DraftKings": {
-          "home": 1.83,
-          "draw": 3.65,
+          "home": 1.87,
+          "draw": 3.7,
           "away": 3.95
         }
       },
@@ -1533,9 +1551,9 @@
       },
       "odds": {
         "DraftKings": {
-          "home": 4,
-          "draw": 3.7,
-          "away": 1.8
+          "home": 4.1,
+          "draw": 3.65,
+          "away": 1.83
         }
       },
       "news": [],
@@ -1598,29 +1616,18 @@
       },
       "odds": {
         "DraftKings": {
-          "home": 1.63,
-          "draw": 3.95,
-          "away": 4.8
+          "home": 1.69,
+          "draw": 3.85,
+          "away": 4.9
         }
       },
       "news": [
         {
           "team": "Ayr United",
-          "title": "'I lost my career overnight' - How Copping rebuilt after head injury",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/football/news/12040/13616687/bobby-copping-interview-forced-to-quit-football-due-to-head-injury-but-now-reinventing-himself-at-lincoln-city",
-          "date": "2026-12-22T12:00:00.000Z",
-          "eventType": "lesao",
-          "severity": 4,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Ayr United",
-          "title": "The tactical tweak that could save Man Utd from relegation",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/football/news/12040/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league",
-          "date": "2026-12-22T11:34:00.000Z",
+          "title": "US to host Billie Jean King Cup Finals from 2027",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T14:25:59.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -1628,10 +1635,43 @@
         },
         {
           "team": "Ayr United",
-          "title": "Man Utd want Espanyol's Fernandez - Tuesday's gossip",
+          "title": "Arsenal's clashes with Man Utd and Liverpool among games live on Sky in February",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/news/12040/13626432/premier-league-fixtures-on-sky-sports-arsenal-vs-liverpool-and-man-utd-vs-arsenal-among-live-games",
+          "date": "2026-12-22T16:15:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Man Utd consider Toney move as January striker search intensifies",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/news/12040/13626854/man-utd-transfer-news-ivan-toney-among-striker-targets-as-united-consider-january-move-for-al-ahli-forward",
+          "date": "2026-12-22T16:00:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Man Utd consider move for England striker Toney",
           "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cm7885gnddp0o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-21T20:47:06.000Z",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmx2240r5p43o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-22T19:46:42.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Man Utd target Watkins has 'no interest' in Premier League return",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmdxxr2yzkj9o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-22T10:12:36.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -1650,28 +1690,6 @@
         },
         {
           "team": "Ayr United",
-          "title": "Arsenal edge five-goal contest to leave Man Utd bottom at Christmas",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-20T20:03:21.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Ayr United",
-          "title": "Striker, centre-back and left-back - rock-bottom Man Utd's January transfer plan",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cmvggxz6ve3wo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-21T14:14:15.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Ayr United",
           "title": "Man Utd players need to acknowledge relegation battle - Rooney",
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sport/football/videos/cm4ggdll5g5do?at_medium=RSS&at_campaign=rss",
@@ -1683,10 +1701,10 @@
         },
         {
           "team": "Ayr United",
-          "title": "Man Utd bottom of the table at Christmas - what does history tell us?",
+          "title": "Striker, centre-back and left-back - rock-bottom Man Utd's January transfer plan",
           "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/c6jrrd7gr1d2o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-20T18:53:52.000Z",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmvggxz6ve3wo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T14:14:15.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -1931,10 +1949,21 @@
       "news": [
         {
           "team": "Barcelona",
-          "title": "Pavlidis entra no top-10: como está a corrida pela Bota de Ouro?",
-          "source": "Maisfutebol (PT)",
-          "link": "https://maisfutebol.iol.pt/bota-de-ouro/vangelis-pavlidis/pavlidis-entra-no-top-10-como-esta-a-corrida-pela-bota-de-ouro",
-          "date": "2026-12-22T11:06:18.000Z",
+          "title": "Barcelona admite possibilidade de jogar toda a época 2027/2028 em Montjuic",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/barcelona-admite-possibilidade-de-jogar-toda-a-epoca-2027-2028-em-montjuic/1293540",
+          "date": "2026-12-22T19:42:20.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Barcelona",
+          "title": "Patri Guijarro prolonga história de mais de uma década em Barcelona",
+          "source": "ZeroZero (PT)",
+          "link": "https://www.zerozero.pt/noticias/patri-guijarro-prolonga-historia-de-mais-de-uma-decada-em-barcelona/1293518",
+          "date": "2026-12-22T17:55:45.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -2519,10 +2548,10 @@
       "news": [
         {
           "team": "Scotland",
-          "title": "Pocognoli - from humble beginnings to Scotland job",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-21T09:20:06.000Z",
+          "title": "The Briton who remains in demand in NBA at 74",
+          "source": "BBC Sport Basketball",
+          "link": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-04-14T06:15:15.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -2530,10 +2559,21 @@
         },
         {
           "team": "Scotland",
-          "title": "The Briton who remains in demand in NBA at 74",
-          "source": "BBC Sport Basketball",
-          "link": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-04-14T06:15:15.000Z",
+          "title": "Scotland forward Davidson to join Tottenham",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/c9333v514ynyo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-22T14:43:21.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Scotland",
+          "title": "Pocognoli - from humble beginnings to Scotland job",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T09:20:06.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
