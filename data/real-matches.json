@@ -1,10 +1,10 @@
 {
-  "schemaVersion": 4.4,
-  "syncedAt": "2026-12-22T00:12:34.531Z",
-  "durationSec": 11.2,
+  "schemaVersion": 4.8,
+  "syncedAt": "2026-12-22T13:30:59.548Z",
+  "durationSec": 13.6,
   "daysAhead": 14,
-  "smartSkippedCount": 73,
-  "totalMonitoredLeagues": 88,
+  "smartSkippedCount": 76,
+  "totalMonitoredLeagues": 118,
   "monitoredLeagues": [
     {
       "category": "Futebol",
@@ -13,15 +13,15 @@
       "path": "soccer/por.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
       "region": "Portugal",
       "league": "Liga Portugal 2 Meu Super",
       "path": "soccer/por.2",
-      "priority": 2,
+      "priority": 1,
       "count": 0,
       "status": "error",
       "error": "HTTP 400",
@@ -55,8 +55,8 @@
       "path": "soccer/eng.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -73,7 +73,7 @@
       "region": "Inglaterra",
       "league": "EFL League One",
       "path": "soccer/eng.3",
-      "priority": 3,
+      "priority": 2,
       "count": 1,
       "status": "ok",
       "skipped": false
@@ -125,8 +125,8 @@
       "path": "soccer/esp.1",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -311,6 +311,16 @@
     {
       "category": "Futebol",
       "region": "Escócia",
+      "league": "Scottish Championship",
+      "path": "soccer/sco.2",
+      "priority": 3,
+      "count": 2,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Escócia",
       "league": "Scottish Cup",
       "path": "soccer/sco.tennents",
       "priority": 3,
@@ -390,6 +400,16 @@
     },
     {
       "category": "Futebol",
+      "region": "Finlândia",
+      "league": "Veikkausliiga",
+      "path": "soccer/fin.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
       "region": "Irlanda",
       "league": "League of Ireland",
       "path": "soccer/irl.1",
@@ -428,6 +448,91 @@
       "count": 0,
       "status": "smart-skipped",
       "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Croácia",
+      "league": "HNL (Croácia)",
+      "path": "soccer/cro.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Sérvia",
+      "league": "SuperLiga Sérvia",
+      "path": "soccer/srb.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Ucrânia",
+      "league": "Premier League Ucrânia",
+      "path": "soccer/ukr.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Hungria",
+      "league": "NB I (Hungria)",
+      "path": "soccer/hun.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Bulgária",
+      "league": "First League Bulgária",
+      "path": "soccer/bul.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Israel",
+      "league": "Ligat HaAl (Israel)",
+      "path": "soccer/isr.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Chipre",
+      "league": "1.ª Divisão Chipre",
+      "path": "soccer/cyp.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "País de Gales",
+      "league": "Cymru Premier",
+      "path": "soccer/wal.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Futebol",
@@ -511,126 +616,6 @@
     },
     {
       "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Campeonato do Mundo FIFA",
-      "path": "soccer/fifa.world",
-      "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Mundial de Clubes FIFA",
-      "path": "soccer/fifa.cwc",
-      "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Qualificação Mundial — Europa",
-      "path": "soccer/fifa.worldq.uefa",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Qualificação Mundial — América do Sul",
-      "path": "soccer/fifa.worldq.conmebol",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Qualificação Mundial — CONCACAF",
-      "path": "soccer/fifa.worldq.concacaf",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Qualificação Mundial — Ásia",
-      "path": "soccer/fifa.worldq.afc",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (FIFA)",
-      "league": "Qualificação Mundial — África",
-      "path": "soccer/fifa.worldq.caf",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Mundial (Seleções)",
-      "league": "Jogos Particulares (Seleções)",
-      "path": "soccer/fifa.friendly",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "África (CAF)",
-      "league": "Taça das Nações Africanas (CAN)",
-      "path": "soccer/caf.nations",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "Ásia (AFC)",
-      "league": "Taça Asiática (AFC)",
-      "path": "soccer/afc.asian.cup",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "América do Sul (CONMEBOL)",
-      "league": "Copa América",
-      "path": "soccer/conmebol.america",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
-      "region": "América do Norte (CONCACAF)",
-      "league": "Gold Cup",
-      "path": "soccer/concacaf.gold",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Futebol",
       "region": "Arábia Saudita",
       "league": "Saudi Pro League",
       "path": "soccer/ksa.1",
@@ -644,7 +629,7 @@
       "region": "Japão",
       "league": "J1 League",
       "path": "soccer/jpn.1",
-      "priority": 3,
+      "priority": 2,
       "count": 0,
       "status": "smart-skipped",
       "skipped": true
@@ -654,7 +639,7 @@
       "region": "Coreia do Sul",
       "league": "K League 1",
       "path": "soccer/kor.1",
-      "priority": 3,
+      "priority": 2,
       "count": 0,
       "status": "error",
       "error": "HTTP 400",
@@ -665,7 +650,7 @@
       "region": "Austrália",
       "league": "A-League",
       "path": "soccer/aus.1",
-      "priority": 3,
+      "priority": 2,
       "count": 0,
       "status": "smart-skipped",
       "skipped": true
@@ -676,6 +661,297 @@
       "league": "Chinese Super League",
       "path": "soccer/chn.1",
       "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Índia",
+      "league": "Indian Super League (ISL)",
+      "path": "soccer/ind.1",
+      "priority": 3,
+      "count": 1,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Tailândia",
+      "league": "Thai League 1",
+      "path": "soccer/tha.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Indonésia",
+      "league": "Liga 1 Indonésia",
+      "path": "soccer/idn.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Malásia",
+      "league": "Malaysia Super League",
+      "path": "soccer/mys.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Singapura",
+      "league": "Singapore Premier League",
+      "path": "soccer/sgp.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Ásia (AFC)",
+      "league": "AFC Champions League Elite",
+      "path": "soccer/afc.champions",
+      "priority": 2,
+      "count": 1,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Ásia (AFC)",
+      "league": "Taça Asiática (AFC)",
+      "path": "soccer/afc.asian.cup",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Brasil",
+      "league": "Brasileirão Série A",
+      "path": "soccer/bra.1",
+      "priority": 1,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Brasil",
+      "league": "Brasileirão Série B",
+      "path": "soccer/bra.2",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Brasil",
+      "league": "Copa do Brasil",
+      "path": "soccer/bra.copa_do_brasil",
+      "priority": 2,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "path": "soccer/arg.1",
+      "priority": 1,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Copa Argentina",
+      "path": "soccer/arg.copa",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "México",
+      "league": "Liga MX",
+      "path": "soccer/mex.1",
+      "priority": 1,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "México",
+      "league": "Liga de Expansión MX",
+      "path": "soccer/mex.2",
+      "priority": 3,
+      "count": 1,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Colômbia",
+      "league": "Liga BetPlay (Colômbia)",
+      "path": "soccer/col.1",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Chile",
+      "league": "Primera División Chile",
+      "path": "soccer/chi.1",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Uruguai",
+      "league": "Primera División Uruguai",
+      "path": "soccer/uru.1",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Equador",
+      "league": "LigaPro Equador",
+      "path": "soccer/ecu.1",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Peru",
+      "league": "Liga 1 Peru",
+      "path": "soccer/per.1",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Paraguai",
+      "league": "Primera División Paraguai",
+      "path": "soccer/par.1",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "Bolívia",
+      "league": "División Profesional Bolívia",
+      "path": "soccer/bol.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Venezuela",
+      "league": "Liga FUTVE (Venezuela)",
+      "path": "soccer/ven.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Costa Rica",
+      "league": "Primera División Costa Rica",
+      "path": "soccer/crc.1",
+      "priority": 3,
+      "count": 1,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Guatemala",
+      "league": "Liga Nacional Guatemala",
+      "path": "soccer/gua.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "Honduras",
+      "league": "Liga Nacional Honduras",
+      "path": "soccer/hon.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "El Salvador",
+      "league": "Primera División El Salvador",
+      "path": "soccer/slv.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Copa Libertadores",
+      "path": "soccer/conmebol.libertadores",
+      "priority": 1,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Copa Sul-Americana",
+      "path": "soccer/conmebol.sudamericana",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Copa América",
+      "path": "soccer/conmebol.america",
+      "priority": 2,
       "count": 0,
       "status": "smart-skipped",
       "skipped": true
@@ -712,147 +988,6 @@
     },
     {
       "category": "Soccer",
-      "region": "México",
-      "league": "Liga MX",
-      "path": "soccer/mex.1",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Brasil",
-      "league": "Brasileirão Série A",
-      "path": "soccer/bra.1",
-      "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Brasil",
-      "league": "Brasileirão Série B",
-      "path": "soccer/bra.2",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Brasil",
-      "league": "Copa do Brasil",
-      "path": "soccer/bra.copa_do_brasil",
-      "priority": 2,
-      "count": 0,
-      "status": "error",
-      "error": "HTTP 400",
-      "skipped": false
-    },
-    {
-      "category": "Soccer",
-      "region": "Argentina",
-      "league": "Liga Profesional Argentina",
-      "path": "soccer/arg.1",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Argentina",
-      "league": "Copa Argentina",
-      "path": "soccer/arg.copa",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Colômbia",
-      "league": "Liga BetPlay (Colômbia)",
-      "path": "soccer/col.1",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Chile",
-      "league": "Primera División Chile",
-      "path": "soccer/chi.1",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Uruguai",
-      "league": "Primera División Uruguai",
-      "path": "soccer/uru.1",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Equador",
-      "league": "LigaPro Equador",
-      "path": "soccer/ecu.1",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Peru",
-      "league": "Liga 1 Peru",
-      "path": "soccer/per.1",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "Paraguai",
-      "league": "Primera División Paraguai",
-      "path": "soccer/par.1",
-      "priority": 3,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "América do Sul (CONMEBOL)",
-      "league": "Copa Libertadores",
-      "path": "soccer/conmebol.libertadores",
-      "priority": 1,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
-      "region": "América do Sul (CONMEBOL)",
-      "league": "Copa Sul-Americana",
-      "path": "soccer/conmebol.sudamericana",
-      "priority": 2,
-      "count": 0,
-      "status": "smart-skipped",
-      "skipped": true
-    },
-    {
-      "category": "Soccer",
       "region": "América do Norte (CONCACAF)",
       "league": "CONCACAF Champions Cup",
       "path": "soccer/concacaf.champions",
@@ -870,6 +1005,177 @@
       "count": 0,
       "status": "smart-skipped",
       "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Norte (CONCACAF)",
+      "league": "Gold Cup",
+      "path": "soccer/concacaf.gold",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Campeonato do Mundo FIFA",
+      "path": "soccer/fifa.world",
+      "priority": 1,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (FIFA)",
+      "league": "Mundial de Clubes FIFA",
+      "path": "soccer/fifa.cwc",
+      "priority": 1,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Europa (UEFA)",
+      "league": "Qualificação Mundial — Europa",
+      "path": "soccer/fifa.worldq.uefa",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Sul (CONMEBOL)",
+      "league": "Qualificação Mundial — América do Sul",
+      "path": "soccer/fifa.worldq.conmebol",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Soccer",
+      "region": "América do Norte (CONCACAF)",
+      "league": "Qualificação Mundial — CONCACAF",
+      "path": "soccer/fifa.worldq.concacaf",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Ásia (AFC)",
+      "league": "Qualificação Mundial — Ásia",
+      "path": "soccer/fifa.worldq.afc",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "África (CAF)",
+      "league": "Qualificação Mundial — África",
+      "path": "soccer/fifa.worldq.caf",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "Mundial (Seleções)",
+      "league": "Jogos Particulares (Seleções)",
+      "path": "soccer/fifa.friendly",
+      "priority": 3,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "África (CAF)",
+      "league": "Taça das Nações Africanas (CAN)",
+      "path": "soccer/caf.nations",
+      "priority": 2,
+      "count": 0,
+      "status": "smart-skipped",
+      "skipped": true
+    },
+    {
+      "category": "Futebol",
+      "region": "África do Sul",
+      "league": "Betway Premiership (África do Sul)",
+      "path": "soccer/rsa.1",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Futebol",
+      "region": "Egito",
+      "league": "Egyptian Premier League",
+      "path": "soccer/egy.1",
+      "priority": 3,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 400",
+      "skipped": false
+    },
+    {
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "path": "basketball/nba",
+      "priority": 1,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "path": "basketball/mens-college-basketball",
+      "priority": 2,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "WNBA",
+      "path": "basketball/wnba",
+      "priority": 2,
+      "count": 3,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Feminino)",
+      "path": "basketball/womens-college-basketball",
+      "priority": 3,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
+    },
+    {
+      "category": "Basquetebol",
+      "region": "Austrália",
+      "league": "NBL (Austrália)",
+      "path": "basketball/nbl",
+      "priority": 2,
+      "count": 0,
+      "status": "ok",
+      "skipped": false
     },
     {
       "category": "Ténis",
@@ -893,12 +1199,12 @@
     }
   ],
   "summary": {
-    "totalReal": 16,
-    "todayReal": 2,
-    "futureReal": 14,
-    "withRealStats": 2,
-    "withRealOdds": 0,
-    "withoutRealOdds": 16,
+    "totalReal": 25,
+    "todayReal": 3,
+    "futureReal": 22,
+    "withRealStats": 6,
+    "withRealOdds": 5,
+    "withoutRealOdds": 20,
     "oddsQuotaRemaining": null
   },
   "apiStatus": {
@@ -913,7 +1219,7 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-22T00:12:23.320Z] ApexStats v4.4 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-22T13:30:45.965Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] 2026-12-22: TypeError",
     "[API-Sports] 2026-12-23: TypeError",
     "[API-Sports] 2026-12-24: TypeError",
@@ -924,14 +1230,73 @@
     "[OpenLigaDB] Jogos futuros recolhidos (grátis/sem chave): 0 jogo(s) BL1/BL2.",
     "[ClubElo] Indisponível (AbortError).",
     "[Fase 1] Concluída em 10.1s → 0 jogos rápidos.",
-    "[TheSportsDB Free] 12 ligas consultadas (12 erros) → 0 jogo(s) próximos obtidos.",
-    "[ESPN] 10 ligas OK · 5 erros · 73 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/kor.1: HTTP 400 | soccer/bra.copa_do_brasil: HTTP 400",
+    "[TheSportsDB Free] 23 ligas consultadas (Top 7, Europa, Américas & Basquetebol) (23 erros) → 0 jogo(s) próximos obtidos.",
+    "[ESPN] 31 ligas OK · 11 erros · 76 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/cro.1: HTTP 400 | soccer/srb.1: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
-    "[RSS Bot 3] 5 novos · 0 ETag-304 · 0 cache 3h → 175 notícias (7 associadas).",
-    "[Concluído em 11.2s] 16 jogos REAIS · Stats reais: 2 · Odds reais: 0."
+    "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (15 associadas).",
+    "[Concluído em 13.6s] 25 jogos REAIS · Stats reais: 6 · Odds reais: 5."
   ],
   "matches": [
+    {
+      "id": "espn_soccer_ind.1_401925378",
+      "matchKey": "Futebol|2026-12-22|goa|mohun bagan super giant",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Índia",
+      "league": "Indian Super League (ISL)",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 3,
+      "date": "2026-12-22T14:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Pandit Jawaharlal Nehru Stadium",
+      "home": "FC GOA",
+      "away": "Mohun Bagan Super Giant",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "4-3-2",
+        "away": "6-2-2"
+      },
+      "stats": {
+        "xgHome": 1.59,
+        "xgaHome": 1.05,
+        "xgAway": 1.82,
+        "xgaAway": 1.02,
+        "playedHome": 9,
+        "playedAway": 10
+      },
+      "context": {
+        "formHome": "DWWLW",
+        "formAway": "DLDWW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (4-3-2 vs 6-2-2)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
     {
       "id": "espn_soccer_eng.3_401880833",
       "matchKey": "Futebol|2026-12-22|mansfield town|leyton orient",
@@ -942,7 +1307,7 @@
       "league": "EFL League One",
       "oddsSportKey": "soccer_england_league1",
       "fdCode": null,
-      "priority": 3,
+      "priority": 2,
       "date": "2026-12-22T19:45Z",
       "status": "SCHEDULED",
       "statusDetail": "Scheduled",
@@ -971,7 +1336,13 @@
         "restDaysHome": 4,
         "restDaysAway": 4
       },
-      "odds": {},
+      "odds": {
+        "DraftKings": {
+          "home": 2,
+          "draw": 3.65,
+          "away": 3.55
+        }
+      },
       "news": [],
       "h2h": [],
       "rosters": {
@@ -984,8 +1355,8 @@
         "fixture": "REAL",
         "stats": "REAL",
         "statsNote": "Registo época real (5-6-7 vs 8-2-8)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "odds": "REAL",
+        "oddsNote": "Odds reais (ESPN)",
         "roster": "TESTE",
         "h2h": "TESTE",
         "news": "REAL"
@@ -1030,20 +1401,14 @@
         "restDaysHome": 4,
         "restDaysAway": 4
       },
-      "odds": {},
-      "news": [
-        {
-          "team": "Lazio",
-          "title": "Presidente do Napoli confirma continuidade de Allegri",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/presidente-do-napoli-confirma-continuidade-de-allegri/1293122",
-          "date": "2026-12-21T14:35:14.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
+      "odds": {
+        "DraftKings": {
+          "home": 1.77,
+          "draw": 4.1,
+          "away": 4.2
         }
-      ],
+      },
+      "news": [],
       "h2h": [],
       "rosters": {
         "home": [],
@@ -1055,8 +1420,8 @@
         "fixture": "REAL",
         "stats": "TESTE",
         "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "odds": "REAL",
+        "oddsNote": "Odds reais (ESPN)",
         "roster": "TESTE",
         "h2h": "TESTE",
         "news": "REAL"
@@ -1101,7 +1466,13 @@
         "restDaysHome": 4,
         "restDaysAway": 4
       },
-      "odds": {},
+      "odds": {
+        "DraftKings": {
+          "home": 1.83,
+          "draw": 3.65,
+          "away": 3.95
+        }
+      },
       "news": [],
       "h2h": [],
       "rosters": {
@@ -1114,6 +1485,402 @@
         "fixture": "REAL",
         "stats": "REAL",
         "statsNote": "Registo época real (11-2-1 vs 10-3-1)",
+        "odds": "REAL",
+        "oddsNote": "Odds reais (ESPN)",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_sco.2_401878501",
+      "matchKey": "Futebol|2026-12-23|arbroath|inverness caledonian thistle",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Escócia",
+      "league": "Scottish Championship",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 3,
+      "date": "2026-12-23T19:30Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Gayfield Park",
+      "home": "Arbroath",
+      "away": "Inverness Caledonian Thistle",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "7-2-10",
+        "away": "7-6-6"
+      },
+      "stats": {
+        "xgHome": 1.48,
+        "xgaHome": 1.46,
+        "xgAway": 1.48,
+        "xgaAway": 1.18,
+        "playedHome": 19,
+        "playedAway": 19
+      },
+      "context": {
+        "formHome": "WLWLW",
+        "formAway": "DWWWL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {
+        "DraftKings": {
+          "home": 4,
+          "draw": 3.7,
+          "away": 1.8
+        }
+      },
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (7-2-10 vs 7-6-6)",
+        "odds": "REAL",
+        "oddsNote": "Odds reais (ESPN)",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_sco.2_401878500",
+      "matchKey": "Futebol|2026-12-23|ayr united|greenock morton",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Escócia",
+      "league": "Scottish Championship",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 3,
+      "date": "2026-12-23T19:45Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Somerset Park",
+      "home": "Ayr United",
+      "away": "Greenock Morton",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "6-4-8",
+        "away": "5-1-12"
+      },
+      "stats": {
+        "xgHome": 1.43,
+        "xgaHome": 1.35,
+        "xgAway": 1.35,
+        "xgaAway": 1.65,
+        "playedHome": 18,
+        "playedAway": 18
+      },
+      "context": {
+        "formHome": "LWLWW",
+        "formAway": "LLWLW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {
+        "DraftKings": {
+          "home": 1.63,
+          "draw": 3.95,
+          "away": 4.8
+        }
+      },
+      "news": [
+        {
+          "team": "Ayr United",
+          "title": "'I lost my career overnight' - How Copping rebuilt after head injury",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/news/12040/13616687/bobby-copping-interview-forced-to-quit-football-due-to-head-injury-but-now-reinventing-himself-at-lincoln-city",
+          "date": "2026-12-22T12:00:00.000Z",
+          "eventType": "lesao",
+          "severity": 4,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "The tactical tweak that could save Man Utd from relegation",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/news/12040/13626509/mauricio-pochettinos-switch-to-a-back-three-could-tactical-tweak-keep-man-utd-in-premier-league",
+          "date": "2026-12-22T11:34:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "US to host Billie Jean King Cup Finals from 2027",
+          "source": "BBC Sport Tennis",
+          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T14:25:59.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "\"Estive com o Bruno Fernandes duas vezes e não gosto da energia dele\"",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/internacional/inglaterra/estive-com-o-bruno-fernandes-duas-vezes-e-nao-gosto-da-energia-dele",
+          "date": "2026-12-22T08:40:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Man Utd want Espanyol's Fernandez - Tuesday's gossip",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cm7885gnddp0o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T20:47:06.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Rooney to star in new BBC football quiz show",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cqlyynkd3gjko?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-22T08:00:07.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Arsenal edge five-goal contest to leave Man Utd bottom at Christmas",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/videos/cxr5g11e830do?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-20T20:03:21.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Striker, centre-back and left-back - rock-bottom Man Utd's January transfer plan",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmvggxz6ve3wo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-21T14:14:15.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (6-4-8 vs 5-1-12)",
+        "odds": "REAL",
+        "oddsNote": "Odds reais (ESPN)",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_crc.1_401915250",
+      "matchKey": "Soccer|2026-12-24|alajuelense|cartagines",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Soccer",
+      "region": "Costa Rica",
+      "league": "Primera División Costa Rica",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 3,
+      "date": "2026-12-24T02:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Alejandro Morera Soto",
+      "home": "Alajuelense",
+      "away": "Cartaginés",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "LWWDD",
+        "formAway": "DDLDW",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_afc.champions_401912622",
+      "matchKey": "Futebol|2026-12-27|al nassr|al wasl",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Futebol",
+      "region": "Ásia (AFC)",
+      "league": "AFC Champions League Elite",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 2,
+      "date": "2026-12-27T16:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Al-Awwal Park",
+      "home": "Al Nassr",
+      "away": "Al Wasl",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": "4-0-1",
+        "away": "3-0-2"
+      },
+      "stats": {
+        "xgHome": 2.11,
+        "xgaHome": 1.02,
+        "xgAway": 1.82,
+        "xgaAway": 1.29,
+        "playedHome": 5,
+        "playedAway": 5
+      },
+      "context": {
+        "formHome": "WWWWW",
+        "formAway": "WWWLL",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "REAL",
+        "statsNote": "Registo época real (4-0-1 vs 3-0-2)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_soccer_mex.2_401944789",
+      "matchKey": "Soccer|2027-01-15|alebrijes de oaxaca|venados",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Soccer",
+      "region": "México",
+      "league": "Liga de Expansión MX",
+      "oddsSportKey": null,
+      "fdCode": null,
+      "priority": 3,
+      "date": "2027-01-15T01:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "Scheduled",
+      "venue": "Estadio Tecnólogico de Oaxaca",
+      "home": "Alebrijes de Oaxaca",
+      "away": "Venados FC",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "xgHome": 1.4,
+        "xgaHome": 1.25,
+        "xgAway": 1.25,
+        "xgaAway": 1.35,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "DWWWL",
+        "formAway": "LLDWD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
         "odds": "TESTE",
         "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
         "roster": "TESTE",
@@ -1161,7 +1928,19 @@
         "restDaysAway": 4
       },
       "odds": {},
-      "news": [],
+      "news": [
+        {
+          "team": "Barcelona",
+          "title": "Pavlidis entra no top-10: como está a corrida pela Bota de Ouro?",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/bota-de-ouro/vangelis-pavlidis/pavlidis-entra-no-top-10-como-esta-a-corrida-pela-bota-de-ouro",
+          "date": "2026-12-22T11:06:18.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        }
+      ],
       "h2h": [],
       "rosters": {
         "home": [],
@@ -1400,10 +2179,10 @@
       "news": [
         {
           "team": "Italy",
-          "title": "Italy beat Spain in doubles decider to lift Davis Cup",
+          "title": "'For my nation and my friends' - Musetti leads Italy to fourth straight Davis Cup",
           "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/videos/cxyvd83gr2lpo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-29T23:31:33.000Z",
+          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss",
+          "date": "2026-11-29T23:53:23.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -1411,10 +2190,10 @@
         },
         {
           "team": "Italy",
-          "title": "'For my nation and my friends' - Musetti leads Italy to fourth straight Davis Cup",
+          "title": "Italy beat Spain in doubles decider to lift Davis Cup",
           "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-29T23:53:23.000Z",
+          "link": "https://www.bbc.co.uk/sport/tennis/videos/cxyvd83gr2lpo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-11-29T23:31:33.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -1748,6 +2527,17 @@
           "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
+        },
+        {
+          "team": "Scotland",
+          "title": "The Briton who remains in demand in NBA at 74",
+          "source": "BBC Sport Basketball",
+          "link": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-04-14T06:15:15.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
         }
       ],
       "h2h": [],
@@ -1867,19 +2657,7 @@
         "restDaysAway": 4
       },
       "odds": {},
-      "news": [
-        {
-          "team": "Northern Ireland",
-          "title": "Berlanga to fight Northern Ireland's Coyle on January 29 live on Sky",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/boxing/news/12040/13626542/edgar-berlanga-will-fight-northern-irelands-unbeaten-connor-coyle-on-january-29-in-las-vegas-live-on-sky-sports",
-          "date": "2026-12-21T16:00:00.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        }
-      ],
+      "news": [],
       "h2h": [],
       "rosters": {
         "home": [],
@@ -1932,6 +2710,183 @@
       "context": {
         "formHome": "WDWWW",
         "formAway": "DLLLD",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_basketball_wnba_401942633",
+      "matchKey": "Basquetebol|2027-05-07|toronto tempo|washington mystics",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "WNBA",
+      "oddsSportKey": "basketball_wnba",
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-05-07T23:30Z",
+      "status": "SCHEDULED",
+      "statusDetail": "5/7 - 7:30 PM EDT",
+      "venue": "Coca-Cola Coliseum",
+      "home": "Toronto Tempo",
+      "away": "Washington Mystics",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "eloHome": 1560,
+        "eloAway": 1550,
+        "surfaceBonusHome": 0,
+        "surfaceBonusAway": 0,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "",
+        "formAway": "",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_basketball_wnba_401942634",
+      "matchKey": "Basquetebol|2027-05-07|houston comets|new york liberty",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "WNBA",
+      "oddsSportKey": "basketball_wnba",
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-05-07T23:30Z",
+      "status": "SCHEDULED",
+      "statusDetail": "5/7 - 7:30 PM EDT",
+      "venue": "Toyota Center (Houston)",
+      "home": "Houston Comets",
+      "away": "New York Liberty",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "eloHome": 1560,
+        "eloAway": 1550,
+        "surfaceBonusHome": 0,
+        "surfaceBonusAway": 0,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "",
+        "formAway": "",
+        "absencesHome": 0,
+        "absencesAway": 0,
+        "restDaysHome": 4,
+        "restDaysAway": 4
+      },
+      "odds": {},
+      "news": [],
+      "h2h": [],
+      "rosters": {
+        "home": [],
+        "away": []
+      },
+      "resilienceHome": 3,
+      "resilienceAway": 3,
+      "provenance": {
+        "fixture": "REAL",
+        "stats": "TESTE",
+        "statsNote": "Base estimada (TESTE — a enriquecer)",
+        "odds": "TESTE",
+        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
+        "roster": "TESTE",
+        "h2h": "TESTE",
+        "news": "REAL"
+      }
+    },
+    {
+      "id": "espn_basketball_wnba_401942635",
+      "matchKey": "Basquetebol|2027-05-08|portland fire|phoenix mercury",
+      "dataOrigin": "REAL_API",
+      "sourceName": "ESPN API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "WNBA",
+      "oddsSportKey": "basketball_wnba",
+      "fdCode": null,
+      "priority": 2,
+      "date": "2027-05-08T02:00Z",
+      "status": "SCHEDULED",
+      "statusDetail": "5/7 - 10:00 PM EDT",
+      "venue": "Moda Center",
+      "home": "Portland Fire",
+      "away": "Phoenix Mercury",
+      "surface": null,
+      "format": null,
+      "records": {
+        "home": null,
+        "away": null
+      },
+      "stats": {
+        "eloHome": 1560,
+        "eloAway": 1550,
+        "surfaceBonusHome": 0,
+        "surfaceBonusAway": 0,
+        "playedHome": 0,
+        "playedAway": 0
+      },
+      "context": {
+        "formHome": "",
+        "formAway": "",
         "absencesHome": 0,
         "absencesAway": 0,
         "restDaysHome": 4,
