@@ -1,9 +1,9 @@
 {
   "schemaVersion": 4.8,
-  "syncedAt": "2026-12-22T13:30:59.548Z",
-  "durationSec": 13.6,
+  "syncedAt": "2026-12-22T13:33:19.658Z",
+  "durationSec": 11.9,
   "daysAhead": 14,
-  "smartSkippedCount": 76,
+  "smartSkippedCount": 94,
   "totalMonitoredLeagues": 118,
   "monitoredLeagues": [
     {
@@ -405,8 +405,8 @@
       "path": "soccer/fin.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -511,8 +511,8 @@
       "path": "soccer/isr.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -521,8 +521,8 @@
       "path": "soccer/cyp.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -531,8 +531,8 @@
       "path": "soccer/wal.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -682,8 +682,8 @@
       "path": "soccer/tha.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -692,8 +692,8 @@
       "path": "soccer/idn.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -702,8 +702,8 @@
       "path": "soccer/mys.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -712,8 +712,8 @@
       "path": "soccer/sgp.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -873,8 +873,8 @@
       "path": "soccer/bol.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -883,8 +883,8 @@
       "path": "soccer/ven.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -903,8 +903,8 @@
       "path": "soccer/gua.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -913,8 +913,8 @@
       "path": "soccer/hon.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -923,8 +923,8 @@
       "path": "soccer/slv.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Soccer",
@@ -1113,8 +1113,8 @@
       "path": "soccer/rsa.1",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Futebol",
@@ -1134,8 +1134,8 @@
       "path": "basketball/nba",
       "priority": 1,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Basquetebol",
@@ -1144,8 +1144,8 @@
       "path": "basketball/mens-college-basketball",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Basquetebol",
@@ -1164,8 +1164,8 @@
       "path": "basketball/womens-college-basketball",
       "priority": 3,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Basquetebol",
@@ -1174,8 +1174,8 @@
       "path": "basketball/nbl",
       "priority": 2,
       "count": 0,
-      "status": "ok",
-      "skipped": false
+      "status": "smart-skipped",
+      "skipped": true
     },
     {
       "category": "Ténis",
@@ -1219,7 +1219,7 @@
     "oddsApiKeyConfigured": false
   },
   "logs": [
-    "[2026-12-22T13:30:45.965Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-22T13:33:07.747Z] ApexStats v4.8 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] 2026-12-22: TypeError",
     "[API-Sports] 2026-12-23: TypeError",
     "[API-Sports] 2026-12-24: TypeError",
@@ -1231,11 +1231,11 @@
     "[ClubElo] Indisponível (AbortError).",
     "[Fase 1] Concluída em 10.1s → 0 jogos rápidos.",
     "[TheSportsDB Free] 23 ligas consultadas (Top 7, Europa, Américas & Basquetebol) (23 erros) → 0 jogo(s) próximos obtidos.",
-    "[ESPN] 31 ligas OK · 11 erros · 76 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/cro.1: HTTP 400 | soccer/srb.1: HTTP 400",
+    "[ESPN] 13 ligas OK · 11 erros · 94 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/cro.1: HTTP 400 | soccer/srb.1: HTTP 400",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
     "[The Odds API] Opcional (sem ODDS_API_KEY — jogos sem odds da ESPN ficarão marcados Sem Odds Reais).",
     "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (15 associadas).",
-    "[Concluído em 13.6s] 25 jogos REAIS · Stats reais: 6 · Odds reais: 5."
+    "[Concluído em 11.9s] 25 jogos REAIS · Stats reais: 6 · Odds reais: 5."
   ],
   "matches": [
     {
@@ -1639,17 +1639,6 @@
         },
         {
           "team": "Ayr United",
-          "title": "\"Estive com o Bruno Fernandes duas vezes e não gosto da energia dele\"",
-          "source": "Maisfutebol (PT)",
-          "link": "https://maisfutebol.iol.pt/internacional/inglaterra/estive-com-o-bruno-fernandes-duas-vezes-e-nao-gosto-da-energia-dele",
-          "date": "2026-12-22T08:40:00.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Ayr United",
           "title": "Man Utd want Espanyol's Fernandez - Tuesday's gossip",
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sport/football/articles/cm7885gnddp0o?at_medium=RSS&at_campaign=rss",
@@ -1687,6 +1676,17 @@
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sport/football/articles/cmvggxz6ve3wo?at_medium=RSS&at_campaign=rss",
           "date": "2026-12-21T14:14:15.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Ayr United",
+          "title": "Man Utd players need to acknowledge relegation battle - Rooney",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/videos/cm4ggdll5g5do?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-20T23:17:20.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
