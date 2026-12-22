@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>ApexStats v4.8 — Motor Estatístico com APIs Reais</title>
+<title>ApexStats v4.8.1 — Motor Estatístico com APIs Reais</title>
 <meta name="theme-color" content="#0b0f17" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -438,7 +438,7 @@
     <div class="brand">
       <div class="logo">AS</div>
       <div>
-        <h1>ApexStats v4.8</h1>
+        <h1>ApexStats v4.8.1</h1>
         <small>Motor 3 Bots · APIs Reais + Separação Estrita REAL vs TESTE/DEMO</small>
       </div>
     </div>
@@ -1868,7 +1868,7 @@ window.copyChallengeSlip = function() {
   const sol = generateChallengeSolution(list, state.challenge);
   if (!sol.ok) return;
   const lines = [
-    `ApexStats v4.8 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
+    `ApexStats v4.8.1 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
     `Investimento Total: ${sol.totalStake.toFixed(2)} € · Lucro c/ 1 acerto: ${sol.minNetProfit >= 0 ? '+' : ''}${sol.minNetProfit.toFixed(2)} € a ${sol.maxNetProfit >= 0 ? '+' : ''}${sol.maxNetProfit.toFixed(2)} €`,
     ''
   ];
@@ -2137,7 +2137,10 @@ function render() {
   if (state.tab === 'top20') {
     const top = list.slice(0, 20);
     if (top.length === 0) {
-      container.innerHTML = `<div class="empty-state"><h3>Sem jogos para mostrar</h3><p>Clica em <strong>⚡ Carregar Jogos Reais (Hoje + Futuros)</strong> no topo ou desmarca "Ocultar jogos DEMO".</p></div>`;
+      const regMsg = state.region !== 'Todas'
+        ? `<strong>${escapeHtml(state.region)}</strong> está ativo e monitorizado, mas não há jogos oficiais agendados nas APIs dentro do horizonte atual (ex.: pausa de Natal/seleções). Experimenta aumentar o Horizonte para <strong>Hoje + 14 dias</strong>, clicar em <strong>⚡ Carregar Jogos Reais</strong> ou usar <strong>+ Jogo Real</strong>.`
+        : `Clica em <strong>⚡ Carregar Jogos Reais (Hoje + Futuros)</strong> no topo ou desmarca "Ocultar jogos DEMO".`;
+      container.innerHTML = `<div class="empty-state"><h3>Sem jogos para mostrar nos filtros atuais</h3><p>${regMsg}</p></div>`;
       return;
     }
     container.innerHTML = `<div class="grid">${top.map((m, idx) => renderMatchCard(m, idx)).join('')}</div>`;
@@ -2609,15 +2612,33 @@ function populateRegionFilter() {
   const sel = document.getElementById('selRegion');
   const all = [...state.realMatches, ...(state.hideDemo ? [] : state.demoMatches)]
     .filter(m => matchesSelectedZone(m.region, state.zone));
-  const regions = [...new Set(all.map(m => m.region).filter(Boolean))].sort((a, b) => {
+
+  const counts = {};
+  for (const m of all) {
+    if (!m.region) continue;
+    counts[m.region] = (counts[m.region] || 0) + 1;
+  }
+
+  // Garantir que Portugal e os restantes Top 7 Países aparecem SEMPRE na lista (mesmo em pausas de Natal/seleções com 0 jogos!)
+  const baseRegions = new Set(Object.keys(counts));
+  if (state.zone === 'ALL' || state.zone === 'TOP7' || state.zone === 'EUROPA') {
+    for (const c of TOP7_LIST) baseRegions.add(c);
+  }
+
+  const regions = [...baseRegions].sort((a, b) => {
     const iA = TOP7_LIST.indexOf(a);
     const iB = TOP7_LIST.indexOf(b);
     if (iA !== -1 || iB !== -1) return (iA === -1 ? 99 : iA) - (iB === -1 ? 99 : iB);
     return a.localeCompare(b, 'pt');
   });
+
   const current = state.region;
   sel.innerHTML = `<option value="Todas">País/Nação: Todas (${regions.length})</option>` +
-    regions.map(r => `<option value="${escapeHtml(r)}" ${r === current ? 'selected' : ''}>${r === 'Portugal' ? '🇵🇹 ' : ''}${escapeHtml(r)}</option>`).join('');
+    regions.map(r => {
+      const n = counts[r] || 0;
+      const flag = r === 'Portugal' ? '🇵🇹 ' : '';
+      return `<option value="${escapeHtml(r)}" ${r === current ? 'selected' : ''}>${flag}${escapeHtml(r)} (${n})</option>`;
+    }).join('');
   if (current !== 'Todas' && !regions.includes(current)) {
     state.region = 'Todas';
     sel.value = 'Todas';
