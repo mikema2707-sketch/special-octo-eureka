@@ -1,4 +1,4 @@
-name: ApexStats v4.3 — Sync APIs & Deploy GitHub Pages
+name: ApexStats v4.8 — Sync APIs, Odds & Deploy GitHub Pages
 
 on:
   schedule:
@@ -32,23 +32,24 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Recolher jogos reais (6 APIs sem chave + Secrets opcionais)
+      - name: Recolher jogos reais + Odds reais (ESPN, API-Sports, The Odds API)
         env:
           API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
           API_SPORTS_DAYS: '5'
+          API_SPORTS_BASKET_DAYS: '3'
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ODDS_HORIZON_HOURS: '48'
-          ODDS_MAX_LEAGUES: '12'
+          ODDS_HORIZON_HOURS: '72'
+          ODDS_MAX_LEAGUES: '16'
           DEFAULT_SYNC_DAYS: '14'
         run: node collector.js 14
 
-      - name: Guardar cache atualizada no repositório (Smart Skip + JSON público)
+      - name: Guardar cache atualizada no repositório
         run: |
           git config user.name "ApexStats Bot"
           git config user.email "bot@apexstats.local"
           git add data/real-matches.json data/league-health.json public/data/real-matches.json
-          git diff --staged --quiet || git commit -m "chore: sync real matches v4.3"
+          git diff --staged --quiet || git commit -m "chore: sync real matches v4.8"
           git push
 
       - name: Preparar GitHub Pages
