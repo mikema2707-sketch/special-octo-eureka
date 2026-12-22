@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>ApexStats v4.4 — Motor Estatístico com APIs Reais</title>
+<title>ApexStats v4.8 — Motor Estatístico com APIs Reais</title>
 <meta name="theme-color" content="#0b0f17" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -295,6 +295,140 @@
     outline: none; resize: vertical; width: 100%;
   }
 
+
+  /* Barra de Zonas Geográficas (Top 7 | Europeu | Asiático | Américas) */
+  .zone-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-bottom: 12px; padding: 8px 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .zone-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-right: 4px; }
+  .zone-pill {
+    padding: 6px 12px; border-radius: 8px; font-size: 12.5px; background: transparent;
+    border: 1px solid transparent; color: var(--muted); font-weight: 600;
+  }
+  .zone-pill:hover { background: var(--surface2); color: var(--text); }
+  .zone-pill.active {
+    background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7;
+  }
+  .zone-section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; margin: 16px 0 10px; border-radius: 10px;
+    background: linear-gradient(90deg, rgba(59,130,246,0.16), rgba(16,185,129,0.08));
+    border: 1px solid var(--border); font-size: 14px; font-weight: 700;
+  }
+
+
+  /* Aba Desafio & Sugestões */
+  .challenge-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .challenge-controls {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+  }
+  .seg-group { display: flex; gap: 4px; }
+  .seg-btn {
+    flex: 1; padding: 7px 10px; font-size: 12.5px; border-radius: 8px;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .seg-btn.active {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .group-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px;
+  }
+  .group-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .group-card.profit-ok { border-color: rgba(16, 185, 129, 0.45); }
+  .group-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .group-head h3 { margin: 0; font-size: 15px; }
+  .leg-list { display: flex; flex-direction: column; gap: 6px; }
+  .leg-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 9px; border-radius: 8px; background: var(--surface2);
+    border: 1px solid rgba(36,48,73,0.7); cursor: pointer; font-size: 12.5px;
+  }
+  .leg-row:hover { border-color: #3b82f6; }
+  .leg-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .leg-teams { font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .leg-meta { font-size: 11px; color: var(--muted); }
+  .leg-odd { text-align: right; white-space: nowrap; }
+  .group-foot {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px;
+  }
+  .group-foot div small { display: block; color: var(--muted); font-size: 10.5px; }
+  .group-foot div strong { font-size: 13.5px; }
+  .notice-banner {
+    padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45;
+    border: 1px solid rgba(59,130,246,0.4); background: rgba(59,130,246,0.1); color: #cbd5e1;
+  }
+  .notice-banner.warn {
+    border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.1); color: #fde68a;
+  }
+  @media (max-width: 640px) {
+    .group-grid { grid-template-columns: 1fr; }
+  }
+
+
+  /* Controlos Fixar (📌) & Excluir (🚫) no Desafio */
+  .leg-row.is-pinned {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .leg-right {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .leg-actions {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .icon-btn {
+    padding: 3px 6px; font-size: 11.5px; border-radius: 6px; line-height: 1.1;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  }
+  .icon-btn:hover { border-color: #3b82f6; color: #fff; background: #1e2a42; }
+  .icon-btn.pinned {
+    background: var(--real-bg); border-color: rgba(16,185,129,0.55); color: #6ee7b7;
+  }
+  .icon-btn.danger:hover {
+    background: var(--danger-bg); border-color: rgba(239,68,68,0.55); color: #fca5a5;
+  }
+  .locks-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 10px 12px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+  }
+  .lock-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  }
+  .lock-chip.pin {
+    background: var(--real-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45);
+  }
+  .lock-chip.excl {
+    background: var(--danger-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45);
+  }
+  .lock-chip button {
+    padding: 0 4px; border: none; background: transparent; color: inherit;
+    font-size: 12px; line-height: 1; border-radius: 4px;
+  }
+  .lock-chip button:hover { background: rgba(255,255,255,0.12); }
+  .picker-box {
+    margin-top: 8px; display: flex; flex-direction: column; gap: 6px;
+    max-height: 220px; overflow-y: auto;
+  }
+  .picker-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 9px; border-radius: 8px; background: var(--surface2);
+    border: 1px solid var(--border); font-size: 12px;
+  }
+
 </style>
 </head>
 <body>
@@ -304,7 +438,7 @@
     <div class="brand">
       <div class="logo">AS</div>
       <div>
-        <h1>ApexStats v4.4</h1>
+        <h1>ApexStats v4.8</h1>
         <small>Motor 3 Bots · APIs Reais + Separação Estrita REAL vs TESTE/DEMO</small>
       </div>
     </div>
@@ -370,10 +504,20 @@
 <main>
   <nav class="tabs">
     <button class="tab active" data-tab="top20" data-tip="Os 20 melhores jogos ordenados por probabilidade estatística ou por Melhor Valor (+EV).">Top 20 Principal</button>
+    <button class="tab" data-tab="challenge" data-tip="Gerador de apostas sugeridas tipo desafio: escolhe individuais ou múltiplos grupos (ex.: 5 grupos de 5 equipas) calibrados para ter lucro líquido bastando acertar 1 grupo.">🎯 Desafio & Sugestões</button>
     <button class="tab" data-tab="today" data-tip="Todos os jogos reais agendados especificamente para a data de hoje (e jogos em direto).">Jogos de Hoje</button>
     <button class="tab" data-tab="leagues" data-tip="Navegação completa por Categoria › País/Nação › Campeonato, incluindo jogos fora do Top 20.">Categorias & Ligas</button>
     <button class="tab" data-tab="bots" data-tip="Registo de recolha das APIs reais, estado dos 3 Bots e validação estatística.">Motores, APIs & Logs</button>
   </nav>
+
+  <div class="zone-bar" id="zoneBar">
+    <span class="zone-label">Zona:</span>
+    <button class="zone-pill active" data-zone="ALL" data-tip="Mostra jogos de todas as regiões do mundo (Top 7, Europa, Ásia, Américas e Ténis Mundial).">Todos</button>
+    <button class="zone-pill" data-zone="TOP7" data-tip="Aba dedicada aos 7 principais países europeus: Portugal, Inglaterra, Espanha, Itália, Alemanha, França e Países Baixos.">⭐ Top 7 Países</button>
+    <button class="zone-pill" data-zone="EUROPA" data-tip="Todos os campeonatos europeus (Top 7 + Bélgica, Escócia, Turquia, Grécia, Nórdicos, Leste, UEFA Champions/Europa/Conference e EuroLeague).">🇪🇺 Europeu</button>
+    <button class="zone-pill" data-zone="ASIA" data-tip="Campeonatos da Ásia e Oceânia (Arábia Saudita, Japão, Coreia do Sul, Austrália, China, Índia, Tailândia, AFC e NBL).">🌏 Asiático</button>
+    <button class="zone-pill" data-zone="AMERICAS" data-tip="América Latina (Brasil, Argentina, México, Colômbia, Chile, Uruguai, Equador, Peru, Paraguai, Bolívia, Venezuela, Costa Rica, Libertadores) e América do Norte (EUA/Canadá, MLS, NBA, NCAA).">🌎 Américas</button>
+  </div>
 
   <div class="filters" id="filterBar">
     <div class="pill-group" id="catPills">
@@ -381,6 +525,7 @@
       <button class="pill" data-cat="Futebol" data-tip="Futebol europeu e mundial (modelo Poisson Dixon-Coles 0..10).">Futebol</button>
       <button class="pill" data-cat="Soccer" data-tip="MLS, Brasileirão, Argentina e Liga MX (modelo Poisson Dixon-Coles 0..10).">Soccer</button>
       <button class="pill" data-cat="Futsal" data-tip="Futsal (modelo de ritmo e eficácia; usa '+ Jogo Real' para Liga Placard / Betclic).">Futsal</button>
+      <button class="pill" data-cat="Basquetebol" data-tip="NBA, EuroLeague, Liga ACB, NCAA e Liga Betclic (modelo Elo 2-Way com fator casa e prolongamento).">Basquetebol</button>
       <button class="pill" data-cat="Ténis" data-tip="ATP e WTA (Elo por piso + conversão exata Bo3/Bo5).">Ténis</button>
     </div>
 
@@ -428,6 +573,7 @@
           <option value="Futsal">Futsal</option>
           <option value="Futebol">Futebol</option>
           <option value="Soccer">Soccer</option>
+          <option value="Basquetebol">Basquetebol</option>
           <option value="Ténis">Ténis</option>
         </select>
       </div>
@@ -511,6 +657,7 @@
           <option value="Futsal">Futsal</option>
           <option value="Futebol">Futebol</option>
           <option value="Soccer">Soccer</option>
+          <option value="Basquetebol">Basquetebol</option>
           <option value="Ténis">Ténis</option>
         </select>
       </div>
@@ -579,6 +726,10 @@
       <input type="range" id="rngTip" min="500" max="4000" step="250" value="2000" />
     </div>
 
+    <label class="check-label" style="margin:4px 0" data-tip="Esconde as odds nos cartões principais (Top 20 / Hoje / Ligas), mas mantém o motor e a aba Desafio com acesso total às odds internamente.">
+      <input type="checkbox" id="chkHideOddsUI" /> 🙈 Ocultar odds na lista (usar só nos cálculos)
+    </label>
+
     <button id="btnApplyWeights" class="btn-primary" data-tip="Recalcula imediatamente todos os jogos com os novos pesos dos 3 Bots.">
       Aplicar Pesos e Recalcular
     </button>
@@ -595,8 +746,8 @@
       </div>
     </div>
 
-    <button type="button" id="btnForceFullSync" data-tip="Ignora o Smart Skip e a cache de 3h dos RSS para verificar todas as 88 ligas de raiz.">
-      🔄 Forçar Verificação Total (88 ligas, sem Smart Skip)
+    <button type="button" id="btnForceFullSync" data-tip="Ignora o Smart Skip e a cache de 3h dos RSS para verificar todas as 118 ligas de raiz.">
+      🔄 Forçar Verificação Total (118 ligas, sem Smart Skip)
     </button>
 
     <hr style="border:none;border-top:1px solid var(--border);width:100%" />
@@ -621,9 +772,14 @@ const state = {
   syncedAt: null,
   summary: { totalReal: 0, todayReal: 0, futureReal: 0, withRealOdds: 0 },
   logs: [],
-  totalMonitoredLeagues: 88,
+  totalMonitoredLeagues: 118,
   monitoredLeagues: [],
   manualPresets: [
+    { label: 'Basquetebol · Portugal — Liga Betclic', category: 'Basquetebol', region: 'Portugal', league: 'Liga Betclic Basquetebol' },
+    { label: 'Basquetebol · Europa — EuroLeague', category: 'Basquetebol', region: 'Europa', league: 'EuroLeague Basketball' },
+    { label: 'Basquetebol · Espanha — Liga ACB (Endesa)', category: 'Basquetebol', region: 'Espanha', league: 'Liga ACB (Endesa)' },
+    { label: 'Basquetebol · EUA — NBA', category: 'Basquetebol', region: 'EUA / Canadá', league: 'NBA' },
+    { label: 'Ténis · Mundial — ATP Challenger / ITF', category: 'Ténis', region: 'Mundial (ATP/ITF)', league: 'ATP Challenger / ITF' },
     { label: 'Futsal · Portugal — Liga Placard', category: 'Futsal', region: 'Portugal', league: 'Liga Placard' },
     { label: 'Futsal · Portugal — Taça de Portugal', category: 'Futsal', region: 'Portugal', league: 'Taça de Portugal Futsal' },
     { label: 'Futsal · Espanha — 1.ª Divisão (LNFS)', category: 'Futsal', region: 'Espanha', league: '1.ª Divisão LNFS' },
@@ -637,12 +793,30 @@ const state = {
   demoMatches: [],
   tab: 'top20',
   category: 'Todos',
+  zone: 'ALL',
   region: 'Todas',
   sort: 'prob',
   search: '',
   hideDemo: false,
+  hideOddsUI: false,
   weights: { w1: 0.50, w2: 0.30, w3: 0.20, halfLife: 4 },
-  tooltipDelayMs: 2000
+  tooltipDelayMs: 2000,
+  challenge: {
+    mode: 'multi',          // 'multi' | 'single'
+    numBets: 5,             // 1..10 grupos/apostas
+    groupSize: 5,           // 2..8 equipas por grupo (default 5)
+    totalStake: 10,         // € total investido
+    staking: 'dutching',    // 'dutching' | 'equal'
+    profile: 'balanced',    // 'balanced' | 'safe' | 'ev'
+    allowEstimated: true,   // permite fallback Odd Estimada (TESTE) quando API não devolve odd real
+    avoidOverlap: true,     // tenta não repetir a mesma equipa entre os 5 grupos
+    requireOneHitSingle: false, // em individuais, exigir odd > numBets
+    pinnedIds: [],          // IDs de jogos fixados/bloqueados manualmente
+    excludedIds: [],        // IDs de jogos excluídos manualmente
+    pinMode: 'distribute',  // 'distribute' (1 por grupo) | 'banker' (em todos os grupos)
+    pickerQuery: '',        // pesquisa no seletor rápido de fixar/excluir
+    variantSeed: 0          // para o botão "Gerar Novas Opções"
+  }
 };
 
 function escapeHtml(str) {
@@ -705,6 +879,39 @@ function buildDemoMatches() {
       stats: { xgHome: 1.95, xgaHome: 1.35, xgAway: 1.65, xgaAway: 1.40 },
       context: { formHome: 'WWLWW', formAway: 'DWWLW', absencesHome: 0, absencesAway: 1, restDaysHome: 5, restDaysAway: 4 },
       odds: { 'Exemplo Pinnacle (TESTE)': { home: 1.98, draw: 3.70, away: 3.65 } },
+      news: [],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Estatística fictícia (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    },
+    {
+      id: 'demo_5', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Basquetebol', region: 'EUA / Canadá', league: 'NBA (DEMO)',
+      date: h(8), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'Boston Celtics [DEMO]', away: 'LA Lakers [DEMO]',
+      stats: { eloHome: 1710, eloAway: 1595 },
+      context: { formHome: 'WWWWL', formAway: 'WLWWL', absencesHome: 0, absencesAway: 1, restDaysHome: 2, restDaysAway: 1 },
+      odds: { 'Exemplo Pinnacle (TESTE)': { home: 1.42, away: 2.95 } },
+      news: [],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Elo fictício (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    },
+    {
+      id: 'demo_6', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Futebol', region: 'Arábia Saudita', league: 'Saudi Pro League (DEMO)',
+      date: h(10), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'Al-Hilal [DEMO]', away: 'Al-Nassr [DEMO]',
+      stats: { xgHome: 2.25, xgaHome: 0.90, xgAway: 1.85, xgaAway: 1.15 },
+      context: { formHome: 'WWWWW', formAway: 'WWLWW', absencesHome: 0, absencesAway: 1, restDaysHome: 4, restDaysAway: 4 },
+      odds: { 'Exemplo Pinnacle (TESTE)': { home: 1.80, draw: 3.85, away: 4.10 } },
+      news: [],
+      provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Estatística fictícia (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
+    },
+    {
+      id: 'demo_7', dataOrigin: 'DEMO', sourceName: 'DEMO (Simulado)',
+      category: 'Soccer', region: 'Brasil', league: 'Brasileirão Série A (DEMO)',
+      date: h(14), status: 'SCHEDULED', statusDetail: 'Exemplo DEMO',
+      home: 'Flamengo [DEMO]', away: 'Palmeiras [DEMO]',
+      stats: { xgHome: 1.78, xgaHome: 1.05, xgAway: 1.55, xgaAway: 0.98 },
+      context: { formHome: 'WDWWW', formAway: 'WWWDL', absencesHome: 1, absencesAway: 0, restDaysHome: 4, restDaysAway: 4 },
+      odds: { 'Exemplo Pinnacle (TESTE)': { home: 2.20, draw: 3.25, away: 3.40 } },
       news: [],
       provenance: { fixture: 'DEMO', stats: 'TESTE', statsNote: 'Estatística fictícia (DEMO)', odds: 'TESTE', oddsNote: 'Odds fictícias (TESTE)', roster: 'TESTE', h2h: 'TESTE', news: 'TESTE' }
     }
@@ -777,10 +984,21 @@ function timeDecayClient(isoDate, halfLifeDays = 4) {
 }
 
 function evaluateMatchClientSide(m) {
-  const isTwo = m.category === 'Ténis';
+  const isTennis = m.category === 'Ténis';
+  const isBasket = m.category === 'Basquetebol';
+  const isTwo = isTennis || isBasket;
   const s = m.stats || {};
   let b1Probs, modelLabel, summary;
-  if (isTwo) {
+  if (isBasket) {
+    const eloH = Number.isFinite(s.eloHome) ? s.eloHome : 1560;
+    const eloA = Number.isFinite(s.eloAway) ? s.eloAway : 1550;
+    const homeAdv = m.neutralVenue ? 0 : 65;
+    const diff = (eloH - eloA) + homeAdv;
+    const pH = clamp(1 / (1 + Math.pow(10, -diff / 400)), 0.05, 0.95);
+    b1Probs = [pH, 1 - pH];
+    modelLabel = 'Elo Basquetebol (2-Way · c/ Prolong.)';
+    summary = `Elo ${Math.round(eloH)}${homeAdv ? ' (+65 casa)' : ''} vs ${Math.round(eloA)}`;
+  } else if (isTennis) {
     const diff = ((s.eloHome || 1600) - (s.eloAway || 1600)) + ((s.surfaceBonusHome || 0) - (s.surfaceBonusAway || 0));
     let pH = 1 / (1 + Math.pow(10, -diff / 400));
     if (m.format === 'Bo5') pH = bo3ToBo5Client(pH);
@@ -850,7 +1068,8 @@ function evaluateMatchClientSide(m) {
   const stars = successRate >= 72 ? 5 : successRate >= 62 ? 4 : successRate >= 52 ? 3 : successRate >= 44 ? 2 : 1;
 
   const bks = Object.keys(m.odds || {});
-  let oddsEval = { hasRealOdds: false, bestBookmaker: null, bestOdd: null, fairOdd: +(1 / finalProbs[bestIdx]).toFixed(2), marketProb: null, evPct: null, kellyQuarterPct: null, vigPct: null };
+  const estMktOdd = +Math.max(1.03, (1 / (clamp(finalProbs[bestIdx], 0.02, 0.98) * 1.05))).toFixed(2);
+  let oddsEval = { hasRealOdds: false, bestBookmaker: null, bestOdd: null, fairOdd: +(1 / finalProbs[bestIdx]).toFixed(2), estimatedMarketOdd: estMktOdd, marketProb: null, evPct: null, kellyQuarterPct: null, vigPct: null };
   if (bks.length > 0) {
     const refBk = bks.find(b => b.toLowerCase().includes('pinnacle')) || bks[0];
     const refO = m.odds[refBk];
@@ -865,7 +1084,7 @@ function evaluateMatchClientSide(m) {
     oddsEval = {
       hasRealOdds: m.provenance?.odds === 'REAL',
       refBookmaker: refBk, bestBookmaker: bestBk, bestOdd: +bestOdd.toFixed(2),
-      fairOdd: +(1 / pM).toFixed(2), marketProb: +(noVig[bestIdx] * 100).toFixed(1),
+      fairOdd: +(1 / pM).toFixed(2), estimatedMarketOdd: estMktOdd, marketProb: +(noVig[bestIdx] * 100).toFixed(1),
       evPct, kellyQuarterPct: +clamp(kRaw * 25, 0, 3).toFixed(2),
       vigPct: +((refArr.reduce((a, o) => a + 1 / o, 0) - 1) * 100).toFixed(2)
     };
@@ -979,7 +1198,7 @@ function streamSyncFromNode(forceFull = false) {
     const btn = document.getElementById('btnSyncReal');
     const days = document.getElementById('selDays').value;
     btn.disabled = true;
-    btn.textContent = forceFull ? '⏳ Verificação total (88 ligas)...' : '⚡ Fase 1 (Hoje + 48h)...';
+    btn.textContent = forceFull ? '⏳ Verificação total (118 ligas)...' : '⚡ Fase 1 (Hoje + 48h)...';
     setSyncProgress(true, 10, 'A ligar ao servidor Node.js...');
 
     const url = `/api/sync-stream?days=${encodeURIComponent(days)}&force=${forceFull ? '1' : '0'}&${buildQueryWeights()}`;
@@ -1047,6 +1266,41 @@ function streamSyncFromNode(forceFull = false) {
   });
 }
 
+
+const TOP7_LIST = ['Portugal', 'Inglaterra', 'Espanha', 'Itália', 'Alemanha', 'França', 'Países Baixos'];
+const TOP7_SET = new Set(TOP7_LIST);
+const EUROPA_SET = new Set([
+  ...TOP7_LIST, 'Reino Unido', 'Bélgica', 'Escócia', 'Turquia', 'Grécia', 'Áustria', 'Suíça',
+  'Dinamarca', 'Noruega', 'Suécia', 'Finlândia', 'Irlanda', 'Polónia', 'Chéquia', 'Roménia',
+  'Croácia', 'Sérvia', 'Ucrânia', 'Hungria', 'Bulgária', 'Israel', 'Chipre', 'País de Gales',
+  'Rússia', 'Europa', 'Europa (UEFA)', 'England', 'Spain', 'Italy', 'Germany', 'France', 'Netherlands'
+]);
+const ASIA_SET = new Set([
+  'Arábia Saudita', 'Japão', 'Coreia do Sul', 'China', 'Austrália', 'Índia', 'Tailândia',
+  'Malásia', 'Indonésia', 'Singapura', 'Catar', 'Emirados Árabes', 'Ásia (AFC)', 'Ásia / Oceânia',
+  'Saudi Arabia', 'Japan', 'South Korea', 'Australia', 'India', 'Thailand'
+]);
+const AMERICAS_SET = new Set([
+  'Brasil', 'Argentina', 'México', 'Colômbia', 'Chile', 'Uruguai', 'Equador', 'Peru', 'Paraguai',
+  'Bolívia', 'Venezuela', 'Costa Rica', 'Guatemala', 'Honduras', 'El Salvador',
+  'América do Sul (CONMEBOL)', 'América Latina', 'EUA / Canadá', 'EUA', 'Canadá',
+  'América do Norte (CONCACAF)', 'Brazil', 'Mexico', 'Colombia', 'USA', 'Canada'
+]);
+
+function getMatchZone(region) {
+  const r = String(region || '').trim();
+  if (EUROPA_SET.has(r)) return 'EUROPA';
+  if (ASIA_SET.has(r)) return 'ASIA';
+  if (AMERICAS_SET.has(r)) return 'AMERICAS';
+  return 'MUNDIAL';
+}
+
+function matchesSelectedZone(region, zone) {
+  if (zone === 'ALL') return true;
+  if (zone === 'TOP7') return TOP7_SET.has(String(region || '').trim());
+  return getMatchZone(region) === zone;
+}
+
 function getAllVisibleMatches() {
   let list = [];
   if (state.realMatches.length > 0) {
@@ -1056,6 +1310,9 @@ function getAllVisibleMatches() {
     list = state.hideDemo ? [] : [...state.demoMatches];
   }
 
+  if (state.zone !== 'ALL') {
+    list = list.filter(m => matchesSelectedZone(m.region, state.zone));
+  }
   if (state.category !== 'Todos') {
     list = list.filter(m => m.category === state.category);
   }
@@ -1139,7 +1396,7 @@ function updateHeaderAndSummary() {
   const box = document.getElementById('apiKeyStatusBox');
   box.innerHTML = `
     <div>• Modo Atual: <strong>${state.nodeConnected ? '🟢 Servidor Node.js Local' : (state.cloudMode ? '☁ Modo Nuvem (GitHub JSON)' : '🟡 Offline / DEMO')}</strong></div>
-    <div>• 1. ESPN (88 ligas + Smart Skip): <strong>${(state.nodeConnected || state.cloudMode) ? '🟢 Ativa (grátis/sem chave)' : '⚪ Offline'}</strong></div>
+    <div>• 1. ESPN (118 ligas + Smart Skip): <strong>${(state.nodeConnected || state.cloudMode) ? '🟢 Ativa (grátis/sem chave)' : '⚪ Offline'}</strong></div>
     <div>• 2. ClubElo (Elo Futebol Europa): <strong>${state.apiStatus.clubElo ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 3. OpenLigaDB (Alemanha BL1/BL2): <strong>${state.apiStatus.openLigaDb ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 4. Open Tennis ATP/WTA (Elo Piso): <strong>${state.apiStatus.openTennis ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
@@ -1180,7 +1437,9 @@ function renderMatchCard(m, rankIdx = null) {
     : '';
 
   let oddsHtml;
-  if (oe.bestOdd && prov.odds === 'REAL') {
+  if (state.hideOddsUI) {
+    oddsHtml = `<div class="ev-neg" data-tip="Modo privado ativo: odds ocultas na lista, mas ativas nos cálculos internos e no Desafio.">Odds ocultas (ativas)</div>`;
+  } else if (oe.bestOdd && prov.odds === 'REAL') {
     const evCls = oe.evPct >= 0 ? 'ev-pos' : 'ev-neg';
     oddsHtml = `<div class="${evCls}" data-tip="Odd real em ${escapeHtml(oe.bestBookmaker)} (${oe.bestOdd}) vs Odd Justa (${oe.fairOdd}).">Odd ${oe.bestOdd} · ${oe.evPct >= 0 ? '+' : ''}${oe.evPct}% EV</div>`;
   } else if (oe.bestOdd && prov.odds !== 'REAL') {
@@ -1237,12 +1496,643 @@ function renderMatchCard(m, rankIdx = null) {
   `;
 }
 
+
+// =========================================================================
+// Motor do Desafio & Sugestões (v4.8: Fixar 📌, Excluir 🚫, Âncora & Lucro em 1 Acerto)
+// =========================================================================
+function persistChallengeLocks() {
+  try {
+    localStorage.setItem('apex_challenge_locks', JSON.stringify({
+      pinnedIds: state.challenge.pinnedIds,
+      excludedIds: state.challenge.excludedIds,
+      pinMode: state.challenge.pinMode
+    }));
+  } catch {}
+}
+
+window.togglePinMatch = function(id, ev) {
+  if (ev) ev.stopPropagation();
+  const c = state.challenge;
+  const idx = c.pinnedIds.indexOf(id);
+  if (idx >= 0) {
+    c.pinnedIds.splice(idx, 1);
+    showToast('📌 Jogo desfixado do Desafio.');
+  } else {
+    c.pinnedIds.push(id);
+    // Se estava excluído, remove da lista de excluídos
+    const exIdx = c.excludedIds.indexOf(id);
+    if (exIdx >= 0) c.excludedIds.splice(exIdx, 1);
+    showToast('📌 Jogo fixado no Desafio! Grupos recalculados.');
+  }
+  c.variantSeed = 0;
+  persistChallengeLocks();
+  render();
+  if (document.getElementById('matchModalOverlay').classList.contains('open')) {
+    openMatchDetail(id);
+  }
+};
+
+window.toggleExcludeMatch = function(id, ev) {
+  if (ev) ev.stopPropagation();
+  const c = state.challenge;
+  const idx = c.excludedIds.indexOf(id);
+  if (idx >= 0) {
+    c.excludedIds.splice(idx, 1);
+    showToast('↩️ Jogo restaurado no Desafio.');
+  } else {
+    c.excludedIds.push(id);
+    // Se estava fixado, remove da lista de fixados
+    const pinIdx = c.pinnedIds.indexOf(id);
+    if (pinIdx >= 0) c.pinnedIds.splice(pinIdx, 1);
+    showToast('🚫 Jogo excluído do Desafio! Grupos recalculados.');
+  }
+  c.variantSeed = 0;
+  persistChallengeLocks();
+  render();
+  if (document.getElementById('matchModalOverlay').classList.contains('open')) {
+    openMatchDetail(id);
+  }
+};
+
+window.clearChallengeLocks = function() {
+  state.challenge.pinnedIds = [];
+  state.challenge.excludedIds = [];
+  state.challenge.variantSeed = 0;
+  persistChallengeLocks();
+  showToast('🧹 Fixos e excluídos limpos.');
+  render();
+};
+
+function getMatchWorkingOdd(m, allowEstimated) {
+  const oe = m.analysis?.oddsEval || {};
+  const isRealOdds = m.provenance?.odds === 'REAL' && Number.isFinite(oe.bestOdd) && oe.bestOdd > 1.01;
+  if (isRealOdds) {
+    return { odd: oe.bestOdd, isReal: true, bookmaker: oe.bestBookmaker || 'API Real' };
+  }
+  if (allowEstimated) {
+    const est = oe.estimatedMarketOdd || +Math.max(1.03, (1 / (clamp((m.analysis?.successRate || 50) / 100, 0.05, 0.96) * 1.05))).toFixed(2);
+    return { odd: est, isReal: false, bookmaker: 'Estimada (TESTE)' };
+  }
+  return null;
+}
+
+function buildChallengeCandidates(list, cfg) {
+  const nowMs = Date.now();
+  const excludedSet = new Set(cfg.excludedIds || []);
+  const pinnedSet = new Set(cfg.pinnedIds || []);
+  const cands = [];
+  for (const m of list) {
+    if (excludedSet.has(m.id)) continue;
+    const an = m.analysis;
+    if (!an) continue;
+    // Se o jogo foi fixado manualmente pelo utilizador, permite odd estimada mesmo que allowEstimated esteja desligado
+    const oddInfo = getMatchWorkingOdd(m, cfg.allowEstimated || pinnedSet.has(m.id));
+    if (!oddInfo || oddInfo.odd <= 1.01) continue;
+    const p = clamp(an.successRate / 100, 0.05, 0.96);
+    const ev = (p * oddInfo.odd) - 1;
+    let score = p;
+    if (cfg.profile === 'safe') score = p * 1.25 - Math.max(0, oddInfo.odd - 2.2) * 0.04;
+    else if (cfg.profile === 'ev') score = p * 0.65 + clamp(ev, -0.3, 0.4) * 1.1;
+    else score = p * 0.85 + clamp(ev, -0.2, 0.3) * 0.35;
+
+    if (m.dataOrigin !== 'DEMO') score += 0.08;
+    if (oddInfo.isReal) score += 0.05;
+
+    cands.push({
+      match: m,
+      id: m.id,
+      pickLabel: an.pickLabel,
+      prob: p,
+      probPct: an.successRate,
+      odd: oddInfo.odd,
+      oddIsReal: oddInfo.isReal,
+      bookmaker: oddInfo.bookmaker,
+      evPct: +(ev * 100).toFixed(1),
+      score,
+      isPinned: pinnedSet.has(m.id),
+      isFutureOrLive: !Number.isFinite(Date.parse(m.date)) || Date.parse(m.date) >= nowMs - 3 * 3600 * 1000
+    });
+  }
+
+  cands.sort((a, b) => b.score - a.score);
+  return cands;
+}
+
+function computeComboMetrics(legs) {
+  let odd = 1;
+  let prob = 1;
+  let realOddLegs = 0;
+  let pinnedCount = 0;
+  for (const l of legs) {
+    odd *= l.odd;
+    prob *= l.prob;
+    if (l.oddIsReal) realOddLegs++;
+    if (l.isPinned) pinnedCount++;
+  }
+  return {
+    legs,
+    combinedOdd: +odd.toFixed(2),
+    jointProb: prob,
+    jointProbPct: +(prob * 100).toFixed(1),
+    evPct: +(((prob * odd) - 1) * 100).toFixed(1),
+    realOddLegs,
+    pinnedCount,
+    allRealOdds: realOddLegs === legs.length
+  };
+}
+
+// Constrói 1 grupo de M equipas respeitando SEMPRE as pernas fixadas (lockedLegs nunca são trocadas!)
+function buildOptimalGroup(pool, groupSize, targetOdd, seedOffset = 0, lockedLegs = []) {
+  const locked = lockedLegs.slice(0, groupSize);
+  const lockedIds = new Set(locked.map(x => x.id));
+  const freePool = pool.filter(c => !lockedIds.has(c.id));
+  const slotsNeeded = groupSize - locked.length;
+
+  if (freePool.length < slotsNeeded) return null;
+
+  const ordered = [...freePool];
+  if (seedOffset > 0 && ordered.length > slotsNeeded) {
+    const shift = seedOffset % Math.min(ordered.length, 8);
+    ordered.push(...ordered.splice(0, shift));
+  }
+
+  let flexSelected = ordered.slice(0, slotsNeeded);
+  let remaining = ordered.slice(slotsNeeded);
+
+  const totalOdd = () => {
+    let r = 1;
+    for (const x of locked) r *= x.odd;
+    for (const x of flexSelected) r *= x.odd;
+    return r;
+  };
+
+  // Só troca pernas flexíveis (nunca mexe nas fixadas!) para atingir targetOdd com menor perda de probabilidade
+  let safetyGuard = 0;
+  while (totalOdd() < targetOdd && flexSelected.length > 0 && remaining.length > 0 && safetyGuard < 35) {
+    safetyGuard++;
+    let bestSwap = null;
+    for (let i = 0; i < flexSelected.length; i++) {
+      const cur = flexSelected[i];
+      for (let j = 0; j < remaining.length; j++) {
+        const cand = remaining[j];
+        if (cand.odd <= cur.odd * 1.03) continue;
+        const oddGain = Math.log(cand.odd) - Math.log(cur.odd);
+        const probLoss = Math.max(0.015, Math.log(cur.prob) - Math.log(cand.prob));
+        const efficiency = (oddGain / probLoss) + (cand.oddIsReal ? 0.15 : 0);
+        if (!bestSwap || efficiency > bestSwap.efficiency) {
+          bestSwap = { i, j, efficiency };
+        }
+      }
+    }
+    if (!bestSwap) break;
+    const removed = flexSelected[bestSwap.i];
+    flexSelected[bestSwap.i] = remaining[bestSwap.j];
+    remaining[bestSwap.j] = removed;
+  }
+
+  // Fixados aparecem primeiro, depois flexíveis por probabilidade descendente
+  const finalLegs = [
+    ...locked.sort((a, b) => b.prob - a.prob),
+    ...flexSelected.sort((a, b) => b.prob - a.prob)
+  ];
+  return computeComboMetrics(finalLegs);
+}
+
+function generateChallengeSolution(list, cfg) {
+  const allCands = buildChallengeCandidates(list, cfg);
+  const numBets = clamp(Number(cfg.numBets) || 5, 1, 10);
+  const groupSize = cfg.mode === 'single' ? 1 : clamp(Number(cfg.groupSize) || 5, 2, 8);
+  const totalStake = Math.max(1, Number(cfg.totalStake) || 10);
+
+  if (allCands.length < groupSize) {
+    return { ok: false, reason: 'insufficient', available: allCands.length, needed: groupSize, allCands };
+  }
+
+  const targetMinOdd = numBets === 1 ? 1.15 : +(numBets * 1.08).toFixed(2);
+  const pinnedCands = allCands.filter(c => c.isPinned);
+  const freeCands = allCands.filter(c => !c.isPinned);
+
+  const groups = [];
+  const usedIds = new Set();
+  let overlapCount = 0;
+
+  if (cfg.mode === 'single') {
+    const eligibleFree = cfg.requireOneHitSingle && numBets > 1
+      ? freeCands.filter(c => c.odd >= targetMinOdd)
+      : freeCands;
+    const rotated = [...eligibleFree];
+    if (cfg.variantSeed > 0 && rotated.length > 1) {
+      const sh = (cfg.variantSeed * 2) % rotated.length;
+      rotated.push(...rotated.splice(0, sh));
+    }
+    // Fixados entram SEMPRE primeiro nas individuais
+    const picked = [...pinnedCands.slice(0, numBets), ...rotated].slice(0, numBets);
+    for (const c of picked) {
+      groups.push(computeComboMetrics([c]));
+    }
+  } else {
+    // Preparar as pernas fixadas por grupo conforme pinMode ('distribute' vs 'banker')
+    const lockedPerGroup = Array.from({ length: numBets }, () => []);
+    if (pinnedCands.length > 0) {
+      if (cfg.pinMode === 'banker') {
+        const anchors = pinnedCands.slice(0, groupSize);
+        for (let g = 0; g < numBets; g++) lockedPerGroup[g] = [...anchors];
+      } else {
+        // Distribuir 1 por grupo (round-robin) mantendo diversificação
+        pinnedCands.forEach((pc, idx) => {
+          const gIdx = idx % numBets;
+          if (lockedPerGroup[gIdx].length < groupSize) {
+            lockedPerGroup[gIdx].push(pc);
+          }
+        });
+      }
+    }
+
+    // Marcar fixados distribuídos para não serem duplicados acidentalmente como pernas flexíveis noutros grupos
+    const distributedPinIds = new Set(cfg.pinMode === 'distribute' ? pinnedCands.map(p => p.id) : []);
+
+    for (let g = 0; g < numBets; g++) {
+      const locked = lockedPerGroup[g];
+      const lockedIds = new Set(locked.map(x => x.id));
+      let pool = cfg.avoidOverlap
+        ? allCands.filter(c => !usedIds.has(c.id) && !lockedIds.has(c.id) && !distributedPinIds.has(c.id))
+        : allCands.filter(c => !lockedIds.has(c.id));
+
+      const neededFlex = groupSize - locked.length;
+      if (pool.length < neededFlex) {
+        const fallback = allCands.filter(c => !lockedIds.has(c.id) && !pool.some(p => p.id === c.id));
+        pool = [...pool, ...fallback];
+      }
+
+      const grp = buildOptimalGroup(pool, groupSize, targetMinOdd, cfg.variantSeed + (cfg.avoidOverlap ? 0 : g * 2), locked);
+      if (!grp) break;
+      for (const leg of grp.legs) {
+        if (usedIds.has(leg.id)) overlapCount++;
+        usedIds.add(leg.id);
+      }
+      groups.push(grp);
+    }
+  }
+
+  if (!groups.length) {
+    return { ok: false, reason: 'no_solution', available: allCands.length, needed: groupSize, allCands };
+  }
+
+  const harmonicSum = groups.reduce((acc, g) => acc + (1 / g.combinedOdd), 0);
+  const canDutchProfit = harmonicSum < 0.995;
+  const everyGroupBeatsN = groups.every(g => g.combinedOdd > groups.length);
+
+  const enrichedGroups = groups.map((g, idx) => {
+    let stake;
+    if (cfg.staking === 'dutching' && groups.length > 1) {
+      stake = totalStake * ((1 / g.combinedOdd) / harmonicSum);
+    } else {
+      stake = totalStake / groups.length;
+    }
+    const grossReturn = stake * g.combinedOdd;
+    const netProfit = grossReturn - totalStake;
+    return {
+      ...g,
+      index: idx + 1,
+      stake: +stake.toFixed(2),
+      grossReturn: +grossReturn.toFixed(2),
+      netProfit: +netProfit.toFixed(2),
+      profitsOnSingleHit: netProfit > 0.01
+    };
+  });
+
+  // Probabilidade de acertar >= 1 grupo (se modo Âncora/Banker, calcula P(âncoras) * P(>=1 resto certo)!)
+  let probZeroHits;
+  if (cfg.mode === 'multi' && cfg.pinMode === 'banker' && pinnedCands.length > 0) {
+    const anchors = pinnedCands.slice(0, groupSize);
+    const pAnchors = anchors.reduce((a, x) => a * x.prob, 1);
+    const anchorIds = new Set(anchors.map(x => x.id));
+    const pNoneFlex = enrichedGroups.reduce((acc, g) => {
+      const pFlex = g.legs.filter(l => !anchorIds.has(l.id)).reduce((a, l) => a * l.prob, 1);
+      return acc * (1 - clamp(pFlex, 0, 0.99));
+    }, 1);
+    const pAtLeastOne = pAnchors * (1 - pNoneFlex);
+    probZeroHits = 1 - pAtLeastOne;
+  } else {
+    probZeroHits = enrichedGroups.reduce((acc, g) => acc * (1 - clamp(g.jointProb, 0, 0.99)), 1);
+  }
+
+  const probAtLeastOnePct = +((1 - probZeroHits) * 100).toFixed(1);
+  const minNetProfit = Math.min(...enrichedGroups.map(g => g.netProfit));
+  const maxNetProfit = Math.max(...enrichedGroups.map(g => g.netProfit));
+  const allProfitOnOneHit = enrichedGroups.every(g => g.profitsOnSingleHit);
+  const totalLegs = enrichedGroups.reduce((s, g) => s + g.legs.length, 0);
+  const realLegs = enrichedGroups.reduce((s, g) => s + g.realOddLegs, 0);
+
+  return {
+    ok: true,
+    groups: enrichedGroups,
+    totalStake,
+    targetMinOdd,
+    harmonicSum: +harmonicSum.toFixed(3),
+    canDutchProfit,
+    everyGroupBeatsN,
+    allProfitOnOneHit,
+    minNetProfit: +minNetProfit.toFixed(2),
+    maxNetProfit: +maxNetProfit.toFixed(2),
+    probAtLeastOnePct,
+    probZeroHitsPct: +(probZeroHits * 100).toFixed(1),
+    overlapCount,
+    totalLegs,
+    realLegs,
+    pinnedActiveCount: pinnedCands.length,
+    availableCands: allCands.length
+  };
+}
+
+
+window.updateChallengePickerQuery = function(val) {
+  state.challenge.pickerQuery = val;
+  render();
+  const inp = document.getElementById('txtChallengePicker');
+  if (inp) {
+    inp.focus();
+    inp.setSelectionRange(val.length, val.length);
+  }
+};
+
+window.updateChallengeCfg = function(key, value) {
+  state.challenge[key] = value;
+  if (key !== 'variantSeed' && key !== 'pickerQuery') state.challenge.variantSeed = 0;
+  if (key === 'pinMode') persistChallengeLocks();
+  render();
+};
+
+window.copyChallengeSlip = function() {
+  const list = getAllVisibleMatches();
+  const sol = generateChallengeSolution(list, state.challenge);
+  if (!sol.ok) return;
+  const lines = [
+    `ApexStats v4.8 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
+    `Investimento Total: ${sol.totalStake.toFixed(2)} € · Lucro c/ 1 acerto: ${sol.minNetProfit >= 0 ? '+' : ''}${sol.minNetProfit.toFixed(2)} € a ${sol.maxNetProfit >= 0 ? '+' : ''}${sol.maxNetProfit.toFixed(2)} €`,
+    ''
+  ];
+  for (const g of sol.groups) {
+    lines.push(`=== Grupo #${g.index} | Odd ${g.combinedOdd} | Stake ${g.stake.toFixed(2)} € | Lucro líq. ${g.netProfit >= 0 ? '+' : ''}${g.netProfit.toFixed(2)} € (${g.jointProbPct}%) ===`);
+    for (const l of g.legs) {
+      lines.push(`  • ${l.isPinned ? '[FIXO] ' : ''}${l.match.home} vs ${l.match.away} → ${l.pickLabel} @ ${l.odd} [${l.oddIsReal ? l.bookmaker : 'ESTIMADA TESTE'}] (${l.probPct}%)`);
+    }
+    lines.push('');
+  }
+  navigator.clipboard?.writeText(lines.join('\n'))
+    .then(() => showToast('📋 Boletim do Desafio copiado!'))
+    .catch(() => showToast('Não foi possível copiar automaticamente.'));
+};
+
+function renderChallengeView(list) {
+  const cfg = state.challenge;
+  const sol = generateChallengeSolution(list, cfg);
+  const realOddsCount = list.filter(m => m.provenance?.odds === 'REAL' && m.analysis?.oddsEval?.bestOdd > 1.01).length;
+
+  // Mapear jogos fixados & excluídos que existem na lista atual
+  const pinnedMatches = cfg.pinnedIds.map(id => findMatchById(id)).filter(Boolean);
+  const excludedMatches = cfg.excludedIds.map(id => findMatchById(id)).filter(Boolean);
+  const hasLocks = pinnedMatches.length > 0 || excludedMatches.length > 0;
+
+  // Seletor rápido de pesquisa para fixar/excluir qualquer jogo
+  const pq = (cfg.pickerQuery || '').trim().toLowerCase();
+  const pickerMatches = pq
+    ? list.filter(m =>
+        (m.home || '').toLowerCase().includes(pq) ||
+        (m.away || '').toLowerCase().includes(pq) ||
+        (m.league || '').toLowerCase().includes(pq)
+      ).slice(0, 12)
+    : list.slice(0, 10);
+
+  const locksBarHtml = hasLocks ? `
+    <div class="locks-bar">
+      ${pinnedMatches.map(m => `
+        <span class="lock-chip pin" data-tip="Jogo fixado manualmente no Desafio.">
+          📌 ${escapeHtml(m.home)} vs ${escapeHtml(m.away)}
+          <button type="button" onclick="togglePinMatch('${escapeHtml(m.id)}', event)" title="Desfixar">✕</button>
+        </span>
+      `).join('')}
+      ${excludedMatches.map(m => `
+        <span class="lock-chip excl" data-tip="Jogo excluído do Desafio.">
+          🚫 ${escapeHtml(m.home)} vs ${escapeHtml(m.away)}
+          <button type="button" onclick="toggleExcludeMatch('${escapeHtml(m.id)}', event)" title="Restaurar">✕</button>
+        </span>
+      `).join('')}
+      ${cfg.mode === 'multi' && pinnedMatches.length > 0 ? `
+        <select style="padding:4px 8px;font-size:12px;margin-left:auto" onchange="updateChallengeCfg('pinMode', this.value)" data-tip="Escolhe se os jogos fixados entram distribuídos (1 por grupo, menor risco) ou como Âncora em TODOS os grupos.">
+          <option value="distribute" ${cfg.pinMode === 'distribute' ? 'selected' : ''}>📌 Fixos: Distribuir pelos grupos</option>
+          <option value="banker" ${cfg.pinMode === 'banker' ? 'selected' : ''}>⚓ Fixos: Âncora (em TODOS os grupos)</option>
+        </select>
+      ` : ''}
+      <button type="button" class="icon-btn" style="margin-left:${cfg.mode === 'multi' && pinnedMatches.length > 0 ? '4px' : 'auto'}" onclick="clearChallengeLocks()">🧹 Limpar</button>
+    </div>
+  ` : '';
+
+  const controlsHtml = `
+    <section class="challenge-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <h2 style="margin:0;font-size:16.5px">🎯 Desafio & Sugestões Estatísticas</h2>
+          <small style="color:var(--muted)">Varre todos os jogos visíveis (${list.length} jogos · ${realOddsCount} com odds reais) e recalcula logo à volta das tuas equipas fixadas (📌) ou excluídas (🚫).</small>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" onclick="updateChallengeCfg('variantSeed', state.challenge.variantSeed + 1)" data-tip="Recalcula opções alternativas de grupos mantendo os teus jogos fixados e excluídos.">🔄 Gerar Novas Opções</button>
+          <button type="button" class="btn-real" onclick="copyChallengeSlip()" data-tip="Copia todos os grupos, odds e valores sugeridos para a área de transferência.">📋 Copiar Boletim</button>
+        </div>
+      </div>
+
+      <div class="challenge-controls">
+        <div class="field">
+          <label>Tipo de Aposta</label>
+          <div class="seg-group">
+            <button type="button" class="seg-btn ${cfg.mode === 'multi' ? 'active' : ''}" onclick="updateChallengeCfg('mode', 'multi')">Múltiplas (Grupos)</button>
+            <button type="button" class="seg-btn ${cfg.mode === 'single' ? 'active' : ''}" onclick="updateChallengeCfg('mode', 'single')">Individual</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>N.º de Apostas / Grupos (${cfg.numBets})</label>
+          <div style="display:flex;gap:4px">
+            ${[1, 3, 5, 7, 10].map(n => `<button type="button" class="seg-btn ${cfg.numBets === n ? 'active' : ''}" onclick="updateChallengeCfg('numBets', ${n})">${n}</button>`).join('')}
+          </div>
+        </div>
+
+        ${cfg.mode === 'multi' ? `
+        <div class="field">
+          <label>Equipas por Grupo</label>
+          <select onchange="updateChallengeCfg('groupSize', Number(this.value))">
+            ${[2,3,4,5,6,7,8].map(n => `<option value="${n}" ${cfg.groupSize === n ? 'selected' : ''}>${n} equipas por grupo</option>`).join('')}
+          </select>
+        </div>` : `
+        <div class="field">
+          <label>Regra Individual</label>
+          <label class="check-label" style="margin-top:6px">
+            <input type="checkbox" ${cfg.requireOneHitSingle ? 'checked' : ''} onchange="updateChallengeCfg('requireOneHitSingle', this.checked)" />
+            Exigir lucro c/ 1 acerto (Odd > ${cfg.numBets})
+          </label>
+        </div>`}
+
+        <div class="field">
+          <label>Valor Total do Desafio (€)</label>
+          <input type="number" min="1" max="10000" step="1" value="${cfg.totalStake}" onchange="updateChallengeCfg('totalStake', Math.max(1, Number(this.value) || 10))" />
+        </div>
+
+        <div class="field">
+          <label>Distribuição do Valor</label>
+          <select onchange="updateChallengeCfg('staking', this.value)" data-tip="Dutching ajusta o valor por grupo para que qualquer 1 acerto dê exatamente o mesmo lucro; Stakes Iguais divide o valor igualmente.">
+            <option value="dutching" ${cfg.staking === 'dutching' ? 'selected' : ''}>Cobertura Inteligente (Dutching)</option>
+            <option value="equal" ${cfg.staking === 'equal' ? 'selected' : ''}>Stakes Iguais por Grupo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Perfil de Seleção</label>
+          <select onchange="updateChallengeCfg('profile', this.value)">
+            <option value="balanced" ${cfg.profile === 'balanced' ? 'selected' : ''}>Equilibrado (Prob. + Valor)</option>
+            <option value="safe" ${cfg.profile === 'safe' ? 'selected' : ''}>Mais Seguros (Favoritos)</option>
+            <option value="ev" ${cfg.profile === 'ev' ? 'selected' : ''}>Máximo Valor (+EV%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <label class="check-label" data-tip="Quando ativo, evita repetir a mesma equipa em vários grupos para que um único deslize não derrube o desafio todo.">
+          <input type="checkbox" ${cfg.avoidOverlap ? 'checked' : ''} onchange="updateChallengeCfg('avoidOverlap', this.checked)" />
+          Diversificar (evitar repetir equipas entre grupos)
+        </label>
+        <label class="check-label" data-tip="Quando um jogo real ainda não tem odd de corretora (ex.: sem ODDS_API_KEY), calcula uma odd estimada de mercado (sinalizada como ESTIMADA TESTE) para permitir simular os grupos.">
+          <input type="checkbox" ${cfg.allowEstimated ? 'checked' : ''} onchange="updateChallengeCfg('allowEstimated', this.checked)" />
+          Usar Odd Estimada (TESTE) em jogos sem odd da API
+        </label>
+      </div>
+
+      ${locksBarHtml}
+
+      <details ${pq ? 'open' : ''} style="border-top:1px solid var(--border);padding-top:10px">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#93c5fd">
+          🔍 Procurar qualquer jogo para Fixar (📌) ou Excluir (🚫) manualmente
+        </summary>
+        <div style="margin-top:8px">
+          <input type="search" style="width:100%" value="${escapeHtml(cfg.pickerQuery)}" placeholder="Escreve o nome de uma equipa ou campeonato (ex.: Benfica, Sporting, NBA)..." id="txtChallengePicker" oninput="updateChallengePickerQuery(this.value)" />
+          <div class="picker-box">
+            ${pickerMatches.map(m => {
+              const isPin = cfg.pinnedIds.includes(m.id);
+              const isExcl = cfg.excludedIds.includes(m.id);
+              const oddI = getMatchWorkingOdd(m, true);
+              return `
+                <div class="picker-row">
+                  <div style="min-width:0">
+                    <strong>${escapeHtml(m.home)} vs ${escapeHtml(m.away)}</strong>
+                    <span style="color:var(--muted);margin-left:6px">${escapeHtml(m.analysis?.pickLabel || '')} (${m.analysis?.successRate || 0}% · @${oddI?.odd || '-'})</span>
+                  </div>
+                  <div style="display:flex;gap:5px;flex-shrink:0">
+                    <button type="button" class="icon-btn ${isPin ? 'pinned' : ''}" onclick="togglePinMatch('${escapeHtml(m.id)}', event)">${isPin ? '📌 Fixado' : '📌 Fixar'}</button>
+                    <button type="button" class="icon-btn danger" style="${isExcl ? 'background:var(--danger-bg);color:#fca5a5;border-color:rgba(239,68,68,0.5)' : ''}" onclick="toggleExcludeMatch('${escapeHtml(m.id)}', event)">${isExcl ? '↩️ Restaurar' : '🚫 Excluir'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('') || '<span style="font-size:12px;color:var(--muted)">Nenhum jogo encontrado para essa pesquisa.</span>'}
+          </div>
+        </div>
+      </details>
+    </section>
+  `;
+
+  if (!sol.ok) {
+    return controlsHtml + `
+      <div class="empty-state">
+        <h3>Jogos insuficientes com os critérios atuais (${sol.available} disponíveis · mínimo ${sol.needed})</h3>
+        <p>${!cfg.allowEstimated ? 'Apenas ' + realOddsCount + ' jogo(s) têm odd real da API neste momento. Ativa <strong>"Usar Odd Estimada (TESTE)"</strong> acima ou adiciona a chave gratuita <code>ODDS_API_KEY</code> nos Secrets do GitHub / .env.' : 'Alarga a Zona para <strong>Todos</strong>, limpa jogos excluídos ou carrega mais jogos reais no botão verde no topo.'}</p>
+        ${!cfg.allowEstimated ? `<button class="btn-real" style="margin-top:8px" onclick="updateChallengeCfg('allowEstimated', true)">Ativar Odds Estimadas (TESTE) agora</button>` : ''}
+      </div>`;
+  }
+
+  const anchorWarn = cfg.mode === 'multi' && cfg.pinMode === 'banker' && sol.pinnedActiveCount > 0
+    ? `<br/>⚓ <em>Modo Âncora ativo:</em> ${Math.min(sol.pinnedActiveCount, cfg.groupSize)} jogo(s) fixado(s) estão presentes em TODOS os ${sol.groups.length} grupos (se uma âncora falhar, todos os grupos falham).`
+    : '';
+
+  const profitBanner = sol.allProfitOnOneHit
+    ? `<div class="notice-banner">
+        <strong>✅ Condição de lucro em 1 acerto cumprida!</strong> Com <strong>${sol.totalStake.toFixed(2)} €</strong> distribuídos por ${sol.groups.length} ${cfg.mode === 'multi' ? 'grupos' : 'apostas'}, basta acertares <strong>1 único ${cfg.mode === 'multi' ? 'grupo' : 'jogo'}</strong> para terminar com <strong>${sol.minNetProfit >= 0 ? '+' : ''}${sol.minNetProfit.toFixed(2)} €${sol.maxNetProfit > sol.minNetProfit ? ` a +${sol.maxNetProfit.toFixed(2)} €` : ''}</strong> de lucro líquido.${anchorWarn}
+        ${sol.realLegs < sol.totalLegs ? `<br/>⚠️ <em>Nota de transparência:</em> ${sol.totalLegs - sol.realLegs} de ${sol.totalLegs} seleções usam <strong>Odd Estimada (TESTE)</strong> — confirma as odds reais na tua corretora (Betclic/Betano) ou adiciona <code>ODDS_API_KEY</code> gratuita.` : ''}
+        ${sol.overlapCount > 0 && cfg.pinMode !== 'banker' ? `<br/>⚠️ <em>Sobreposição:</em> há ${sol.overlapCount} jogo(s) repetido(s) entre grupos por falta de jogos distintos suficientes na zona/filtro atual.` : ''}
+      </div>`
+    : `<div class="notice-banner warn">
+        <strong>⚠️ Atenção matemática:</strong> neste modo/seleção, acertar apenas 1 ${cfg.mode === 'multi' ? 'grupo' : 'aposta'} não cobre o investimento total (lucro mínimo: ${sol.minNetProfit.toFixed(2)} €). ${cfg.mode === 'single' ? 'Em apostas individuais de favoritos, precisas de acertar mais do que 1 aposta para lucrar — muda para <strong>Múltiplas (Grupos de 5)</strong> para atingir odd > ' + cfg.numBets + '.' : 'Aumenta o número de equipas por grupo (ex.: 5 ou 6) ou muda para <strong>Cobertura Inteligente (Dutching)</strong>.'}${anchorWarn}
+      </div>`;
+
+  const kpisHtml = `
+    <div class="kpi-row" style="margin-bottom:14px">
+      <div class="kpi"><small>Investimento Total</small><strong>${sol.totalStake.toFixed(2)} €</strong></div>
+      <div class="kpi"><small>Lucro Líq. (se bater 1 grupo)</small><strong style="color:${sol.minNetProfit > 0 ? '#34d399' : '#fbbf24'}">${sol.minNetProfit >= 0 ? '+' : ''}${sol.minNetProfit.toFixed(2)} €${sol.maxNetProfit > sol.minNetProfit ? ` .. +${sol.maxNetProfit.toFixed(2)} €` : ''}</strong></div>
+      <div class="kpi"><small>Prob. Estimada ≥ 1 Acerto</small><strong>${sol.probAtLeastOnePct}%</strong></div>
+      <div class="kpi"><small>Risco de 0 Acertos</small><strong style="color:#fca5a5">${sol.probZeroHitsPct}%</strong></div>
+      <div class="kpi"><small>Seleções c/ Odd Real</small><strong>${sol.realLegs} / ${sol.totalLegs}</strong></div>
+    </div>
+  `;
+
+  const groupsHtml = `
+    <div class="group-grid">
+      ${sol.groups.map(g => `
+        <article class="group-card ${g.profitsOnSingleHit ? 'profit-ok' : ''}">
+          <div class="group-head">
+            <div>
+              <h3>${cfg.mode === 'multi' ? `Grupo #${g.index} (${g.legs.length} equipas)` : `Aposta Individual #${g.index}`}</h3>
+              <small style="color:var(--muted)">Prob. conjunta: <strong>${g.jointProbPct}%</strong> · EV: ${g.evPct >= 0 ? '+' : ''}${g.evPct}%${g.pinnedCount ? ` · 📌 ${g.pinnedCount} fixo(s)` : ''}</small>
+            </div>
+            <div style="text-align:right">
+              <span class="badge ${g.profitsOnSingleHit ? 'badge-real' : 'badge-demo'}">Odd ${g.combinedOdd}</span>
+              ${!g.allRealOdds ? `<div><span class="badge badge-test" style="margin-top:4px">Inclui Odd TESTE</span></div>` : ''}
+            </div>
+          </div>
+
+          <div class="leg-list">
+            ${g.legs.map(l => `
+              <div class="leg-row ${l.isPinned ? 'is-pinned' : ''}" onclick="openMatchDetail('${escapeHtml(l.id)}')">
+                <div class="leg-main">
+                  <span class="leg-teams">${l.isPinned ? '📌 ' : ''}${escapeHtml(l.match.home)} vs ${escapeHtml(l.match.away)}</span>
+                  <span class="leg-meta">${escapeHtml(l.match.region)} · ${escapeHtml(l.match.league)} · ${escapeHtml(fmtDatePT(l.match.date))}</span>
+                  <span style="color:#93c5fd;font-weight:600;font-size:12px">➜ ${escapeHtml(l.pickLabel)} (${l.probPct}%)</span>
+                </div>
+                <div class="leg-right">
+                  <div class="leg-odd">
+                    <strong>@${l.odd}</strong>
+                    <div style="margin-top:2px">${l.oddIsReal ? `<span class="badge badge-real">REAL</span>` : `<span class="badge badge-test">TESTE</span>`}</div>
+                  </div>
+                  <div class="leg-actions">
+                    <button type="button" class="icon-btn ${l.isPinned ? 'pinned' : ''}" onclick="togglePinMatch('${escapeHtml(l.id)}', event)" data-tip="${l.isPinned ? 'Desfixar este jogo do Desafio.' : 'Fixar/Bloquear este jogo à força no Desafio e recalcular os grupos à volta dele.'}">📌</button>
+                    <button type="button" class="icon-btn danger" onclick="toggleExcludeMatch('${escapeHtml(l.id)}', event)" data-tip="Excluir este jogo do Desafio e substituí-lo automaticamente pelo próximo melhor candidato.">🚫</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="group-foot">
+            <div><small>Stake Sugerida</small><strong>${g.stake.toFixed(2)} €</strong></div>
+            <div><small>Retorno Bruto</small><strong>${g.grossReturn.toFixed(2)} €</strong></div>
+            <div><small>Lucro Líquido Final</small><strong style="color:${g.netProfit > 0 ? '#34d399' : '#fca5a5'}">${g.netProfit >= 0 ? '+' : ''}${g.netProfit.toFixed(2)} €</strong></div>
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
+
+  return controlsHtml + profitBanner + '<div style="height:12px"></div>' + kpisHtml + groupsHtml;
+}
+
 function render() {
   const container = document.getElementById('viewContainer');
   const filterBar = document.getElementById('filterBar');
   filterBar.style.display = state.tab === 'bots' ? 'none' : 'flex';
+  document.getElementById('zoneBar').style.display = state.tab === 'bots' ? 'none' : 'flex';
 
   const list = getAllVisibleMatches();
+
+  if (state.tab === 'challenge') {
+    container.innerHTML = renderChallengeView(list);
+    return;
+  }
 
   if (state.tab === 'top20') {
     const top = list.slice(0, 20);
@@ -1266,23 +2156,50 @@ function render() {
 
   if (state.tab === 'leagues') {
     if (list.length === 0) {
-      container.innerHTML = `<div class="empty-state"><h3>Sem jogos carregados</h3></div>`;
+      container.innerHTML = `<div class="empty-state"><h3>Sem jogos carregados nos filtros atuais</h3><p>Experimenta mudar a Zona (ex.: Todos, Top 7 Países, Europeu, Asiático ou Américas).</p></div>`;
       return;
     }
-    // Agrupar Categoria -> Região / Liga
-    const byCat = {};
+    const zoneDefs = [
+      { id: 'TOP7', title: '⭐ Top 7 Países (Portugal, Inglaterra, Espanha, Itália, Alemanha, França, Países Baixos)' },
+      { id: 'EUROPA', title: '🇪🇺 Europeu (Resto da Europa & Competições UEFA / EuroLeague)' },
+      { id: 'ASIA', title: '🌏 Asiático (Ásia & Oceânia)' },
+      { id: 'AMERICAS', title: '🌎 Américas (América Latina & América do Norte)' },
+      { id: 'MUNDIAL', title: '🌍 Mundial, Ténis & África' }
+    ];
+    const buckets = { TOP7: [], EUROPA: [], ASIA: [], AMERICAS: [], MUNDIAL: [] };
     for (const m of list) {
-      if (!byCat[m.category]) byCat[m.category] = {};
-      const key = `${m.region} — ${m.league}`;
-      if (!byCat[m.category][key]) byCat[m.category][key] = [];
-      byCat[m.category][key].push(m);
+      if (TOP7_SET.has(String(m.region || '').trim()) && state.zone !== 'EUROPA') {
+        buckets.TOP7.push(m);
+      } else {
+        buckets[getMatchZone(m.region)].push(m);
+      }
     }
+
     let html = '';
-    for (const [cat, leagues] of Object.entries(byCat)) {
-      html += `<section class="cat-block"><h3 class="cat-title"><span>${escapeHtml(cat)}</span><span style="font-size:12px;color:var(--muted)">${Object.keys(leagues).length} campeonato(s)</span></h3>`;
-      for (const [lg, games] of Object.entries(leagues)) {
-        html += `<div class="league-group"><div class="league-head"><span>${escapeHtml(lg)}</span><span>${games.length} jogo(s)</span></div>`;
-        for (const m of games) {
+    for (const zd of zoneDefs) {
+      const zMatches = buckets[zd.id];
+      if (!zMatches.length) continue;
+      html += `<div class="zone-section-head"><span>${zd.title}</span><span style="font-size:12px;color:#93c5fd">${zMatches.length} jogo(s)</span></div>`;
+
+      // Agrupar por País — Liga (com Portugal sempre em 1.º!)
+      const byLeague = {};
+      for (const m of zMatches) {
+        const key = `${m.region} · ${m.category} — ${m.league}`;
+        if (!byLeague[key]) byLeague[key] = { region: m.region, games: [] };
+        byLeague[key].games.push(m);
+      }
+      const sortedEntries = Object.entries(byLeague).sort((a, b) => {
+        const idxA = TOP7_LIST.indexOf(a[1].region);
+        const idxB = TOP7_LIST.indexOf(b[1].region);
+        if (idxA !== -1 || idxB !== -1) {
+          return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+        }
+        return a[0].localeCompare(b[0], 'pt');
+      });
+
+      for (const [lg, obj] of sortedEntries) {
+        html += `<div class="league-group"><div class="league-head"><span>${escapeHtml(lg)}</span><span>${obj.games.length} jogo(s)</span></div>`;
+        for (const m of obj.games) {
           const isDemo = m.dataOrigin === 'DEMO';
           html += `
             <div class="league-row" onclick="openMatchDetail('${escapeHtml(m.id)}')">
@@ -1299,7 +2216,6 @@ function render() {
         }
         html += `</div>`;
       }
-      html += `</section>`;
     }
     container.innerHTML = html;
     return;
@@ -1331,12 +2247,13 @@ function render() {
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Categoria</th><th>País / Nação</th><th>Competição</th><th>Jogos Reais</th></tr></thead>
+            <thead><tr><th>Zona</th><th>Categoria</th><th>País / Nação</th><th>Competição</th><th>Jogos Reais</th></tr></thead>
             <tbody>
               ${[...state.monitoredLeagues]
                 .sort((a, b) => (b.count || 0) - (a.count || 0) || (a.priority || 3) - (b.priority || 3))
                 .map(l => `
                   <tr>
+                    <td>${TOP7_SET.has(l.region) ? '⭐ Top 7' : (getMatchZone(l.region) === 'EUROPA' ? '🇪🇺 Europa' : getMatchZone(l.region) === 'ASIA' ? '🌏 Ásia' : getMatchZone(l.region) === 'AMERICAS' ? '🌎 Américas' : '🌍 Mundial')}</td>
                     <td>${escapeHtml(l.category)}</td>
                     <td>${escapeHtml(l.region)}</td>
                     <td><strong>${escapeHtml(l.league)}</strong></td>
@@ -1400,7 +2317,13 @@ window.openMatchDetail = function(id) {
         <h2>${escapeHtml(m.home)} vs ${escapeHtml(m.away)}</h2>
         <small style="color:var(--muted)">${escapeHtml(m.category)} · ${escapeHtml(m.region)} · ${escapeHtml(m.league)} · ${escapeHtml(fmtDatePT(m.date))}</small>
       </div>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
+        <button type="button" class="icon-btn ${state.challenge.pinnedIds.includes(m.id) ? 'pinned' : ''}" onclick="togglePinMatch('${escapeHtml(m.id)}', event)" data-tip="Fixa/bloqueia este jogo na aba Desafio & Sugestões.">
+          ${state.challenge.pinnedIds.includes(m.id) ? '📌 Fixado' : '📌 Fixar'}
+        </button>
+        <button type="button" class="icon-btn danger" style="${state.challenge.excludedIds.includes(m.id) ? 'background:var(--danger-bg);color:#fca5a5;border-color:rgba(239,68,68,0.5)' : ''}" onclick="toggleExcludeMatch('${escapeHtml(m.id)}', event)" data-tip="Exclui este jogo da aba Desafio & Sugestões.">
+          ${state.challenge.excludedIds.includes(m.id) ? '↩️ Restaurar' : '🚫 Excluir'}
+        </button>
         ${m.dataOrigin === 'REAL_MANUAL' && state.nodeConnected ? `<button style="border-color:var(--danger);color:#fca5a5" onclick="deleteManualMatch('${escapeHtml(m.id)}')">Eliminar</button>` : ''}
         <button onclick="closeModal('matchModalOverlay')">✕</button>
       </div>
@@ -1567,7 +2490,7 @@ document.getElementById('btnAddManual').addEventListener('click', () => {
 });
 
 document.getElementById('manCat').addEventListener('change', (e) => {
-  document.getElementById('manDrawWrap').style.display = e.target.value === 'Ténis' ? 'none' : 'flex';
+  document.getElementById('manDrawWrap').style.display = (e.target.value === 'Ténis' || e.target.value === 'Basquetebol') ? 'none' : 'flex';
 });
 
 document.getElementById('manualForm').addEventListener('submit', async (e) => {
@@ -1600,6 +2523,18 @@ document.querySelectorAll('.tab').forEach(btn => {
   });
 });
 
+
+document.querySelectorAll('#zoneBar .zone-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#zoneBar .zone-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.zone = btn.dataset.zone;
+    state.region = 'Todas';
+    populateRegionFilter();
+    render();
+  });
+});
+
 document.querySelectorAll('#catPills .pill').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#catPills .pill').forEach(b => b.classList.remove('active'));
@@ -1611,6 +2546,13 @@ document.querySelectorAll('#catPills .pill').forEach(btn => {
 
 document.getElementById('selSort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
 document.getElementById('txtSearch').addEventListener('input', (e) => { state.search = e.target.value; render(); });
+
+document.getElementById('chkHideOddsUI').addEventListener('change', (e) => {
+  state.hideOddsUI = e.target.checked;
+  try { localStorage.setItem('apex_hide_odds_ui', e.target.checked ? '1' : '0'); } catch {}
+  render();
+});
+
 document.getElementById('chkHideDemo').addEventListener('change', (e) => {
   state.hideDemo = e.target.checked;
   updateHeaderAndSummary();
@@ -1665,11 +2607,17 @@ document.getElementById('chkAutoLoad').addEventListener('change', (e) => {
 
 function populateRegionFilter() {
   const sel = document.getElementById('selRegion');
-  const all = [...state.realMatches, ...(state.hideDemo ? [] : state.demoMatches)];
-  const regions = [...new Set(all.map(m => m.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
+  const all = [...state.realMatches, ...(state.hideDemo ? [] : state.demoMatches)]
+    .filter(m => matchesSelectedZone(m.region, state.zone));
+  const regions = [...new Set(all.map(m => m.region).filter(Boolean))].sort((a, b) => {
+    const iA = TOP7_LIST.indexOf(a);
+    const iB = TOP7_LIST.indexOf(b);
+    if (iA !== -1 || iB !== -1) return (iA === -1 ? 99 : iA) - (iB === -1 ? 99 : iB);
+    return a.localeCompare(b, 'pt');
+  });
   const current = state.region;
   sel.innerHTML = `<option value="Todas">País/Nação: Todas (${regions.length})</option>` +
-    regions.map(r => `<option value="${escapeHtml(r)}" ${r === current ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('');
+    regions.map(r => `<option value="${escapeHtml(r)}" ${r === current ? 'selected' : ''}>${r === 'Portugal' ? '🇵🇹 ' : ''}${escapeHtml(r)}</option>`).join('');
   if (current !== 'Todas' && !regions.includes(current)) {
     state.region = 'Todas';
     sel.value = 'Todas';
@@ -1695,7 +2643,7 @@ document.getElementById('manPreset').addEventListener('change', (e) => {
   form.elements.category.value = p.category;
   form.elements.region.value = p.region;
   form.elements.league.value = p.league;
-  document.getElementById('manDrawWrap').style.display = p.category === 'Ténis' ? 'none' : 'flex';
+  document.getElementById('manDrawWrap').style.display = (p.category === 'Ténis' || p.category === 'Basquetebol') ? 'none' : 'flex';
 });
 
 
@@ -1766,7 +2714,7 @@ function parseBulkLines(rawText) {
     const item = { category: cat, region, league, bookmaker, date: isoDate, home: teams[0].trim(), away: teams[1].trim() };
     if (oddsPart) {
       const nums = oddsPart.replace(/,/g, '.').split(/\s+/).map(Number).filter(n => Number.isFinite(n) && n > 1.01);
-      if (cat === 'Ténis' && nums.length >= 2) {
+      if ((cat === 'Ténis' || cat === 'Basquetebol') && nums.length >= 2) {
         item.oddHome = nums[0]; item.oddAway = nums[1];
       } else if (nums.length >= 3) {
         item.oddHome = nums[0]; item.oddDraw = nums[1]; item.oddAway = nums[2];
@@ -1829,7 +2777,7 @@ document.getElementById('btnConfirmBulk').addEventListener('click', async () => 
     const evaled = list.map((item, i) => evaluateMatchClientSide({
       id: `local_bulk_${Date.now()}_${i}`, dataOrigin: 'REAL_MANUAL', sourceName: `Real (Manual · ${item.bookmaker})`,
       ...item,
-      odds: item.oddHome ? { [item.bookmaker]: item.category === 'Ténis' ? { home: item.oddHome, away: item.oddAway } : { home: item.oddHome, draw: item.oddDraw, away: item.oddAway } } : {},
+      odds: item.oddHome ? { [item.bookmaker]: (item.category === 'Ténis' || item.category === 'Basquetebol') ? { home: item.oddHome, away: item.oddAway } : { home: item.oddHome, draw: item.oddDraw, away: item.oddAway } } : {},
       stats: {}, context: {}, news: [],
       provenance: { fixture: 'REAL', stats: 'TESTE', odds: item.oddHome ? 'REAL' : 'TESTE', news: 'REAL' }
     }));
@@ -1886,6 +2834,17 @@ document.getElementById('bulkModalOverlay').addEventListener('click', (e) => {
     const savedCloud = localStorage.getItem('apex_cloud_url') || '';
     state.cloudUrl = savedCloud;
     document.getElementById('txtCloudUrl').value = savedCloud;
+    const savedHideOdds = localStorage.getItem('apex_hide_odds_ui');
+    if (savedHideOdds === '1') {
+      state.hideOddsUI = true;
+      document.getElementById('chkHideOddsUI').checked = true;
+    }
+    const savedLocks = JSON.parse(localStorage.getItem('apex_challenge_locks') || 'null');
+    if (savedLocks) {
+      if (Array.isArray(savedLocks.pinnedIds)) state.challenge.pinnedIds = savedLocks.pinnedIds;
+      if (Array.isArray(savedLocks.excludedIds)) state.challenge.excludedIds = savedLocks.excludedIds;
+      if (savedLocks.pinMode === 'banker' || savedLocks.pinMode === 'distribute') state.challenge.pinMode = savedLocks.pinMode;
+    }
   } catch {}
   state.demoMatches = buildDemoMatches();
   populateManualPresets();
