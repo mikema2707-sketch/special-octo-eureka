@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apexstats-v4-8-1';
+const CACHE_NAME = 'apexstats-v5-3';
 const STATIC_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -22,7 +22,14 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  if (url.pathname.includes('/api/matches') || url.pathname.endsWith('real-matches.json')) {
+  if (
+    url.pathname.includes('/api/matches') ||
+    url.pathname.includes('/api/backtest') ||
+    url.pathname.endsWith('real-matches.json') ||
+    url.pathname.endsWith('prediction-history.json') ||
+    url.pathname.includes('/api/road1000') ||
+    url.pathname.endsWith('road1000-state.json')
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {

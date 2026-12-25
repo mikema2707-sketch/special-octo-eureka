@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>ApexStats v4.8.1 — Motor Estatístico com APIs Reais</title>
+<title>ApexStats v5.3 — Motor Estatístico com APIs Reais</title>
 <meta name="theme-color" content="#0b0f17" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -429,6 +429,302 @@
     border: 1px solid var(--border); font-size: 12px;
   }
 
+
+  /* Aba Histórico & Backtest (v5.3) */
+  .bt-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .bt-grid-2 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 14px;
+  }
+  .bt-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .bt-card h3 { margin: 0; font-size: 14.5px; }
+  .cal-bar-wrap {
+    height: 7px; border-radius: 99px; background: var(--surface2); overflow: hidden; position: relative; min-width: 80px;
+  }
+  .cal-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); }
+  .settle-btns { display: inline-flex; gap: 4px; }
+  .settle-btns button { padding: 3px 7px; font-size: 11px; border-radius: 6px; }
+  @media (max-width: 640px) {
+    .bt-grid-2 { grid-template-columns: 1fr; }
+  }
+
+
+  /* Sub-abas dentro do Modo Desafio + Modo "Dos 10€ aos 1000€" (v5.3) */
+  .subtabs-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    padding: 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+  }
+  .subtab-btn {
+    flex: 1; min-width: 200px; padding: 9px 14px; border-radius: 9px; font-size: 13.5px;
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .subtab-btn:hover { background: var(--surface2); color: var(--text); }
+  .subtab-btn.active {
+    background: linear-gradient(135deg, rgba(37,99,235,0.28), rgba(16,185,129,0.22));
+    border-color: rgba(59,130,246,0.55); color: #fff;
+  }
+  .road-hero {
+    background: linear-gradient(135deg, rgba(18,24,38,0.98), rgba(24,33,52,0.96));
+    border: 1px solid rgba(59,130,246,0.45); border-radius: 14px;
+    padding: 18px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .road-progress-outer {
+    width: 100%; height: 14px; border-radius: 999px; background: #0a101d;
+    border: 1px solid var(--border); overflow: hidden; position: relative;
+  }
+  .road-progress-inner {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #10b981, #fbbf24);
+    transition: width .35s ease;
+  }
+  .road-milestones {
+    display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px;
+  }
+  .road-milestones span.reached { color: #6ee7b7; font-weight: 700; }
+  .road-pick-card {
+    background: var(--surface); border: 1px solid rgba(16,185,129,0.45);
+    border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .road-pick-card.brake-mode { border-color: rgba(245,158,11,0.55); }
+  .road-chart-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; margin-bottom: 14px;
+  }
+  .road-chart-box svg { width: 100%; height: 150px; display: block; }
+  .road-action-row {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px;
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .road-pill-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(59,130,246,0.16); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd;
+  }
+  .road-pill-tag.shield {
+    background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.5); color: #fcd34d;
+  }
+  .road-pill-tag.win {
+    background: var(--real-bg); border-color: rgba(16,185,129,0.5); color: #6ee7b7;
+  }
+
+
+  /* =====================================================================
+     Otimização Mobile-First & Responsividade (v5.3 — iPhone & Android)
+     ===================================================================== */
+  body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+  .mobile-bottom-nav { display: none; }
+  .btn-label-short { display: none; }
+
+  /* Horizontal scroll strips sem barra feia */
+  .tabs, .zone-bar, .pill-group {
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .tabs::-webkit-scrollbar, .zone-bar::-webkit-scrollbar, .pill-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Evitar cortes de texto estranhos em flex containers */
+  .teams > span:first-child, .teams > span:last-child { min-width: 0; word-break: break-word; }
+  .picker-row > div:first-child { min-width: 0; word-break: break-word; }
+
+  @media (max-width: 768px) {
+    /* Header compacto e NÃO fixo em mobile (liberta 35%+ do ecrã!) */
+    header {
+      position: static;
+      padding: 10px 12px;
+    }
+    .header-inner { gap: 8px; }
+    .brand h1 { font-size: 16px; }
+    .brand small { display: none; }
+    .status-pill { font-size: 11px; padding: 4px 8px; }
+    .header-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 6px;
+    }
+    .header-actions .status-pill {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .header-actions button {
+      padding: 9px 10px;
+      font-size: 12.5px;
+      min-height: 40px;
+    }
+    .btn-label-full { display: none; }
+    .btn-label-short { display: inline; }
+
+    /* Sync bar compacta */
+    .sync-bar { margin-top: 8px; padding: 0 12px; }
+    .sync-card { padding: 10px 12px; gap: 8px; }
+    .sync-meta { font-size: 11.5px; gap: 6px; }
+    .sync-controls { width: 100%; justify-content: space-between; gap: 8px; }
+
+    /* Main com espaço para a barra fixa inferior (iPhone safe area incluída) */
+    main {
+      margin: 10px auto 0;
+      padding: 0 12px calc(82px + env(safe-area-inset-bottom));
+    }
+
+    /* Esconder tabs do topo no mobile — substituídas pela Barra Inferior fixa para polegar! */
+    .tabs { display: none; }
+
+    .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 60;
+      background: rgba(11, 15, 23, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+      gap: 2px;
+    }
+    .m-nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 5px 2px; min-height: 48px;
+      border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted);
+      font-size: 10px; font-weight: 600; line-height: 1.1;
+    }
+    .m-nav-btn .m-ico { font-size: 17px; line-height: 1; }
+    .m-nav-btn.active {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #fff;
+    }
+
+    /* Barra de zonas e pills em 1 única linha com deslize horizontal fluido */
+    .zone-bar {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding: 6px 8px; margin-bottom: 8px;
+    }
+    .zone-label { display: none; }
+    .zone-pill { white-space: nowrap; flex-shrink: 0; padding: 7px 11px; font-size: 12px; }
+
+    .filters { gap: 8px; margin-bottom: 10px; }
+    .pill-group {
+      width: 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .pill { white-space: nowrap; flex-shrink: 0; padding: 7px 12px; font-size: 12.5px; }
+
+    .search-box {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .search-box input[type="search"] {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* Evitar auto-zoom incómodo no iOS Safari quando se toca em inputs/selects */
+    input, select, textarea { font-size: 16px !important; }
+    .sync-controls select { font-size: 13px !important; padding: 6px 8px; }
+
+    /* KPIs em 2 colunas limpas */
+    .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi { padding: 8px 10px; }
+    .kpi strong { font-size: 15px; }
+
+    /* Cartões e linhas de jogo mais legíveis */
+    .card { padding: 12px; }
+    .teams { font-size: 14.5px; }
+    .league-row { padding: 10px 12px; }
+
+    /* Tabelas em mobile: remover sticky da 1.ª coluna para não tapar os valores! */
+    td:first-child, th:first-child { position: static; }
+    .table-wrap { -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
+    th, td { padding: 7px 8px; font-size: 12px; }
+
+    /* Modais estilo Bottom-Sheet em telemóvel */
+    .overlay { padding: 0; align-items: flex-end; }
+    .modal {
+      max-width: 100%;
+      max-height: 92dvh;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+    }
+    .drawer-overlay { align-items: stretch; }
+    .drawer {
+      max-width: 100vw;
+      border-radius: 0;
+      border-left: none;
+    }
+    .modal-head button { min-width: 38px; min-height: 38px; }
+
+    /* Sub-abas Desafio & Road-to-1000 */
+    .subtabs-bar { gap: 6px; padding: 5px; }
+    .subtab-btn { min-width: 0; flex: 1 1 140px; font-size: 12.5px; padding: 9px 8px; min-height: 44px; }
+    .challenge-panel, .road-hero, .road-pick-card, .bt-panel { padding: 12px; }
+    .challenge-controls { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .leg-row { padding: 8px; gap: 6px; }
+    .leg-teams { white-space: normal; line-height: 1.3; }
+    .icon-btn { min-width: 34px; min-height: 32px; padding: 5px 8px; font-size: 13px; }
+    .road-action-row { flex-direction: column; align-items: stretch; }
+    .road-action-row .field { width: 100% !important; }
+    .road-action-row button { width: 100%; min-height: 46px; font-size: 14px; }
+
+    /* Toast acima da barra inferior no mobile */
+    #toast {
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      left: 12px; right: 12px; max-width: none;
+      text-align: center;
+    }
+
+    /* Desativar tooltips flutuantes em ecrãs táteis */
+    #apex-tooltip { display: none !important; }
+  }
+
+
+  /* Bot 0 Semáforo, Modo Precisão & Mercados Seguros (v5.3) */
+  .badge-go { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.6); }
+  .badge-caution { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.5); }
+  .badge-avoid { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
+  .badge-value { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.5); }
+
+  .card.decision-bet { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.12) inset; }
+  .card.decision-avoid { opacity: 0.84; border-color: rgba(239, 68, 68, 0.35); }
+
+  .safe-pick-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 9px; border-radius: 8px;
+    background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.28);
+    font-size: 12px; color: #a7f3d0;
+  }
+  .safe-pick-strip strong { color: #ecfdf5; }
+
+  .green-toggle-btn {
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--surface); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .green-toggle-btn.active {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: #10b981; color: #041b13;
+  }
+
+  .verdict-box {
+    padding: 12px 14px; border-radius: 11px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .verdict-box.bet { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.5); }
+  .verdict-box.caution { background: rgba(245, 158, 11, 0.11); border: 1px solid rgba(245, 158, 11, 0.45); }
+  .verdict-box.avoid { background: rgba(239, 68, 68, 0.13); border: 1px solid rgba(239, 68, 68, 0.55); }
+  .verdict-box ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: #cbd5e1; }
+  .verdict-box li { margin-bottom: 2px; }
+
 </style>
 </head>
 <body>
@@ -438,7 +734,7 @@
     <div class="brand">
       <div class="logo">AS</div>
       <div>
-        <h1>ApexStats v4.8.1</h1>
+        <h1>ApexStats v5.3</h1>
         <small>Motor 3 Bots · APIs Reais + Separação Estrita REAL vs TESTE/DEMO</small>
       </div>
     </div>
@@ -450,19 +746,19 @@
       </span>
 
       <button id="btnSyncReal" class="btn-real" data-tip="Liga-se ao servidor Node.js e carrega automaticamente todos os jogos REAIS de hoje e dos próximos dias já estabelecidos nas APIs oficiais (ESPN, football-data.org, The Odds API e notícias RSS).">
-        ⚡ Carregar Jogos Reais (Hoje + Futuros)
+        <span class="btn-label-full">⚡ Carregar Jogos Reais (Hoje + Futuros)</span><span class="btn-label-short">⚡ Atualizar Reais</span>
       </button>
 
-      <button id="btnAddManual" data-tip="Adiciona manualmente 1 jogo real (ideal para Futsal Liga Placard ou odds da Betclic PT).">
-        + Jogo Real
+      <button id="btnAddManual" data-tip="Adiciona manualmente 1 jogo real (ideal para Futsal Liga Placard ou odds da Betclic PT)." aria-label="Adicionar Jogo Real">
+        <span class="btn-label-full">+ Jogo Real</span><span class="btn-label-short">+ Jogo</span>
       </button>
 
-      <button id="btnBulkImport" data-tip="Importa vários jogos de uma só vez colando a jornada (ex.: Futsal FPF/ZeroZero) ou carregando um ficheiro .ics de calendário.">
-        📥 Importar Jornada / .ics
+      <button id="btnBulkImport" data-tip="Importa vários jogos de uma só vez colando a jornada (ex.: Futsal FPF/ZeroZero) ou carregando um ficheiro .ics de calendário." aria-label="Importar Jornada">
+        <span class="btn-label-full">📥 Importar Jornada / .ics</span><span class="btn-label-short">📥</span>
       </button>
 
-      <button id="btnSettings" class="btn-ghost" data-tip="Abre as definições avançadas: pesos dos 3 Bots, decaimento temporal, estado das chaves API gratuitas e auto-diagnóstico.">
-        ⚙ Definições
+      <button id="btnSettings" class="btn-ghost" data-tip="Abre as definições avançadas: pesos dos 3 Bots, decaimento temporal, estado das chaves API gratuitas e auto-diagnóstico." aria-label="Definições">
+        <span class="btn-label-full">⚙ Definições</span><span class="btn-label-short">⚙</span>
       </button>
     </div>
   </div>
@@ -507,6 +803,7 @@
     <button class="tab" data-tab="challenge" data-tip="Gerador de apostas sugeridas tipo desafio: escolhe individuais ou múltiplos grupos (ex.: 5 grupos de 5 equipas) calibrados para ter lucro líquido bastando acertar 1 grupo.">🎯 Desafio & Sugestões</button>
     <button class="tab" data-tab="today" data-tip="Todos os jogos reais agendados especificamente para a data de hoje (e jogos em direto).">Jogos de Hoje</button>
     <button class="tab" data-tab="leagues" data-tip="Navegação completa por Categoria › País/Nação › Campeonato, incluindo jogos fora do Top 20.">Categorias & Ligas</button>
+    <button class="tab" data-tab="backtest" data-tip="Registo automático de previsões pré-jogo e resultados reais: mede a taxa de acerto, calibração (Brier Score), ROI real e em que ligas o motor acerta mais.">📊 Histórico & Backtest</button>
     <button class="tab" data-tab="bots" data-tip="Registo de recolha das APIs reais, estado dos 3 Bots e validação estatística.">Motores, APIs & Logs</button>
   </nav>
 
@@ -527,13 +824,15 @@
       <button class="pill" data-cat="Futsal" data-tip="Futsal (modelo de ritmo e eficácia; usa '+ Jogo Real' para Liga Placard / Betclic).">Futsal</button>
       <button class="pill" data-cat="Basquetebol" data-tip="NBA, EuroLeague, Liga ACB, NCAA e Liga Betclic (modelo Elo 2-Way com fator casa e prolongamento).">Basquetebol</button>
       <button class="pill" data-cat="Ténis" data-tip="ATP e WTA (Elo por piso + conversão exata Bo3/Bo5).">Ténis</button>
+      <button type="button" id="btnOnlyGreen" class="green-toggle-btn" data-tip="Modo Precisão (Bot 0): esconde jogos com alertas, taças incertas, Stats TESTE e armadilhas de mercado, deixando só entradas limpas 🟢 APOSTAR.">🟢 Só Verdes (0)</button>
     </div>
 
     <div class="search-box">
       <select id="selRegion" data-tip="Filtra por País ou Confederação (ex.: Portugal, Inglaterra, Europa UEFA, Brasil, Mundial).">
         <option value="Todas">País/Nação: Todas</option>
       </select>
-      <select id="selSort" data-tip="Alterna entre os jogos com maior probabilidade de vitória e os jogos com melhor valor esperado (+EV%) face às odds reais.">
+      <select id="selSort" data-tip="Melhores Entradas coloca os jogos 🟢 APOSTAR no topo (dados reais + sem alertas + sem armadilhas).">
+        <option value="precision" selected>Ordenar: 🟢 Melhores Entradas</option>
         <option value="prob">Ordenar: Mais Prováveis (%)</option>
         <option value="ev">Ordenar: Melhor Valor (+EV%)</option>
         <option value="date">Ordenar: Data / Hora</option>
@@ -544,6 +843,17 @@
 
   <div id="viewContainer"></div>
 </main>
+
+<!-- Barra de Navegação Inferior Mobile (1 polegar) -->
+<nav class="mobile-bottom-nav" aria-label="Navegação Mobile">
+  <button type="button" class="m-nav-btn active" data-tab="top20"><span class="m-ico">🔥</span><span>Top 20</span></button>
+  <button type="button" class="m-nav-btn" data-tab="challenge"><span class="m-ico">🎯</span><span>Desafio</span></button>
+  <button type="button" class="m-nav-btn" data-tab="today"><span class="m-ico">📅</span><span>Hoje</span></button>
+  <button type="button" class="m-nav-btn" data-tab="leagues"><span class="m-ico">🌍</span><span>Ligas</span></button>
+  <button type="button" class="m-nav-btn" data-tab="backtest"><span class="m-ico">📊</span><span>Histórico</span></button>
+  <button type="button" class="m-nav-btn" data-tab="bots"><span class="m-ico">🤖</span><span>APIs</span></button>
+</nav>
+
 
 <!-- Modal Detalhe do Jogo -->
 <div class="overlay" id="matchModalOverlay">
@@ -795,12 +1105,40 @@ const state = {
   category: 'Todos',
   zone: 'ALL',
   region: 'Todas',
-  sort: 'prob',
+  sort: 'precision',
+  onlyGreen: false,
   search: '',
   hideDemo: false,
   hideOddsUI: false,
   weights: { w1: 0.50, w2: 0.30, w3: 0.20, halfLife: 4 },
   tooltipDelayMs: 2000,
+  backtest: {
+    loaded: false,
+    updatedAt: null,
+    lastSettledAt: null,
+    records: [],
+    filterCat: 'Todas',
+    filterQuality: 'all', // 'all' | 'statsReal' | 'oddsReal'
+    filterStatus: 'ALL'   // 'ALL' | 'SETTLED' | 'PENDING'
+  },
+  challengeSubTab: 'groups', // 'groups' | 'road1000'
+  road1000: {
+    loaded: false,
+    startBankroll: 10,
+    targetBankroll: 1000,
+    currentBankroll: 10,
+    peakBankroll: 10,
+    consecutiveLosses: 0,
+    consecutiveWins: 0,
+    preferredSystem: 'auto', // 'auto' | 'single' | 'multi' | 'coverage'
+    allowEstimated: true,
+    variantSeed: 0,
+    customStake: null,
+    customOdd: null,
+    entries: [], // { id, weekNum, isoWeek, createdAt, systemType, systemLabel, reason, stake, odd, potentialReturn, estProbPct, legs, groups, status:'OPEN'|'WON'|'LOST'|'VOID', actualReturn, netProfit, bankrollBefore, bankrollAfter, settledAt, settledBy }
+    startedAt: null,
+    updatedAt: null
+  },
   challenge: {
     mode: 'multi',          // 'multi' | 'single'
     numBets: 5,             // 1..10 grupos/apostas
@@ -810,6 +1148,7 @@ const state = {
     profile: 'balanced',    // 'balanced' | 'safe' | 'ev'
     allowEstimated: true,   // permite fallback Odd Estimada (TESTE) quando API não devolve odd real
     avoidOverlap: true,     // tenta não repetir a mesma equipa entre os 5 grupos
+    avoidTraps: true,       // bloqueia jogos Armadilha / 🔴 EVITAR automaticamente
     requireOneHitSingle: false, // em individuais, exigir odd > numBets
     pinnedIds: [],          // IDs de jogos fixados/bloqueados manualmente
     excludedIds: [],        // IDs de jogos excluídos manualmente
@@ -823,6 +1162,9 @@ function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function escapeJsAttr(str) {
+  return escapeHtml(String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
 }
 
 function showToast(msg, duration = 4200) {
@@ -923,8 +1265,25 @@ function buildDemoMatches() {
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
 function pois(l, k) { const s = Math.max(0.05, l); return Math.pow(s, k) * Math.exp(-s) / fact(k); }
-function dc1X2(lH, lA, rho = -0.10) {
-  let sum = 0, pH = 0, pD = 0, pA = 0;
+const HIGH_HOME_ADV_CLIENT = new Set([
+  'Brasil', 'Argentina', 'México', 'Colômbia', 'Chile', 'Uruguai', 'Equador',
+  'Peru', 'Paraguai', 'Bolívia', 'Turquia', 'Grécia', 'EUA / Canadá', 'Sérvia', 'Croácia'
+]);
+const TOP5_EU_CLIENT = new Set(['Inglaterra', 'Espanha', 'Itália', 'Alemanha', 'França']);
+
+function getFootballHomeAdvClient(region, neutralVenue) {
+  if (neutralVenue) return 1.0;
+  if (HIGH_HOME_ADV_CLIENT.has(region)) return 1.12;
+  if (TOP5_EU_CLIENT.has(region)) return 1.07;
+  return 1.09;
+}
+
+function isCupClient(league) {
+  return /\b(ta[çc]a|copa|cup|pokal|coupe|trof[ée]u|superta[çc]a|super\s*cup|carabao|fa\s*cup|league\s*cup|knvb\s*beker|coppa)\b/i.test(String(league || ''));
+}
+
+function dcMatrixClient(lH, lA, rho = -0.10) {
+  let sum = 0, pH = 0, pD = 0, pA = 0, over15 = 0, over25 = 0, under35 = 0, btts = 0;
   const g = [];
   for (let i = 0; i <= 10; i++) {
     g[i] = [];
@@ -942,9 +1301,15 @@ function dc1X2(lH, lA, rho = -0.10) {
   for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) {
     const n = sum > 0 ? g[i][j] / sum : 0;
     if (i > j) pH += n; else if (i === j) pD += n; else pA += n;
+    const tot = i + j;
+    if (tot >= 2) over15 += n;
+    if (tot >= 3) over25 += n;
+    if (tot <= 3) under35 += n;
+    if (i >= 1 && j >= 1) btts += n;
   }
-  return [pH, pD, pA];
+  return { probs: [pH, pD, pA], over15, over25, under35, btts };
 }
+function dc1X2(lH, lA, rho = -0.10) { return dcMatrixClient(lH, lA, rho).probs; }
 function softmaxLog(probs, deltas) {
   const ls = probs.map((p, i) => Math.log(clamp(p, 1e-4, 1 - 1e-4)) + (deltas[i] || 0));
   const mx = Math.max(...ls);
@@ -983,21 +1348,146 @@ function timeDecayClient(isoDate, halfLifeDays = 4) {
   return Math.pow(0.5, days / Math.max(0.5, halfLifeDays));
 }
 
+function buildSafeMarketsClient(m, finalProbs, bestIdx, b1) {
+  const mkItem = (code, label, prob, hint) => {
+    const p = clamp(prob, 0.02, 0.98);
+    return { code, label, probPct: +(p * 100).toFixed(1), fairOdd: +(1 / p).toFixed(2), hint };
+  };
+  if (b1.isTwoWay) {
+    const pickName = bestIdx === 0 ? m.home : m.away;
+    const primary = mkItem('ML', `Vitória ${pickName}`, finalProbs[bestIdx], 'Mercado 2-Way (sem empate).');
+    const items = [primary];
+    if (m.category === 'Basquetebol' && Number.isFinite(b1.fairSpreadHome)) {
+      items.push({
+        code: 'SPREAD',
+        label: b1.fairSpreadHome <= 0 ? `Handicap Justo: ${m.home} ${b1.fairSpreadHome}` : `Handicap Justo: ${m.home} +${b1.fairSpreadHome}`,
+        probPct: 50.0, fairOdd: 2.0, hint: 'Linha justa estimada pelo BasketElo MOV.'
+      });
+    }
+    if (m.category === 'Basquetebol' && Number.isFinite(b1.expectedTotal)) {
+      items.push({ code: 'TOTAL', label: `Total Esperado: ~${b1.expectedTotal} pts`, probPct: 50.0, fairOdd: 2.0, hint: 'Média combinada ataque/defesa (PPG/OPPG).' });
+    }
+    return { bestSafePick: primary, items, differsFromMain: false };
+  }
+
+  const [pH, pD, pA] = finalProbs;
+  const nonDraw = Math.max(0.01, pH + pA);
+  const dnbH = mkItem('DNB_H', `Empate Anula: ${m.home}`, pH / nonDraw, 'Se empatar, a casa devolve o dinheiro.');
+  const dnbA = mkItem('DNB_A', `Empate Anula: ${m.away}`, pA / nonDraw, 'Se empatar, a casa devolve o dinheiro.');
+  const dc1X = mkItem('DC_1X', `Dupla Hipótese: ${m.home} ou Empate (1X)`, pH + pD, 'Ganha com vitória da casa ou empate.');
+  const dcX2 = mkItem('DC_X2', `Dupla Hipótese: ${m.away} ou Empate (X2)`, pD + pA, 'Ganha com vitória fora ou empate.');
+
+  const items = pH >= pA ? [dnbH, dc1X] : [dnbA, dcX2];
+  const gp = b1.goalProbs || null;
+  let o15 = null, o25 = null, u35 = null, btts = null;
+  if (gp) {
+    o15 = mkItem('O15', 'Mais de 1.5 Golos', gp.over15, 'Pelo menos 2 golos no jogo.');
+    o25 = mkItem('O25', 'Mais de 2.5 Golos', gp.over25, 'Pelo menos 3 golos no jogo.');
+    u35 = mkItem('U35', 'Menos de 3.5 Golos', gp.under35, 'No máximo 3 golos no jogo.');
+    btts = mkItem('BTTS', 'Ambas Marcam (BTTS Sim)', gp.btts, 'Ambas marcam pelo menos 1 golo.');
+    items.push(o15, o25, u35, btts);
+  }
+
+  const mainFavDnb = pH >= pA ? dnbH : dnbA;
+  const mainFavDc = pH >= pA ? dc1X : dcX2;
+  const mainPick = mkItem(
+    bestIdx === 0 ? '1' : bestIdx === 1 ? 'X' : '2',
+    bestIdx === 0 ? `Vitória ${m.home} (1)` : bestIdx === 1 ? 'Empate (X)' : `Vitória ${m.away} (2)`,
+    finalProbs[bestIdx],
+    'Resultado direto 1X2.'
+  );
+
+  let bestSafePick = mainPick, differsFromMain = false;
+  if (finalProbs[bestIdx] >= 0.68 && bestIdx !== 1) { bestSafePick = mainPick; differsFromMain = false; }
+  else if (bestIdx !== 1 && mainFavDnb.probPct >= 72) { bestSafePick = mainFavDnb; differsFromMain = true; }
+  else if (mainFavDc.probPct >= 78) { bestSafePick = mainFavDc; differsFromMain = true; }
+  else if (o15 && o15.probPct >= 80 && m.category !== 'Futsal') { bestSafePick = o15; differsFromMain = true; }
+  else if (u35 && u35.probPct >= 80 && m.category !== 'Futsal') { bestSafePick = u35; differsFromMain = true; }
+  else { bestSafePick = mainFavDc; differsFromMain = true; }
+
+  return { bestSafePick, items, differsFromMain };
+}
+
+function evaluateBot0Client(m, successRate, b2, b3, oddsEval, safeMarkets, alertReasons) {
+  const prov = m.provenance || {};
+  const s = m.stats || {};
+  const isDemo = m.dataOrigin === 'DEMO';
+  const isCup = isCupClient(m.league);
+  const statsReal = prov.stats === 'REAL';
+  const playedH = Number(s.playedHome) || 0, playedA = Number(s.playedAway) || 0;
+  const earlySeason = playedH > 0 && playedA > 0 && Math.min(playedH, playedA) < 5;
+  const isTrap = oddsEval.consensusStatus === 'TRAP';
+  const bestSafeProb = safeMarkets?.bestSafePick?.probPct || successRate;
+
+  const positives = [], cautions = [], blockers = [];
+  if (isDemo) blockers.push('Jogo de demonstração (DEMO — não real).');
+  if (isTrap) blockers.push(`Alarme de Armadilha: motor muito acima do mercado (+${oddsEval.divergencePp} pp vs ${oddsEval.refBookmaker}).`);
+  if (b3.severeAlert && b2.alertAbsences) blockers.push('Crise grave recente + múltiplas ausências confirmadas.');
+  if (successRate < 47 && bestSafeProb < 70) blockers.push('Jogo demasiado equilibrado (alta incerteza).');
+
+  if (!statsReal && !isDemo) cautions.push('Estatísticas ainda estimadas (Stats TESTE) — confiança reduzida.');
+  if (isCup) cautions.push('Jogo de Taça (risco de rotação de suplentes — confirma o onze 45 min antes).');
+  if (earlySeason) cautions.push('Amostra curta de jogos na época (< 5 jornadas).');
+  if (alertReasons.length > 0 && !(b3.severeAlert && b2.alertAbsences)) cautions.push(`Alerta ativo: ${alertReasons.join(' + ')}.`);
+  if (successRate < 60 && bestSafeProb < 75 && blockers.length === 0) cautions.push('Probabilidade moderada — prefere mercado seguro ou reduz a stake.');
+
+  if (statsReal) positives.push('Estatísticas oficiais reais ativas.');
+  if (oddsEval.consensusStatus === 'VALUE') positives.push(`Valor saudável face ao mercado (${oddsEval.consensusLabel}).`);
+  else if (oddsEval.consensusStatus === 'CONSENSUS') positives.push('Motor e mercado em consenso.');
+  if (alertReasons.length === 0 && !isCup && !isDemo) positives.push('Sem alertas de lesões, fadiga ou crises.');
+  if (safeMarkets?.differsFromMain) positives.push(`Alternativa mais segura: ${safeMarkets.bestSafePick.label} (${safeMarkets.bestSafePick.probPct}%).`);
+
+  let status, badge, headline;
+  if (blockers.length > 0) {
+    status = 'AVOID'; badge = '🔴 EVITAR'; headline = blockers[0];
+  } else if (cautions.length === 0 && (successRate >= 60 || bestSafeProb >= 75)) {
+    status = 'BET'; badge = '🟢 APOSTAR';
+    headline = safeMarkets?.differsFromMain
+      ? `Entrada limpa! Para máxima segurança usa ${safeMarkets.bestSafePick.label} (${safeMarkets.bestSafePick.probPct}%).`
+      : 'Entrada limpa: dados reais completos, sem alertas e probabilidade sólida.';
+  } else {
+    status = 'CAUTION'; badge = '🟡 CAUTELA'; headline = cautions[0] || 'Confirmar onzes e contexto antes de entrar.';
+  }
+
+  const tierBase = status === 'BET' ? 70 : (status === 'CAUTION' ? 35 : 0);
+  const valueBonus = oddsEval.consensusStatus === 'VALUE' ? 6 : (oddsEval.consensusStatus === 'CONSENSUS' ? 3 : 0);
+  const score = +(tierBase + (successRate * 0.22) + valueBonus + (statsReal ? 6 : 0)).toFixed(1);
+  return { status, badge, headline, isCup, earlySeason, isTrap, score, positives, cautions, blockers };
+}
+
 function evaluateMatchClientSide(m) {
   const isTennis = m.category === 'Ténis';
   const isBasket = m.category === 'Basquetebol';
   const isTwo = isTennis || isBasket;
   const s = m.stats || {};
-  let b1Probs, modelLabel, summary;
+  let b1Probs, modelLabel, summary, goalProbs = null, fairSpreadHome = null, expectedTotal = null;
+
   if (isBasket) {
     const eloH = Number.isFinite(s.eloHome) ? s.eloHome : 1560;
     const eloA = Number.isFinite(s.eloAway) ? s.eloAway : 1550;
     const homeAdv = m.neutralVenue ? 0 : 65;
-    const diff = (eloH - eloA) + homeAdv;
-    const pH = clamp(1 / (1 + Math.pow(10, -diff / 400)), 0.05, 0.95);
-    b1Probs = [pH, 1 - pH];
+    const hasPpg = Number.isFinite(s.ppgHome) && Number.isFinite(s.oppgHome) &&
+                   Number.isFinite(s.ppgAway) && Number.isFinite(s.oppgAway);
+    const playedMin = Math.min(Number(s.playedHome) || 0, Number(s.playedAway) || 0);
+    let diff = (eloH - eloA) + homeAdv;
     modelLabel = 'Elo Basquetebol (2-Way · c/ Prolong.)';
-    summary = `Elo ${Math.round(eloH)}${homeAdv ? ' (+65 casa)' : ''} vs ${Math.round(eloA)}`;
+    if (hasPpg) {
+      expectedTotal = +(((s.ppgHome + s.oppgAway) / 2) + ((s.ppgAway + s.oppgHome) / 2)).toFixed(1);
+      if (playedMin >= 4) {
+        const netEloDiff = clamp(((s.ppgHome - s.oppgHome) - (s.ppgAway - s.oppgAway)) * 26, -320, 320) + homeAdv;
+        diff = 0.70 * diff + 0.30 * netEloDiff;
+        modelLabel = 'BasketElo MOV + Net PPG Real (2-Way)';
+      } else {
+        modelLabel = 'BasketElo MOV Real (2-Way)';
+      }
+    } else if (m.provenance?.stats === 'REAL') {
+      modelLabel = 'BasketElo Real (2-Way · c/ Prolong.)';
+    }
+    const pH = clamp(1 / (1 + Math.pow(10, -diff / 400)), 0.05, 0.95);
+    fairSpreadHome = +(-diff / 28).toFixed(1);
+    const spreadTxt = fairSpreadHome <= 0 ? `Casa ${fairSpreadHome}` : `Casa +${fairSpreadHome}`;
+    b1Probs = [pH, 1 - pH];
+    summary = `Elo ${Math.round(eloH)}${homeAdv ? ' (+65)' : ''} vs ${Math.round(eloA)} · ${spreadTxt}${expectedTotal ? ` · ~${expectedTotal} pts` : ''}`;
   } else if (isTennis) {
     const diff = ((s.eloHome || 1600) - (s.eloAway || 1600)) + ((s.surfaceBonusHome || 0) - (s.surfaceBonusAway || 0));
     let pH = 1 / (1 + Math.pow(10, -diff / 400));
@@ -1009,20 +1499,41 @@ function evaluateMatchClientSide(m) {
   } else if (m.category === 'Futsal') {
     const lH = clamp(((s.xgHome || 3.2) + (s.xgaAway || 2.9)) / 2 * 1.07, 1.2, 6.2);
     const lA = clamp(((s.xgAway || 2.8) + (s.xgaHome || 2.7)) / 2 * 0.95, 1.0, 5.8);
-    b1Probs = dc1X2(lH, lA, -0.04);
+    const dc = dcMatrixClient(lH, lA, -0.04);
+    b1Probs = dc.probs;
+    goalProbs = { over15: dc.over15, over25: dc.over25, under35: dc.under35, btts: dc.btts };
     modelLabel = 'Futsal Poisson';
     summary = `Golos esp. ${lH.toFixed(2)} – ${lA.toFixed(2)}`;
   } else if (Number.isFinite(s.clubEloHome) && Number.isFinite(s.clubEloAway)) {
     const eloDiff = clamp(s.clubEloHome - s.clubEloAway, -500, 500);
-    const lH = clamp(1.36 * Math.exp(eloDiff / 520) * 1.08, 0.35, 3.8);
-    const lA = clamp(1.22 * Math.exp(-eloDiff / 520) * 0.94, 0.30, 3.4);
-    b1Probs = dc1X2(lH, lA, -0.10);
-    modelLabel = 'Dixon-Coles via ClubElo Real';
-    summary = `ClubElo ${Math.round(s.clubEloHome)} vs ${Math.round(s.clubEloAway)} · λ ${lH.toFixed(2)}–${lA.toFixed(2)}`;
+    const homeAdv = getFootballHomeAdvClient(m.region, m.neutralVenue);
+    const awayFactor = m.neutralVenue ? 1.0 : +(2.03 - homeAdv).toFixed(2);
+    const eloLH = clamp(1.36 * Math.exp(eloDiff / 520) * (m.neutralVenue ? 1.0 : (homeAdv - 0.01)), 0.35, 3.8);
+    const eloLA = clamp(1.22 * Math.exp(-eloDiff / 520) * awayFactor, 0.30, 3.4);
+    let lH = eloLH, lA = eloLA;
+    const hasGoals = Number.isFinite(s.xgHome) && Number.isFinite(s.xgAway) && Number(s.playedHome) >= 4 && Number(s.playedAway) >= 4;
+    if (hasGoals) {
+      const gLH = clamp(((s.xgHome + (s.xgaAway || 1.3)) / 2) * homeAdv, 0.35, 3.8);
+      const gLA = clamp(((s.xgAway + (s.xgaHome || 1.3)) / 2) * awayFactor, 0.30, 3.4);
+      lH = 0.55 * eloLH + 0.45 * gLH;
+      lA = 0.55 * eloLA + 0.45 * gLA;
+      modelLabel = 'Dixon-Coles + ClubElo Híbrido';
+      summary = `Elo ${Math.round(s.clubEloHome)} vs ${Math.round(s.clubEloAway)} · λ ${lH.toFixed(2)}–${lA.toFixed(2)}`;
+    } else {
+      modelLabel = 'Dixon-Coles via ClubElo Real';
+      summary = `ClubElo ${Math.round(s.clubEloHome)} vs ${Math.round(s.clubEloAway)} · λ ${lH.toFixed(2)}–${lA.toFixed(2)}`;
+    }
+    const dc = dcMatrixClient(lH, lA, -0.10);
+    b1Probs = dc.probs;
+    goalProbs = { over15: dc.over15, over25: dc.over25, under35: dc.under35, btts: dc.btts };
   } else {
-    const lH = clamp(((s.xgHome || 1.45) + (s.xgaAway || 1.35)) / 2 * 1.09, 0.35, 3.8);
-    const lA = clamp(((s.xgAway || 1.25) + (s.xgaHome || 1.25)) / 2 * 0.94, 0.30, 3.4);
-    b1Probs = dc1X2(lH, lA, -0.10);
+    const homeAdv = getFootballHomeAdvClient(m.region, m.neutralVenue);
+    const awayFactor = m.neutralVenue ? 1.0 : +(2.03 - homeAdv).toFixed(2);
+    const lH = clamp(((s.xgHome || 1.45) + (s.xgaAway || 1.35)) / 2 * homeAdv, 0.35, 3.8);
+    const lA = clamp(((s.xgAway || 1.25) + (s.xgaHome || 1.25)) / 2 * awayFactor, 0.30, 3.4);
+    const dc = dcMatrixClient(lH, lA, -0.10);
+    b1Probs = dc.probs;
+    goalProbs = { over15: dc.over15, over25: dc.over25, under35: dc.under35, btts: dc.btts };
     modelLabel = 'Poisson Dixon-Coles (0..10)';
     summary = `λ ${lH.toFixed(2)} – ${lA.toFixed(2)}`;
   }
@@ -1036,8 +1547,13 @@ function evaluateMatchClientSide(m) {
     return mx ? pts / mx : 0.5;
   };
   const absH = Number(c.absencesHome) || 0, absA = Number(c.absencesAway) || 0;
-  const moraleHome = +clamp(3 + (formScore(c.formHome) - 0.5) * 3 - absH * 0.28, 1, 5).toFixed(1);
-  const moraleAway = +clamp(3 + (formScore(c.formAway) - 0.5) * 3 - absA * 0.28, 1, 5).toFixed(1);
+  const restH = Number.isFinite(c.restDaysHome) ? c.restDaysHome : (isBasket ? 2 : 4);
+  const restA = Number.isFinite(c.restDaysAway) ? c.restDaysAway : (isBasket ? 2 : 4);
+  const b2bHome = isBasket && restH <= 1;
+  const b2bAway = isBasket && restA <= 1;
+  const restRef = isBasket ? 2 : 3;
+  const moraleHome = +clamp(3 + (formScore(c.formHome) - 0.5) * 3 - absH * 0.28 + clamp(restH - restRef, -2, 2) * 0.12 - (b2bHome ? 0.35 : 0), 1, 5).toFixed(1);
+  const moraleAway = +clamp(3 + (formScore(c.formAway) - 0.5) * 3 - absA * 0.28 + clamp(restA - restRef, -2, 2) * 0.12 - (b2bAway ? 0.45 : 0), 1, 5).toFixed(1);
 
   const rawNews = Array.isArray(m.news) ? m.news : [];
   let instH = 1.0, instA = 1.0, severeAlert = false;
@@ -1067,44 +1583,85 @@ function evaluateMatchClientSide(m) {
   const successRate = +(finalProbs[bestIdx] * 100).toFixed(1);
   const stars = successRate >= 72 ? 5 : successRate >= 62 ? 4 : successRate >= 52 ? 3 : successRate >= 44 ? 2 : 1;
 
-  const bks = Object.keys(m.odds || {});
-  const estMktOdd = +Math.max(1.03, (1 / (clamp(finalProbs[bestIdx], 0.02, 0.98) * 1.05))).toFixed(2);
-  let oddsEval = { hasRealOdds: false, bestBookmaker: null, bestOdd: null, fairOdd: +(1 / finalProbs[bestIdx]).toFixed(2), estimatedMarketOdd: estMktOdd, marketProb: null, evPct: null, kellyQuarterPct: null, vigPct: null };
+  const bks = Object.keys(m.odds || {}).filter(bk => {
+    const o = m.odds[bk];
+    if (!o) return false;
+    return isTwo ? (Number(o.home) > 1.01 && Number(o.away) > 1.01) : (Number(o.home) > 1.01 && Number(o.draw) > 1.01 && Number(o.away) > 1.01);
+  });
+  const pM = clamp(finalProbs[bestIdx], 0.02, 0.98);
+  const estMktOdd = +Math.max(1.03, (1 / (pM * 1.05))).toFixed(2);
+  let oddsEval = {
+    hasRealOdds: false, refBookmaker: null, bestBookmaker: null, bestOdd: null,
+    fairOdd: +(1 / pM).toFixed(2), estimatedMarketOdd: estMktOdd,
+    marketProb: null, evPct: null, kellyQuarterPct: null, vigPct: null,
+    divergencePp: null, consensusStatus: 'NO_ODDS', consensusLabel: 'Sem odds reais',
+    consensusNote: 'Adiciona ODDS_API_KEY ou insere a odd real da tua casa para ativar o Consenso Pinnacle.'
+  };
   if (bks.length > 0) {
     const refBk = bks.find(b => b.toLowerCase().includes('pinnacle')) || bks[0];
     const refO = m.odds[refBk];
-    const refArr = isTwo ? [refO.home, refO.away] : [refO.home, refO.draw, refO.away];
+    const refArr = isTwo ? [Number(refO.home), Number(refO.away)] : [Number(refO.home), Number(refO.draw), Number(refO.away)];
     const noVig = removeVigPow(refArr);
     const key = isTwo ? (bestIdx === 0 ? 'home' : 'away') : (bestIdx === 0 ? 'home' : bestIdx === 1 ? 'draw' : 'away');
     let bestOdd = 0, bestBk = refBk;
-    for (const bk of bks) { if (m.odds[bk][key] > bestOdd) { bestOdd = m.odds[bk][key]; bestBk = bk; } }
-    const pM = finalProbs[bestIdx];
+    for (const bk of bks) { if (Number(m.odds[bk][key]) > bestOdd) { bestOdd = Number(m.odds[bk][key]); bestBk = bk; } }
     const evPct = +((pM * bestOdd - 1) * 100).toFixed(2);
     const kRaw = bestOdd > 1 ? ((pM * (bestOdd - 1) - (1 - pM)) / (bestOdd - 1)) : 0;
+    const marketProb = +(noVig[bestIdx] * 100).toFixed(1);
+    const hasRealOdds = m.provenance?.odds === 'REAL';
+    let divergencePp = null, consensusStatus = 'NO_ODDS', consensusLabel = 'Odds de Teste', consensusNote = 'Odds de simulação/teste — não validam consenso real.';
+    if (hasRealOdds) {
+      divergencePp = +((pM * 100) - marketProb).toFixed(1);
+      if (divergencePp >= 13) {
+        consensusStatus = 'TRAP'; consensusLabel = `🚨 Armadilha (+${divergencePp} pp)`;
+        consensusNote = `O motor dá ${(pM * 100).toFixed(1)}% mas o mercado (${refBk} sem margem) só dá ${marketProb}%. Pode haver rotação ou baixa não noticiada — confirma os onzes!`;
+      } else if (divergencePp >= 3) {
+        consensusStatus = 'VALUE'; consensusLabel = `💎 Valor Saudável (+${divergencePp} pp)`;
+        consensusNote = `Zona ideal: motor e mercado (${refBk}) concordam no favorito, com margem saudável de +${divergencePp} pp.`;
+      } else if (divergencePp > -3) {
+        consensusStatus = 'CONSENSUS'; consensusLabel = '🤝 Consenso Mercado';
+        consensusNote = `Motor (${(pM * 100).toFixed(1)}%) e mercado (${refBk}: ${marketProb}%) totalmente alinhados.`;
+      } else {
+        consensusStatus = 'MARKET_HIGHER'; consensusLabel = `📉 Mercado mais confiante (${divergencePp} pp)`;
+        consensusNote = `Mercado (${refBk}: ${marketProb}%) ainda mais confiante que o motor (${(pM * 100).toFixed(1)}%).`;
+      }
+    }
     oddsEval = {
-      hasRealOdds: m.provenance?.odds === 'REAL',
-      refBookmaker: refBk, bestBookmaker: bestBk, bestOdd: +bestOdd.toFixed(2),
-      fairOdd: +(1 / pM).toFixed(2), estimatedMarketOdd: estMktOdd, marketProb: +(noVig[bestIdx] * 100).toFixed(1),
+      hasRealOdds, refBookmaker: refBk, bestBookmaker: bestBk, bestOdd: +bestOdd.toFixed(2),
+      fairOdd: +(1 / pM).toFixed(2), estimatedMarketOdd: estMktOdd, marketProb,
       evPct, kellyQuarterPct: +clamp(kRaw * 25, 0, 3).toFixed(2),
-      vigPct: +((refArr.reduce((a, o) => a + 1 / o, 0) - 1) * 100).toFixed(2)
+      vigPct: +((refArr.reduce((a, o) => a + 1 / o, 0) - 1) * 100).toFixed(2),
+      divergencePp, consensusStatus, consensusLabel, consensusNote
     };
   }
+
+  const bot1Obj = { isTwoWay: isTwo, probs: b1Probs, goalProbs, fairSpreadHome, expectedTotal, modelLabel, summary };
+  const bot2Obj = { moraleHome, moraleAway, absencesTotal: absH + absA, b2bHome, b2bAway, alertAbsences: absH >= 2 || absA >= 2 };
+  const bot3Obj = { instabilityHome: instH, instabilityAway: instA, dedupedNews: rawNews, duplicatesRemoved: 0, severeAlert };
+  const safeMarkets = buildSafeMarketsClient(m, finalProbs, bestIdx, bot1Obj);
+
+  const baseAlerts = [
+    ...(absH >= 2 || absA >= 2 ? [`${absH + absA} ausência(s)`] : []),
+    ...(b2bHome && !b2bAway ? [`${m.home} em Back-to-Back`] : b2bAway && !b2bHome ? [`${m.away} em Back-to-Back`] : (b2bHome && b2bAway ? ['Ambas em Back-to-Back'] : [])),
+    ...(severeAlert ? ['notícia grave recente'] : [])
+  ];
+  const decision = evaluateBot0Client(m, successRate, bot2Obj, bot3Obj, oddsEval, safeMarkets, baseAlerts);
 
   return {
     ...m,
     analysis: {
-      bot1: { isTwoWay: isTwo, probs: b1Probs, modelLabel, summary },
-      bot2: { moraleHome, moraleAway, absencesTotal: absH + absA, alertAbsences: absH >= 2 || absA >= 2 },
-      bot3: { instabilityHome: instH, instabilityAway: instA, dedupedNews: rawNews, duplicatesRemoved: 0, severeAlert },
+      bot0: decision,
+      bot1: bot1Obj,
+      bot2: bot2Obj,
+      bot3: bot3Obj,
       finalProbs: finalProbs.map(p => +(p * 100).toFixed(1)),
       bestIdx, pickLabel, successRate, stars,
       confidence: m.dataOrigin === 'DEMO' ? 'Baixa (DEMO)' : (m.provenance?.stats === 'REAL' ? 'Alta' : 'Média'),
       oddsEval,
-      hasAlert: absH >= 2 || absA >= 2 || severeAlert,
-      alertReasons: [
-        ...(absH >= 2 || absA >= 2 ? [`${absH + absA} ausência(s)`] : []),
-        ...(severeAlert ? ['notícia grave recente'] : [])
-      ]
+      safeMarkets,
+      decision,
+      hasAlert: baseAlerts.length > 0 || decision.isTrap,
+      alertReasons: decision.isTrap ? [`🚨 Armadilha (+${oddsEval.divergencePp} pp vs mercado)`, ...baseAlerts] : baseAlerts
     }
   };
 }
@@ -1156,7 +1713,8 @@ async function loadFromCloudUrl(customUrl = '') {
     if (!data || !Array.isArray(data.matches)) return false;
     state.cloudMode = true;
     state.nodeConnected = false;
-    const evaluated = data.matches.map(evaluateMatchClientSide);
+    const localMans = loadLocalMobileManuals();
+    const evaluated = [...data.matches, ...localMans].map(evaluateMatchClientSide);
     applyServerPayload({ ...data, matches: evaluated }, evaluated.length > 0);
     if (evaluated.length > 0) {
       showToast(`☁ Modo Nuvem: ${evaluated.length} jogos reais carregados!`);
@@ -1210,7 +1768,7 @@ function streamSyncFromNode(forceFull = false) {
       finished = true;
       es.close();
       btn.disabled = false;
-      btn.textContent = '⚡ Carregar Jogos Reais (Hoje + Futuros)';
+      btn.innerHTML = '<span class="btn-label-full">⚡ Carregar Jogos Reais (Hoje + Futuros)</span><span class="btn-label-short">⚡ Atualizar Reais</span>';
       setTimeout(() => setSyncProgress(false), 1800);
       resolve(ok);
     };
@@ -1239,6 +1797,7 @@ function streamSyncFromNode(forceFull = false) {
         state.nodeConnected = true;
         state.cloudMode = false;
         applyServerPayload(data, true);
+        Promise.all([fetchBacktestData(), loadRoad1000State()]).then(() => { tryAutoSettleRoad1000FromBacktest(true); if (state.tab === 'challenge') render(); });
         const sec = data.durationSec ? ` em ${data.durationSec}s` : '';
         const skipInfo = data.smartSkippedCount ? ` · Smart Skip: ${data.smartSkippedCount} ligas` : '';
         showToast(`✅ Sync completo${sec}: ${data.summary.totalReal} jogos REAIS (Stats reais: ${data.summary.withRealStats || 0}${skipInfo}).`, 5200);
@@ -1329,8 +1888,22 @@ function getAllVisibleMatches() {
     );
   }
 
+  // Atualiza o contador de Entradas Verdes no botão rápido (antes de filtrar por onlyGreen)
+  const greenCount = list.filter(m => m.analysis?.decision?.status === 'BET').length;
+  const gBtn = document.getElementById('btnOnlyGreen');
+  if (gBtn) {
+    gBtn.textContent = `🟢 Só Verdes (${greenCount})`;
+    gBtn.classList.toggle('active', Boolean(state.onlyGreen));
+  }
+
+  if (state.onlyGreen) {
+    list = list.filter(m => m.analysis?.decision?.status === 'BET');
+  }
+
   list.sort((a, b) => {
-    // Jogos REAIS sempre acima de DEMO na mesma categoria quando empatados
+    if (state.sort === 'precision') {
+      return (b.analysis?.decision?.score || 0) - (a.analysis?.decision?.score || 0);
+    }
     if (state.sort === 'date') return Date.parse(a.date) - Date.parse(b.date);
     if (state.sort === 'ev') {
       const evA = a.analysis?.oddsEval?.evPct ?? -999;
@@ -1400,6 +1973,7 @@ function updateHeaderAndSummary() {
     <div>• 2. ClubElo (Elo Futebol Europa): <strong>${state.apiStatus.clubElo ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 3. OpenLigaDB (Alemanha BL1/BL2): <strong>${state.apiStatus.openLigaDb ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 4. Open Tennis ATP/WTA (Elo Piso): <strong>${state.apiStatus.openTennis ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
+    <div>• 4b. BasketElo Real (NBA/EuroLeague/ACB): <strong>${state.apiStatus.basketElo ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 5. TheSportsDB (Eventos extra): <strong>${state.apiStatus.theSportsDb ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 6. RSS Bot 3 (8 jornais PT/EN): <strong>${(state.nodeConnected || state.cloudMode) ? '🟢 Ativa (grátis/sem chave)' : '⚪ Offline'}</strong></div>
     <div>• 7. API-Sports Global (100/dia): <strong>${state.apiStatus.apiSportsKeyConfigured ? '🟢 Chave ativa' : '🟡 Opcional (.env/Secrets)'}</strong></div>
@@ -1432,6 +2006,20 @@ function renderMatchCard(m, rankIdx = null) {
     ? `<span class="badge badge-alert" data-tip="Alerta do Funil: ${escapeHtml(an.alertReasons.join(' + '))}.">⚠ Alerta</span>`
     : '';
 
+  const dec = an.decision || { status: 'CAUTION', badge: '🟡 CAUTELA', headline: '' };
+  const decBadgeCls = dec.status === 'BET' ? 'badge-go' : (dec.status === 'AVOID' ? 'badge-avoid' : 'badge-caution');
+  const decBadge = `<span class="badge ${decBadgeCls}" data-tip="Semáforo Bot 0: ${escapeHtml(dec.headline)}">${escapeHtml(dec.badge)}</span>`;
+  const consensusBadge = oe.consensusStatus === 'TRAP'
+    ? `<span class="badge badge-avoid" data-tip="${escapeHtml(oe.consensusNote)}">🚨 Armadilha</span>`
+    : (oe.consensusStatus === 'VALUE' ? `<span class="badge badge-value" data-tip="${escapeHtml(oe.consensusNote)}">💎 Valor</span>` : '');
+  const safeStripHtml = an.safeMarkets?.differsFromMain && an.safeMarkets?.bestSafePick
+    ? `<div class="safe-pick-strip" data-tip="Alternativa de menor variância (Bot 1 Dixon-Coles): ${escapeHtml(an.safeMarkets.bestSafePick.hint)}">
+         <span>🛡️ Mais seguro: <strong>${escapeHtml(an.safeMarkets.bestSafePick.label)}</strong></span>
+         <strong>${an.safeMarkets.bestSafePick.probPct}%</strong>
+       </div>`
+    : '';
+  const cardDecCls = dec.status === 'BET' ? 'decision-bet' : (dec.status === 'AVOID' ? 'decision-avoid' : '');
+
   const statsTag = prov.stats !== 'REAL'
     ? `<span class="badge badge-test" data-tip="${escapeHtml(prov.statsNote || 'Estatística estimada (TESTE).')}">Stats TESTE</span>`
     : '';
@@ -1449,13 +2037,13 @@ function renderMatchCard(m, rankIdx = null) {
   }
 
   return `
-    <article class="card ${isDemo ? 'is-demo' : ''}" onclick="openMatchDetail('${escapeHtml(m.id)}')">
+    <article class="card ${isDemo ? 'is-demo' : ''} ${cardDecCls}" onclick="openMatchDetail('${escapeJsAttr(m.id)}')">
       <div class="card-top">
         <div class="card-league">
           ${rankIdx !== null ? `<strong style="color:#60a5fa">#${rankIdx + 1}</strong> · ` : ''}
           <strong>${escapeHtml(m.category)}</strong> · ${escapeHtml(m.region)} · ${escapeHtml(m.league)}
         </div>
-        <div class="card-badges">${originBadge}${todayBadge}${alertBadge}${statsTag}</div>
+        <div class="card-badges">${decBadge}${consensusBadge}${todayBadge}${originBadge}${statsTag}${alertBadge}</div>
       </div>
 
       <div class="teams">
@@ -1482,6 +2070,7 @@ function renderMatchCard(m, rankIdx = null) {
         </div>
       </div>
 
+      ${safeStripHtml}
       <div class="card-foot">
         <div class="pick-box">
           <strong>${escapeHtml(an.pickLabel)} (${an.successRate}%)</strong>
@@ -1585,6 +2174,8 @@ function buildChallengeCandidates(list, cfg) {
     if (excludedSet.has(m.id)) continue;
     const an = m.analysis;
     if (!an) continue;
+    // Se evitar armadilhas/vermelhos estiver ativo, exclui jogos 🔴 EVITAR (exceto se o utilizador fixou à força)
+    if (cfg.avoidTraps && !pinnedSet.has(m.id) && (an.decision?.status === 'AVOID' || an.oddsEval?.consensusStatus === 'TRAP')) continue;
     // Se o jogo foi fixado manualmente pelo utilizador, permite odd estimada mesmo que allowEstimated esteja desligado
     const oddInfo = getMatchWorkingOdd(m, cfg.allowEstimated || pinnedSet.has(m.id));
     if (!oddInfo || oddInfo.odd <= 1.01) continue;
@@ -1597,6 +2188,8 @@ function buildChallengeCandidates(list, cfg) {
 
     if (m.dataOrigin !== 'DEMO') score += 0.08;
     if (oddInfo.isReal) score += 0.05;
+    if (an.decision?.status === 'BET') score += 0.12;
+    if (an.oddsEval?.consensusStatus === 'VALUE') score += 0.06;
 
     cands.push({
       match: m,
@@ -1868,7 +2461,7 @@ window.copyChallengeSlip = function() {
   const sol = generateChallengeSolution(list, state.challenge);
   if (!sol.ok) return;
   const lines = [
-    `ApexStats v4.8.1 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
+    `ApexStats v5.3 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
     `Investimento Total: ${sol.totalStake.toFixed(2)} € · Lucro c/ 1 acerto: ${sol.minNetProfit >= 0 ? '+' : ''}${sol.minNetProfit.toFixed(2)} € a ${sol.maxNetProfit >= 0 ? '+' : ''}${sol.maxNetProfit.toFixed(2)} €`,
     ''
   ];
@@ -1884,7 +2477,1006 @@ window.copyChallengeSlip = function() {
     .catch(() => showToast('Não foi possível copiar automaticamente.'));
 };
 
+
+// =========================================================================
+// Modo Jogo Real: "🏆 Dos 10€ aos 1000€" (Prevenção de Perdas & Registos Reais)
+// =========================================================================
+function getISOWeekKey(date = new Date()) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+function getRoad1000CleanSaveObject() {
+  const r = state.road1000;
+  return {
+    schemaVersion: 5.1,
+    startBankroll: r.startBankroll,
+    targetBankroll: r.targetBankroll,
+    currentBankroll: r.currentBankroll,
+    peakBankroll: r.peakBankroll,
+    consecutiveLosses: r.consecutiveLosses,
+    consecutiveWins: r.consecutiveWins,
+    preferredSystem: r.preferredSystem,
+    allowEstimated: r.allowEstimated,
+    entries: r.entries,
+    startedAt: r.startedAt,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function recomputeRoad1000Balances() {
+  const r = state.road1000;
+  let br = Math.max(1, Number(r.startBankroll) || 10);
+  let peak = br;
+  let winStreak = 0;
+  let lossStreak = 0;
+
+  // Ordenar cronologicamente (mais antiga -> mais recente) para recalcular saldo exato
+  const ordered = [...(r.entries || [])].sort((a, b) => Date.parse(a.createdAt || 0) - Date.parse(b.createdAt || 0));
+  ordered.forEach((e, idx) => {
+    e.weekNum = idx + 1;
+    e.bankrollBefore = +br.toFixed(2);
+    if (e.status === 'WON') {
+      const ret = Number.isFinite(e.actualReturn) ? e.actualReturn : +(e.stake * e.odd).toFixed(2);
+      e.actualReturn = +ret.toFixed(2);
+      e.netProfit = +(e.actualReturn - e.stake).toFixed(2);
+      br = +(br + e.netProfit).toFixed(2);
+      winStreak++;
+      lossStreak = 0;
+    } else if (e.status === 'LOST') {
+      e.actualReturn = 0;
+      e.netProfit = +(-e.stake).toFixed(2);
+      br = +Math.max(0, br - e.stake).toFixed(2);
+      lossStreak++;
+      winStreak = 0;
+    } else if (e.status === 'VOID') {
+      e.actualReturn = e.stake;
+      e.netProfit = 0;
+    } else {
+      // OPEN: valor continua contabilizado na banca total mas sinalizado como "Em Jogo"
+      e.actualReturn = null;
+      e.netProfit = 0;
+    }
+    e.bankrollAfter = +br.toFixed(2);
+    if (br > peak) peak = br;
+  });
+
+  r.entries = ordered;
+  r.currentBankroll = +br.toFixed(2);
+  r.peakBankroll = +peak.toFixed(2);
+  r.consecutiveWins = winStreak;
+  r.consecutiveLosses = lossStreak;
+}
+
+async function persistRoad1000State() {
+  recomputeRoad1000Balances();
+  const payload = getRoad1000CleanSaveObject();
+  try {
+    localStorage.setItem('apex_road1000_v1', JSON.stringify(payload));
+  } catch {}
+  if (state.nodeConnected) {
+    try {
+      await fetch('/api/road1000/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch {}
+  }
+}
+
+async function loadRoad1000State() {
+  let localObj = null;
+  let remoteObj = null;
+  try {
+    localObj = JSON.parse(localStorage.getItem('apex_road1000_v1') || 'null');
+  } catch {}
+
+  if (state.nodeConnected) {
+    try {
+      const res = await fetch('/api/road1000', { cache: 'no-store' });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.state && typeof d.state === 'object') remoteObj = d.state;
+      }
+    } catch {}
+  } else {
+    try {
+      const res = await fetch('./data/road1000-state.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && Array.isArray(d.entries)) remoteObj = d;
+      }
+    } catch {}
+  }
+
+  // Escolhe a versão mais recente (por updatedAt ou maior número de registos)
+  let chosen = localObj;
+  if (remoteObj && (!localObj || Date.parse(remoteObj.updatedAt || 0) > Date.parse(localObj.updatedAt || 0))) {
+    chosen = remoteObj;
+  }
+
+  if (chosen) {
+    state.road1000.startBankroll = Number(chosen.startBankroll) || 10;
+    state.road1000.targetBankroll = Number(chosen.targetBankroll) || 1000;
+    state.road1000.preferredSystem = chosen.preferredSystem || 'auto';
+    state.road1000.allowEstimated = chosen.allowEstimated !== false;
+    state.road1000.entries = Array.isArray(chosen.entries) ? chosen.entries : [];
+    state.road1000.startedAt = chosen.startedAt || null;
+    state.road1000.updatedAt = chosen.updatedAt || null;
+  }
+  recomputeRoad1000Balances();
+  state.road1000.loaded = true;
+}
+
+function getRoad1000LevelInfo(bankroll, startBr, targetBr) {
+  if (bankroll >= targetBr) return { level: 5, name: '🏆 Campeão (Meta Atingida!)', riskPct: 0.05, color: '#fbbf24' };
+  if (bankroll >= targetBr * 0.50) return { level: 4, name: 'Nível 4 · Reta Final', riskPct: 0.08, color: '#34d399' };
+  if (bankroll >= targetBr * 0.15) return { level: 3, name: 'Nível 3 · Consolidação', riskPct: 0.12, color: '#60a5fa' };
+  if (bankroll >= startBr * 3) return { level: 2, name: 'Nível 2 · Crescimento', riskPct: 0.18, color: '#38bdf8' };
+  return { level: 1, name: 'Nível 1 · Arranque Seguro', riskPct: 0.25, color: '#a78bfa' };
+}
+
+function getRoad1000LeagueTrustMap() {
+  const map = new Map();
+  const recs = state.backtest?.records || [];
+  if (!recs.length) return map;
+  const st = computeBacktestClientStats(recs, 'Todas', 'all');
+  for (const l of (st.byLeague || [])) {
+    if (l.total >= 3) {
+      map.set(`${l.region}|${l.league}`, { hitRatePct: l.hitRatePct, total: l.total, avgBrier: l.avgBrier });
+    }
+  }
+  return map;
+}
+
+// Seleciona a melhor aposta semanal com foco em Prevenção de Perdas
+function buildRoad1000WeeklySuggestion(allMatches) {
+  const r = state.road1000;
+  const nowMs = Date.now();
+  const weekLimitMs = nowMs + 7 * 86400 * 1000;
+  const openStakeTotal = (r.entries || []).filter(e => e.status === 'OPEN').reduce((s, e) => s + (Number(e.stake) || 0), 0);
+  const availableBankroll = Math.max(0, +(r.currentBankroll - openStakeTotal).toFixed(2));
+  const lvl = getRoad1000LevelInfo(r.currentBankroll, r.startBankroll, r.targetBankroll);
+
+  // Travão de Perdas (Drawdown Protection): 2 derrotas seguidas OU queda >20% desde o pico
+  const drawdownPct = r.peakBankroll > 0 ? ((r.peakBankroll - r.currentBankroll) / r.peakBankroll) * 100 : 0;
+  const brakeActive = r.consecutiveLosses >= 2 || drawdownPct >= 20;
+
+  // Cofre de Proteção: assim que a banca >= 3x inicial (30€), reserva os 10€ iniciais fora do risco!
+  const protectedVault = r.currentBankroll >= r.startBankroll * 3 ? r.startBankroll : 0;
+  const riskableCapital = Math.max(0, availableBankroll - protectedVault);
+  const effectiveRiskPct = brakeActive ? lvl.riskPct * 0.5 : lvl.riskPct;
+  const rawStake = riskableCapital > 0 ? riskableCapital * effectiveRiskPct : availableBankroll * 0.15;
+  const recommendedStake = availableBankroll > 0
+    ? +clamp(Math.round(rawStake * 2) / 2, Math.min(1, availableBankroll), Math.max(1, availableBankroll * 0.35)).toFixed(2)
+    : 0;
+
+  // Filtrar jogos elegíveis: prioritariamente REAIS, futuros (próximos 7 dias), SEM alertas graves!
+  const realPool = (allMatches || []).filter(m => m.dataOrigin !== 'DEMO');
+  const sourcePool = realPool.length > 0 ? realPool : (allMatches || []);
+  const usingDemoFallback = realPool.length === 0 && sourcePool.length > 0;
+  const leagueTrust = getRoad1000LeagueTrustMap();
+
+  const buildCands = (strictAlertFilter, maxHorizonMs) => {
+    const out = [];
+    for (const m of sourcePool) {
+      const an = m.analysis;
+      if (!an) continue;
+      const ts = Date.parse(m.date);
+      if (Number.isFinite(ts) && (ts < nowMs - 10 * 60 * 1000 || ts > maxHorizonMs)) continue;
+      if (an.oddsEval?.consensusStatus === 'TRAP') continue;
+      if (strictAlertFilter && (an.hasAlert || an.decision?.status === 'AVOID' || an.decision?.isCup)) continue;
+
+      const oddInfo = getMatchWorkingOdd(m, r.allowEstimated);
+      if (!oddInfo || oddInfo.odd <= 1.04) continue;
+
+      const p = clamp(an.successRate / 100, 0.05, 0.96);
+      const ev = (p * oddInfo.odd) - 1;
+      const trust = leagueTrust.get(`${m.region}|${m.league}`) || null;
+
+      // Penalização de prevenção de perdas: ligas historicamente fracas no Backtesting (<48%) perdem prioridade
+      let trustBonus = 0;
+      let trustTag = null;
+      if (trust) {
+        if (trust.hitRatePct >= 62) { trustBonus = 0.09; trustTag = `Liga Forte (${trust.hitRatePct}%)`; }
+        else if (trust.hitRatePct < 48) { trustBonus = -0.18; trustTag = `Liga Cautela (${trust.hitRatePct}%)`; }
+      }
+
+      const statsReal = m.provenance?.stats === 'REAL';
+      const bot0Bonus = an.decision?.status === 'BET' ? 0.20 : (an.decision?.status === 'CAUTION' ? 0 : -0.25);
+      const consensusBonus = an.oddsEval?.consensusStatus === 'VALUE' ? 0.08 : (an.oddsEval?.consensusStatus === 'CONSENSUS' ? 0.04 : 0);
+      const safetyScore =
+        (p * 1.15) +
+        bot0Bonus +
+        consensusBonus +
+        (statsReal ? 0.12 : -0.05) +
+        (oddInfo.isReal ? 0.06 : 0) +
+        clamp(ev, -0.12, 0.25) * 0.45 +
+        trustBonus -
+        (an.hasAlert ? 0.25 : 0);
+
+      out.push({
+        match: m,
+        id: m.id,
+        matchKey: m.matchKey || `${m.category}|${m.home}|${m.away}|${String(m.date).slice(0, 10)}`,
+        home: m.home,
+        away: m.away,
+        category: m.category,
+        region: m.region,
+        league: m.league,
+        date: m.date,
+        isTwoWay: Boolean(an.bot1?.isTwoWay),
+        bestIdx: an.bestIdx,
+        pickLabel: an.pickLabel,
+        prob: p,
+        probPct: an.successRate,
+        stars: an.stars,
+        odd: oddInfo.odd,
+        oddIsReal: oddInfo.isReal,
+        bookmaker: oddInfo.bookmaker,
+        statsReal,
+        evPct: +(ev * 100).toFixed(1),
+        trustTag,
+        decisionBadge: an.decision?.badge || '',
+        safePickLabel: an.safeMarkets?.differsFromMain ? `${an.safeMarkets.bestSafePick.label} (${an.safeMarkets.bestSafePick.probPct}%)` : null,
+        hasAlert: Boolean(an.hasAlert),
+        safetyScore
+      });
+    }
+    out.sort((a, b) => b.safetyScore - a.safetyScore);
+    return out;
+  };
+
+  let cands = buildCands(true, weekLimitMs);
+  let relaxedNote = '';
+  if (cands.length < 2) {
+    cands = buildCands(true, nowMs + 14 * 86400 * 1000);
+    if (cands.length >= 2) relaxedNote = 'Horizonte alargado a 14 dias para manter jogos sem alertas.';
+  }
+  if (cands.length === 0) {
+    cands = buildCands(false, nowMs + 14 * 86400 * 1000);
+    if (cands.length > 0) relaxedNote = 'Sem jogos 100% livres de alertas; selecionado o candidato de menor risco.';
+  }
+
+  if (!cands.length) {
+    return { ok: false, availableBankroll, openStakeTotal, lvl, brakeActive, protectedVault, recommendedStake, drawdownPct: +drawdownPct.toFixed(1) };
+  }
+
+  // Rotação suave quando o utilizador pede "🔄 Outra Sugestão"
+  const rotated = [...cands];
+  if (r.variantSeed > 0 && rotated.length > 3) {
+    const sh = (r.variantSeed * 2) % Math.min(rotated.length, 10);
+    rotated.push(...rotated.splice(0, sh));
+  }
+
+  // Decidir qual o sistema mais inteligente para esta semana
+  let chosenSys = r.preferredSystem;
+  if (chosenSys === 'auto') {
+    const topSingle = rotated.find(c => c.prob >= 0.68 && c.odd >= 1.32 && c.odd <= 2.30);
+    const strongDoubles = rotated.filter(c => c.prob >= 0.62 && c.odd >= 1.22 && c.odd <= 1.95);
+    if (brakeActive) {
+      chosenSys = 'single';
+    } else if (r.currentBankroll >= 150 && topSingle) {
+      chosenSys = 'single';
+    } else if (strongDoubles.length >= 2 && r.currentBankroll < 150) {
+      chosenSys = 'multi';
+    } else if (topSingle) {
+      chosenSys = 'single';
+    } else if (rotated.length >= 2) {
+      chosenSys = 'multi';
+    } else {
+      chosenSys = 'single';
+    }
+  }
+
+  let suggestion = null;
+
+  if (chosenSys === 'coverage' && rotated.length >= 9) {
+    // Cobertura 3 Grupos de 3 equipas com Dutching (basta acertar 1 grupo para dar lucro semanal!)
+    const targetOdd = 3.45;
+    const used = new Set();
+    const groups = [];
+    for (let g = 0; g < 3; g++) {
+      const pool = rotated.filter(c => !used.has(c.id));
+      if (pool.length < 3) break;
+      const grp = buildOptimalGroup(pool, 3, targetOdd, r.variantSeed + g, []);
+      if (!grp) break;
+      grp.legs.forEach(l => used.add(l.id));
+      groups.push(grp);
+    }
+    if (groups.length === 3) {
+      const hSum = groups.reduce((acc, g) => acc + (1 / g.combinedOdd), 0);
+      const effectiveOdd = +(1 / hSum).toFixed(2);
+      const probZero = groups.reduce((acc, g) => acc * (1 - clamp(g.jointProb, 0, 0.99)), 1);
+      const probAtLeastOne = +((1 - probZero) * 100).toFixed(1);
+      const allReal = groups.every(g => g.allRealOdds);
+      const legsFlat = groups.flatMap((g, gi) => g.legs.map(l => ({ ...l, groupIdx: gi + 1 })));
+      suggestion = {
+        systemType: 'coverage',
+        systemLabel: '🛡️ Cobertura Inteligente (3 Grupos Dutching)',
+        reason: `3 grupos diversificados (9 equipas distintas, sem alertas graves). Basta acertar 1 único grupo para fechar a semana em lucro (Odd efetiva @${effectiveOdd}).`,
+        combinedOdd: effectiveOdd,
+        estProbPct: probAtLeastOne,
+        allRealOdds: allReal,
+        legs: legsFlat,
+        groups: groups.map((g, gi) => ({
+          index: gi + 1,
+          combinedOdd: g.combinedOdd,
+          jointProbPct: g.jointProbPct,
+          stakeRatio: +((1 / g.combinedOdd) / hSum).toFixed(4),
+          legs: g.legs
+        }))
+      };
+    }
+  }
+
+  if (!suggestion && chosenSys === 'multi' && rotated.length >= 2) {
+    // Dupla ou Tripla Protegida: escolhe 2 (ou 3 se odd < 1.72) favoritos de altíssima confiança
+    const strongPool = rotated.filter(c => c.prob >= 0.58 && c.odd >= 1.15 && c.odd <= 2.25);
+    const basePool = strongPool.length >= 2 ? strongPool : rotated;
+    const picked = [basePool[0], basePool[1]];
+    let combOdd = picked[0].odd * picked[1].odd;
+    if (combOdd < 1.72 && basePool.length >= 3 && basePool[2].prob >= 0.62) {
+      picked.push(basePool[2]);
+      combOdd *= basePool[2].odd;
+    }
+    const jointP = picked.reduce((a, x) => a * x.prob, 1);
+    suggestion = {
+      systemType: 'multi',
+      systemLabel: picked.length === 2 ? '🔗 Dupla Protegida (Alta Confiança)' : '🔗 Tripla Protegida (Alta Confiança)',
+      reason: `${picked.length} seleções de maior probabilidade sem alertas de lesão/fadiga, evitando múltiplas longas que destroem a banca.`,
+      combinedOdd: +combOdd.toFixed(2),
+      estProbPct: +(jointP * 100).toFixed(1),
+      allRealOdds: picked.every(x => x.oddIsReal),
+      legs: picked,
+      groups: null
+    };
+  }
+
+  if (!suggestion) {
+    // Individual Segura: melhor favorito com odd justa >= 1.25 (ou melhor +EV seguro)
+    const bestSingle = rotated.find(c => c.odd >= 1.25 && c.odd <= 2.45) || rotated[0];
+    suggestion = {
+      systemType: 'single',
+      systemLabel: brakeActive ? '🛡️ Individual Ultra-Segura (Modo Travão)' : '1️⃣ Individual Segura (Menor Variância)',
+      reason: brakeActive
+        ? `Travão de perdas ativo (sequência/drawdown): stake reduzida para metade num único jogo sólido de alta probabilidade (${bestSingle.probPct}%).`
+        : `Menor variância possível: 1 seleção de topo (${bestSingle.probPct}% · ${bestSingle.statsReal ? 'Stats Reais' : 'Stats Estimadas'}) para proteger a banca.`,
+      combinedOdd: bestSingle.odd,
+      estProbPct: bestSingle.probPct,
+      allRealOdds: bestSingle.oddIsReal,
+      legs: [bestSingle],
+      groups: null
+    };
+  }
+
+  return {
+    ok: true,
+    usingDemoFallback,
+    relaxedNote,
+    availableBankroll,
+    openStakeTotal,
+    lvl,
+    brakeActive,
+    drawdownPct: +drawdownPct.toFixed(1),
+    protectedVault,
+    recommendedStake,
+    suggestion
+  };
+}
+
+// Verifica se alguma aposta OPEN do Desafio 10€->1000€ já tem resultados oficiais no Backtesting
+function tryAutoSettleRoad1000FromBacktest(silent = false) {
+  const btRecs = (state.backtest?.records || []).filter(x => x.status === 'SETTLED');
+  if (!btRecs.length) return 0;
+
+  let settledCount = 0;
+  const findSettledLeg = (leg) => {
+    return btRecs.find(r =>
+      r.recordKey === leg.matchKey ||
+      (r.category === leg.category &&
+       String(r.date).slice(0, 10) === String(leg.date).slice(0, 10) &&
+       r.home.toLowerCase() === leg.home.toLowerCase() &&
+       r.away.toLowerCase() === leg.away.toLowerCase())
+    );
+  };
+
+  for (const entry of (state.road1000.entries || [])) {
+    if (entry.status !== 'OPEN') continue;
+
+    if (entry.systemType === 'coverage' && Array.isArray(entry.groups)) {
+      let allResolved = true;
+      let totalWinReturn = 0;
+      for (const g of entry.groups) {
+        let gLost = false;
+        let gPending = false;
+        for (const l of g.legs) {
+          const hitRec = findSettledLeg(l);
+          if (!hitRec) { gPending = true; continue; }
+          if (hitRec.actualIdx !== l.bestIdx) gLost = true;
+        }
+        if (!gLost && gPending) allResolved = false;
+        if (!gLost && !gPending) {
+          const gStake = entry.stake * (g.stakeRatio || (1 / entry.groups.length));
+          totalWinReturn += gStake * g.combinedOdd;
+        }
+      }
+      if (allResolved) {
+        entry.status = totalWinReturn > 0 ? 'WON' : 'LOST';
+        entry.actualReturn = +totalWinReturn.toFixed(2);
+        entry.settledAt = new Date().toISOString();
+        entry.settledBy = 'Auto (Backtest)';
+        settledCount++;
+      }
+    } else if (Array.isArray(entry.legs) && entry.legs.length > 0) {
+      let anyLost = false;
+      let allFound = true;
+      for (const l of entry.legs) {
+        const hitRec = findSettledLeg(l);
+        if (!hitRec) { allFound = false; continue; }
+        if (hitRec.actualIdx !== l.bestIdx) anyLost = true;
+      }
+      if (anyLost) {
+        entry.status = 'LOST';
+        entry.actualReturn = 0;
+        entry.settledAt = new Date().toISOString();
+        entry.settledBy = 'Auto (Backtest)';
+        settledCount++;
+      } else if (allFound) {
+        entry.status = 'WON';
+        entry.actualReturn = +(entry.stake * entry.odd).toFixed(2);
+        entry.settledAt = new Date().toISOString();
+        entry.settledBy = 'Auto (Backtest)';
+        settledCount++;
+      }
+    }
+  }
+
+  if (settledCount > 0) {
+    persistRoad1000State();
+    if (!silent) showToast(`🏆 ${settledCount} aposta(s) do Desafio 10€→1000€ liquidada(s) automaticamente!`);
+    render();
+  }
+  return settledCount;
+}
+
+window.switchChallengeSubTab = function(sub) {
+  state.challengeSubTab = sub;
+  try { localStorage.setItem('apex_challenge_subtab', sub); } catch {}
+  if (sub === 'road1000' && !state.road1000.loaded) {
+    loadRoad1000State().then(() => {
+      tryAutoSettleRoad1000FromBacktest(true);
+      render();
+    });
+  } else {
+    render();
+  }
+};
+
+window.updateRoad1000Cfg = function(key, val) {
+  state.road1000[key] = val;
+  if (key !== 'variantSeed') {
+    state.road1000.variantSeed = 0;
+    state.road1000.customOdd = null;
+    state.road1000.customStake = null;
+    persistRoad1000State();
+  } else {
+    state.road1000.customOdd = null;
+  }
+  render();
+};
+
+window.exportRoad1000Backup = function() {
+  const payload = getRoad1000CleanSaveObject();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `apexstats-road1000-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('💾 Backup JSON do Desafio 10€→1000€ guardado!');
+};
+
+window.triggerImportRoad1000Backup = function() {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.onchange = (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!parsed || !Array.isArray(parsed.entries)) throw new Error('Formato inválido');
+        state.road1000.startBankroll = Number(parsed.startBankroll) || 10;
+        state.road1000.targetBankroll = Number(parsed.targetBankroll) || 1000;
+        state.road1000.preferredSystem = parsed.preferredSystem || 'auto';
+        state.road1000.allowEstimated = parsed.allowEstimated !== false;
+        state.road1000.entries = parsed.entries;
+        state.road1000.startedAt = parsed.startedAt || new Date().toISOString();
+        await persistRoad1000State();
+        showToast(`✅ Backup restaurado: ${parsed.entries.length} semana(s) · Banca ${state.road1000.currentBankroll.toFixed(2)} €!`);
+        render();
+      } catch {
+        showToast('⚠️ Ficheiro JSON inválido para o Desafio 10€→1000€.');
+      }
+    };
+    reader.readAsText(f);
+  };
+  inp.click();
+};
+
+window.registerRoad1000WeeklyBet = async function() {
+  const list = getAllVisibleMatches();
+  const plan = buildRoad1000WeeklySuggestion(list);
+  if (!plan.ok || !plan.suggestion) {
+    showToast('Sem sugestão válida disponível agora.');
+    return;
+  }
+  const stakeInp = Number(document.getElementById('inpRoadStake')?.value);
+  const oddInp = Number(document.getElementById('inpRoadOdd')?.value);
+  const stake = +(Number.isFinite(stakeInp) && stakeInp > 0 ? Math.min(stakeInp, plan.availableBankroll) : plan.recommendedStake).toFixed(2);
+  const odd = +(Number.isFinite(oddInp) && oddInp > 1.01 ? oddInp : plan.suggestion.combinedOdd).toFixed(2);
+
+  if (stake <= 0) {
+    showToast('⚠️ Sem saldo disponível para registar nova aposta (liquida a aposta em aberto ou reinicia o desafio).');
+    return;
+  }
+
+  const s = plan.suggestion;
+  const isoWeek = getISOWeekKey(new Date());
+  const entry = {
+    id: `road_${Date.now()}`,
+    weekNum: (state.road1000.entries?.length || 0) + 1,
+    isoWeek,
+    createdAt: new Date().toISOString(),
+    systemType: s.systemType,
+    systemLabel: s.systemLabel,
+    reason: s.reason,
+    stake,
+    odd,
+    potentialReturn: +(stake * odd).toFixed(2),
+    estProbPct: s.estProbPct,
+    allRealOdds: s.allRealOdds,
+    legs: s.legs.map(l => ({
+      id: l.id, matchKey: l.matchKey, home: l.home, away: l.away,
+      category: l.category, region: l.region, league: l.league, date: l.date,
+      bestIdx: l.bestIdx, pickLabel: l.pickLabel, probPct: l.probPct,
+      odd: l.odd, oddIsReal: l.oddIsReal, groupIdx: l.groupIdx || null
+    })),
+    groups: s.groups ? s.groups.map(g => ({
+      index: g.index, combinedOdd: g.combinedOdd, stakeRatio: g.stakeRatio,
+      legs: g.legs.map(l => ({
+        id: l.id, matchKey: l.matchKey, home: l.home, away: l.away,
+        category: l.category, date: l.date, bestIdx: l.bestIdx, pickLabel: l.pickLabel, odd: l.odd
+      }))
+    })) : null,
+    status: 'OPEN',
+    actualReturn: null,
+    netProfit: 0,
+    bankrollBefore: state.road1000.currentBankroll,
+    bankrollAfter: state.road1000.currentBankroll,
+    settledAt: null,
+    settledBy: null
+  };
+
+  if (!state.road1000.startedAt) state.road1000.startedAt = entry.createdAt;
+  state.road1000.entries.push(entry);
+  state.road1000.customStake = null;
+  state.road1000.customOdd = null;
+  await persistRoad1000State();
+  showToast(`✅ Aposta da Semana #${entry.weekNum} (${stake.toFixed(2)} € @ ${odd}) registada!`);
+  render();
+};
+
+window.settleRoad1000Entry = async function(entryId, outcome) {
+  const entry = (state.road1000.entries || []).find(e => e.id === entryId);
+  if (!entry) return;
+  entry.status = outcome;
+  if (outcome === 'WON') {
+    entry.actualReturn = +(entry.stake * entry.odd).toFixed(2);
+  } else if (outcome === 'LOST') {
+    entry.actualReturn = 0;
+  } else {
+    entry.actualReturn = entry.stake;
+  }
+  entry.settledAt = new Date().toISOString();
+  entry.settledBy = 'Manual';
+  await persistRoad1000State();
+
+  const br = state.road1000.currentBankroll;
+  if (br >= state.road1000.targetBankroll) {
+    showToast(`🏆 PARABÉNS! Atingiste ${br.toFixed(2)} € — Objetivo dos ${state.road1000.targetBankroll}€ concluído!`, 6500);
+  } else {
+    showToast(outcome === 'WON' ? `✅ Vitória registada! Nova banca: ${br.toFixed(2)} €` : (outcome === 'LOST' ? `❌ Derrota registada. Nova banca: ${br.toFixed(2)} €` : '↩️ Aposta anulada (saldo devolvido).'));
+  }
+  render();
+};
+
+window.deleteRoad1000Entry = async function(entryId) {
+  if (!confirm('Remover esta entrada do registo 10€→1000€?')) return;
+  state.road1000.entries = (state.road1000.entries || []).filter(e => e.id !== entryId);
+  await persistRoad1000State();
+  showToast('Registo removido e banca recalculada.');
+  render();
+};
+
+window.resetRoad1000Challenge = async function() {
+  if (!confirm('Reiniciar o desafio "Dos 10€ aos 1000€" do zero? Todo o histórico de semanas deste desafio será limpo.')) return;
+  const startVal = Number(prompt('Banca inicial (€):', String(state.road1000.startBankroll || 10))) || 10;
+  const targetVal = Number(prompt('Objetivo final (€):', String(state.road1000.targetBankroll || 1000))) || 1000;
+  state.road1000.startBankroll = Math.max(1, startVal);
+  state.road1000.targetBankroll = Math.max(state.road1000.startBankroll * 2, targetVal);
+  state.road1000.entries = [];
+  state.road1000.startedAt = new Date().toISOString();
+  state.road1000.variantSeed = 0;
+  await persistRoad1000State();
+  showToast(`🔄 Novo desafio iniciado: ${state.road1000.startBankroll}€ → ${state.road1000.targetBankroll}€!`);
+  render();
+};
+
+window.checkRoad1000ResultsNow = async function() {
+  if (state.nodeConnected) {
+    await triggerAutoSettleBacktest();
+  } else {
+    await fetchBacktestData();
+  }
+  const n = tryAutoSettleRoad1000FromBacktest(false);
+  if (n === 0) showToast('ℹ️ Nenhuma aposta aberta ficou totalmente concluída ainda nas APIs (podes liquidar manualmente nos botões abaixo).');
+};
+
+window.exportRoad1000Csv = function() {
+  const entries = state.road1000.entries || [];
+  if (!entries.length) {
+    showToast('Ainda sem semanas registadas para exportar.');
+    return;
+  }
+  const header = ['Semana', 'ISO_Week', 'Data', 'Sistema', 'Selecoes', 'Stake_EUR', 'Odd', 'Estado', 'Retorno_EUR', 'Lucro_EUR', 'Banca_Final_EUR'];
+  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = entries.map(e => [
+    e.weekNum, e.isoWeek, String(e.createdAt || '').slice(0, 10), e.systemLabel,
+    (e.legs || []).map(l => `${l.home} vs ${l.away} (${l.pickLabel})`).join(' + '),
+    e.stake, e.odd, e.status, e.actualReturn ?? '', e.netProfit ?? '', e.bankrollAfter
+  ].map(esc).join(','));
+  const blob = new Blob(['\uFEFF' + [header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `apexstats-10-aos-1000-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('📥 Histórico 10€→1000€ exportado em CSV!');
+};
+
+window.copyRoad1000WeeklySlip = function() {
+  const list = getAllVisibleMatches();
+  const plan = buildRoad1000WeeklySuggestion(list);
+  if (!plan.ok || !plan.suggestion) return;
+  const s = plan.suggestion;
+  const stake = Number(document.getElementById('inpRoadStake')?.value) || plan.recommendedStake;
+  const odd = Number(document.getElementById('inpRoadOdd')?.value) || s.combinedOdd;
+  const lines = [
+    `ApexStats v5.3 — Desafio Dos ${state.road1000.startBankroll}€ aos ${state.road1000.targetBankroll}€ (${getISOWeekKey()})`,
+    `Banca Atual: ${state.road1000.currentBankroll.toFixed(2)} € · ${s.systemLabel}`,
+    `Stake Sugerida: ${stake.toFixed(2)} € @ ${odd} → Retorno: ${(stake * odd).toFixed(2)} € (Prob. ${s.estProbPct}%)`,
+    ''
+  ];
+  for (const l of s.legs) {
+    lines.push(`• ${l.groupIdx ? `[Grupo ${l.groupIdx}] ` : ''}${l.home} vs ${l.away} → ${l.pickLabel} @ ${l.odd} (${l.probPct}%)`);
+  }
+  navigator.clipboard?.writeText(lines.join('\n'))
+    .then(() => showToast('📋 Aposta da semana copiada!'))
+    .catch(() => showToast('Não foi possível copiar automaticamente.'));
+};
+
+function renderRoad1000BankrollChart(r) {
+  const points = [{ label: 'Início', val: r.startBankroll }];
+  for (const e of (r.entries || [])) {
+    if (e.status !== 'OPEN') {
+      points.push({ label: `S${e.weekNum}`, val: e.bankrollAfter });
+    }
+  }
+  if (points.length < 2) {
+    return `<div style="font-size:12px;color:var(--muted);text-align:center;padding:18px 8px">O gráfico de evolução da banca (€) aparece automaticamente assim que liquidares a primeira semana!</div>`;
+  }
+  const W = 680, H = 145, padL = 42, padR = 16, padT = 16, padB = 24;
+  const vals = points.map(p => p.val);
+  const minV = Math.min(0, ...vals);
+  const maxV = Math.max(r.startBankroll * 1.5, ...vals) * 1.08;
+  const span = Math.max(1, maxV - minV);
+  const xAt = (i) => padL + (i / (points.length - 1)) * (W - padL - padR);
+  const yAt = (v) => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+  const lineCoords = points.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.val).toFixed(1)}`).join(' ');
+  const areaCoords = `${xAt(0).toFixed(1)},${(H - padB).toFixed(1)} ${lineCoords} ${xAt(points.length - 1).toFixed(1)},${(H - padB).toFixed(1)}`;
+  const startY = yAt(r.startBankroll).toFixed(1);
+
+  return `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Evolução da Banca">
+      <defs>
+        <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+      <line x1="${padL}" y1="${startY}" x2="${W - padR}" y2="${startY}" stroke="#475569" stroke-dasharray="4 4" stroke-width="1" />
+      <text x="4" y="${Number(startY) + 3}" fill="#8fa0bc" font-size="10">${r.startBankroll}€</text>
+      <text x="4" y="${padT + 4}" fill="#6ee7b7" font-size="10">${maxV.toFixed(0)}€</text>
+      <polygon points="${areaCoords}" fill="url(#roadGrad)" />
+      <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" points="${lineCoords}" />
+      ${points.map((p, i) => `
+        <circle cx="${xAt(i).toFixed(1)}" cy="${yAt(p.val).toFixed(1)}" r="4" fill="${p.val >= r.startBankroll ? '#34d399' : '#f87171'}" stroke="#0b0f17" stroke-width="1.5">
+          <title>${p.label}: ${p.val.toFixed(2)} €</title>
+        </circle>
+        ${(points.length <= 12 || i === 0 || i === points.length - 1 || i % Math.ceil(points.length / 8) === 0)
+          ? `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#8fa0bc" font-size="10">${p.label}</text>`
+          : ''}
+      `).join('')}
+    </svg>
+  `;
+}
+
+function renderRoad1000View(list) {
+  const r = state.road1000;
+  const plan = buildRoad1000WeeklySuggestion(list);
+  const currentIsoWeek = getISOWeekKey(new Date());
+  const thisWeekEntries = (r.entries || []).filter(e => e.isoWeek === currentIsoWeek);
+  const openEntries = (r.entries || []).filter(e => e.status === 'OPEN');
+  const settledEntries = (r.entries || []).filter(e => e.status === 'WON' || e.status === 'LOST');
+  const wins = settledEntries.filter(e => e.status === 'WON').length;
+  const winRate = settledEntries.length ? +((wins / settledEntries.length) * 100).toFixed(1) : null;
+  const netTotal = +(r.currentBankroll - r.startBankroll).toFixed(2);
+  const pctGoal = clamp(((r.currentBankroll - r.startBankroll) / Math.max(1, r.targetBankroll - r.startBankroll)) * 100, 0, 100);
+  // Barra visual usa escala suave (log) para mostrar progresso real mesmo entre 10€ e 100€
+  const visualPct = r.currentBankroll <= r.startBankroll
+    ? 0
+    : clamp((Math.log(r.currentBankroll / r.startBankroll) / Math.log(r.targetBankroll / r.startBankroll)) * 100, 2, 100);
+  const multiplier = (r.currentBankroll / Math.max(0.01, r.startBankroll)).toFixed(2);
+
+  const milestones = [r.startBankroll, 50, 150, 500, r.targetBankroll];
+
+  const heroHtml = `
+    <section class="road-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px">
+            <h2 style="margin:0;font-size:18px">🏆 Desafio: Dos ${r.startBankroll}€ aos ${r.targetBankroll}€</h2>
+            <span class="road-pill-tag ${plan.lvl.level >= 5 ? 'win' : ''}">${plan.lvl.name}</span>
+            ${plan.brakeActive ? `<span class="road-pill-tag shield" data-tip="Travão de perdas ativo (2+ derrotas seguidas ou drawdown ≥20%): stake cortada a metade para proteger a banca.">🛡️ Travão de Perdas Ativo</span>` : ''}
+          </div>
+          <small style="color:var(--muted)">Semana atual: <strong>${currentIsoWeek}</strong> · Missão semanal disciplinada com prevenção de perdas, sem all-in e com registos reais.</small>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" onclick="checkRoad1000ResultsNow()" data-tip="Verifica resultados oficiais no Backtesting para liquidar apostas abertas automaticamente.">🔄 Verificar Resultados</button>
+          <button type="button" onclick="exportRoad1000Csv()" data-tip="Exporta todas as semanas do desafio em CSV.">📥 CSV</button>
+          <button type="button" onclick="exportRoad1000Backup()" data-tip="Guarda um backup JSON para transferir o teu progresso entre PC e telemóvel.">💾 Backup</button>
+          <button type="button" onclick="triggerImportRoad1000Backup()" data-tip="Carrega um backup JSON do Desafio 10€→1000€ vindo de outro dispositivo.">📂 Restaurar</button>
+          <button type="button" onclick="resetRoad1000Challenge()" data-tip="Reinicia o desafio ou personaliza a banca inicial e objetivo.">↺ Reiniciar</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px">
+          <span>Banca: <strong style="color:#fff;font-size:15px">${r.currentBankroll.toFixed(2)} €</strong> <span style="color:var(--muted)">(×${multiplier})</span></span>
+          <span>Meta: <strong style="color:#fbbf24">${r.targetBankroll.toFixed(0)} €</strong> (${pctGoal.toFixed(1)}%)</span>
+        </div>
+        <div class="road-progress-outer">
+          <div class="road-progress-inner" style="width:${visualPct.toFixed(1)}%"></div>
+        </div>
+        <div class="road-milestones">
+          ${milestones.map(ms => `<span class="${r.currentBankroll >= ms ? 'reached' : ''}">${r.currentBankroll >= ms ? '✓ ' : ''}${ms}€</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><small>Banca Disponível</small><strong style="color:#6ee7b7">${plan.availableBankroll.toFixed(2)} €</strong><small>${plan.openStakeTotal > 0 ? `${plan.openStakeTotal.toFixed(2)} € em jogo` : 'Livre p/ esta semana'}</small></div>
+        <div class="kpi"><small>Lucro / Perda Acum.</small><strong style="color:${netTotal >= 0 ? '#34d399' : '#fca5a5'}">${netTotal >= 0 ? '+' : ''}${netTotal.toFixed(2)} €</strong><small>Pico: ${r.peakBankroll.toFixed(2)} €</small></div>
+        <div class="kpi"><small>Cofre Protegido</small><strong style="color:#93c5fd">${plan.protectedVault.toFixed(2)} €</strong><small>${plan.protectedVault > 0 ? 'Capital inicial salvo!' : `Ativa aos ${r.startBankroll * 3}€`}</small></div>
+        <div class="kpi"><small>Semanas / Acerto</small><strong>${winRate !== null ? `${winRate}% (${wins}/${settledEntries.length})` : `${r.entries.length} reg.`}</strong><small>${r.consecutiveWins > 0 ? `🔥 ${r.consecutiveWins} vitória(s) seg.` : (r.consecutiveLosses > 0 ? `🧊 ${r.consecutiveLosses} derrota(s) seg.` : 'Pronto a começar')}</small></div>
+      </div>
+    </section>
+  `;
+
+  // Cartão da Aposta Sugerida desta Semana
+  let weeklyCardHtml = '';
+  if (r.currentBankroll >= r.targetBankroll) {
+    weeklyCardHtml = `
+      <div class="road-pick-card" style="border-color:#fbbf24">
+        <h3 style="margin:0;color:#fbbf24">🏆 Missão Cumprida! Chegaste aos ${r.currentBankroll.toFixed(2)} € em ${r.entries.length} aposta(s)!</h3>
+        <p style="margin:0;color:var(--muted)">Podes exportar o teu histórico em CSV para registo ou iniciar uma nova temporada com o botão <strong>↺ Reiniciar</strong>.</p>
+      </div>`;
+  } else if (r.currentBankroll <= 0 && openEntries.length === 0) {
+    weeklyCardHtml = `
+      <div class="road-pick-card brake-mode">
+        <h3 style="margin:0;color:#fca5a5">Banca esgotada (0.00 €)</h3>
+        <p style="margin:0;color:var(--muted)">Clica em <strong>↺ Reiniciar</strong> acima para começar uma nova tentativa dos ${r.startBankroll}€ aos ${r.targetBankroll}€.</p>
+      </div>`;
+  } else if (!plan.ok) {
+    weeklyCardHtml = `
+      <div class="empty-state">
+        <h3>Sem jogos disponíveis para montar a aposta desta semana</h3>
+        <p>Carrega jogos reais no botão verde no topo ou ativa <strong>"Usar Odd Estimada (TESTE)"</strong> abaixo.</p>
+      </div>`;
+  } else {
+    const s = plan.suggestion;
+    const effStake = r.customStake !== null ? r.customStake : plan.recommendedStake;
+    const effOdd = r.customOdd !== null ? r.customOdd : s.combinedOdd;
+    const potRet = +(effStake * effOdd).toFixed(2);
+    const potNet = +(potRet - effStake).toFixed(2);
+
+    weeklyCardHtml = `
+      <section class="road-pick-card ${plan.brakeActive ? 'brake-mode' : ''}">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+          <div>
+            <h3 style="margin:0;font-size:15.5px">📅 Sugestão da Semana (${currentIsoWeek}) — ${s.systemLabel}</h3>
+            <small style="color:var(--muted)">${escapeHtml(s.reason)} ${plan.relaxedNote ? `(${escapeHtml(plan.relaxedNote)})` : ''}</small>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" onclick="updateRoad1000Cfg('variantSeed', state.road1000.variantSeed + 1)" data-tip="Gera uma alternativa de aposta semanal mantendo as regras de proteção de banca.">🔄 Outra Sugestão</button>
+            <button type="button" onclick="copyRoad1000WeeklySlip()">📋 Copiar</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          <span style="font-size:12px;color:var(--muted);margin-right:4px">Sistema:</span>
+          ${[
+            ['auto', '🤖 Auto (Recomendado)'],
+            ['single', '1️⃣ Individual'],
+            ['multi', '🔗 Dupla/Tripla'],
+            ['coverage', '🛡️ Cobertura (3 Grupos)']
+          ].map(([k, lbl]) => `
+            <button type="button" class="seg-btn ${r.preferredSystem === k ? 'active' : ''}" style="flex:0 1 auto;padding:5px 10px" onclick="updateRoad1000Cfg('preferredSystem', '${k}')">${lbl}</button>
+          `).join('')}
+          <label class="check-label" style="margin-left:auto">
+            <input type="checkbox" ${r.allowEstimated ? 'checked' : ''} onchange="updateRoad1000Cfg('allowEstimated', this.checked)" />
+            Permitir Odd Estimada (TESTE)
+          </label>
+        </div>
+
+        ${thisWeekEntries.length > 0 ? `
+          <div class="notice-banner warn">
+            <strong>📌 Disciplina Semanal:</strong> já registaste <strong>${thisWeekEntries.length} aposta(s)</strong> nesta semana (${currentIsoWeek}). O ideal no plano dos 10€→1000€ é aguardar o fecho da semana antes de fazer nova entrada, mas podes registar uma extra se quiseres.
+          </div>` : ''}
+
+        ${plan.usingDemoFallback ? `
+          <div class="notice-banner warn">
+            ⚠️ A mostrar jogos <strong>DEMO</strong> porque não há jogos reais carregados. Carrega jogos reais no topo antes de registar no teu desafio real!
+          </div>` : ''}
+
+        <div class="leg-list">
+          ${s.legs.map(l => `
+            <div class="leg-row" onclick="openMatchDetail('${escapeJsAttr(l.id)}')">
+              <div class="leg-main">
+                <span class="leg-teams">${l.groupIdx ? `<span class="badge badge-today" style="margin-right:5px">G${l.groupIdx}</span>` : ''}${escapeHtml(l.home)} vs ${escapeHtml(l.away)}</span>
+                <span class="leg-meta">${escapeHtml(l.region)} · ${escapeHtml(l.league)} · ${escapeHtml(fmtDatePT(l.date))}${l.trustTag ? ` · <strong>${escapeHtml(l.trustTag)}</strong>` : ''}</span>
+                <span style="color:#93c5fd;font-weight:600;font-size:12px">${l.decisionBadge ? `<span style="margin-right:4px">${escapeHtml(l.decisionBadge)}</span>` : ''}➜ ${escapeHtml(l.pickLabel)} (${l.probPct}% · ${'★'.repeat(l.stars || 3)})</span>
+                ${l.safePickLabel ? `<span style="color:#6ee7b7;font-size:11.5px">🛡️ Opção ainda mais segura: <strong>${escapeHtml(l.safePickLabel)}</strong></span>` : ''}
+              </div>
+              <div class="leg-odd">
+                <strong>@${l.odd}</strong>
+                <div style="margin-top:2px">
+                  ${l.statsReal ? '<span class="badge badge-real">Stats REAL</span>' : '<span class="badge badge-test">Stats TESTE</span>'}
+                  ${l.oddIsReal ? '<span class="badge badge-real">Odd REAL</span>' : '<span class="badge badge-test">Odd TESTE</span>'}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="road-action-row">
+          <div class="field" style="width:130px">
+            <label>Stake Semanal (€)</label>
+            <input type="number" id="inpRoadStake" step="0.50" min="0.50" max="${Math.max(1, plan.availableBankroll)}" value="${effStake}" onchange="state.road1000.customStake = Number(this.value); render();" />
+          </div>
+          <div class="field" style="width:130px">
+            <label data-tip="Se a odd na tua casa (ex.: Betclic/Betano) for ligeiramente diferente, ajusta aqui antes de registar.">Odd Real Casa</label>
+            <input type="number" id="inpRoadOdd" step="0.01" min="1.02" value="${effOdd}" onchange="state.road1000.customOdd = Number(this.value); render();" />
+          </div>
+          <div style="flex:1;min-width:170px;font-size:12.5px;color:var(--muted)">
+            Prob. Estimada: <strong style="color:#fff">${s.estProbPct}%</strong><br/>
+            Retorno se bater: <strong style="color:#34d399">${potRet.toFixed(2)} € (+${potNet.toFixed(2)} €)</strong>
+          </div>
+          <button type="button" class="btn-real" style="padding:10px 16px" ${plan.availableBankroll <= 0 ? 'disabled' : ''} onclick="registerRoad1000WeeklyBet()">
+            ✅ Registar Aposta desta Semana
+          </button>
+        </div>
+      </section>
+    `;
+  }
+
+  const chartHtml = `
+    <div class="road-chart-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:14px">📈 Curva Real da Banca (${r.startBankroll}€ → ${r.targetBankroll}€)</strong>
+        <small style="color:var(--muted)">${settledEntries.length} semana(s) concluída(s) · ${openEntries.length} em aberto</small>
+      </div>
+      ${renderRoad1000BankrollChart(r)}
+    </div>
+  `;
+
+  const entriesRev = [...(r.entries || [])].reverse();
+  const tableHtml = `
+    <div class="bt-card">
+      <h3>📜 Diário Real do Desafio (${entriesRev.length} aposta(s) registada(s))</h3>
+      ${entriesRev.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Semana / Data</th><th>Sistema & Jogos</th><th>Stake / Odd</th><th>Estado / Ação</th><th>Lucro</th><th>Banca</th></tr></thead>
+            <tbody>
+              ${entriesRev.map(e => {
+                const legsTxt = (e.legs || []).map(l => `${l.groupIdx ? `[G${l.groupIdx}] ` : ''}${l.home} vs ${l.away} → ${l.pickLabel}`).join('<br/>');
+                let statusCell = '';
+                if (e.status === 'OPEN') {
+                  statusCell = `
+                    <div class="settle-btns">
+                      <button type="button" class="btn-real" onclick="settleRoad1000Entry('${escapeJsAttr(e.id)}','WON')" title="Marcar como Ganha">✅ Ganhou</button>
+                      <button type="button" style="border-color:var(--danger);color:#fca5a5" onclick="settleRoad1000Entry('${escapeJsAttr(e.id)}','LOST')" title="Marcar como Perdida">❌ Perdeu</button>
+                      <button type="button" onclick="settleRoad1000Entry('${escapeJsAttr(e.id)}','VOID')" title="Anulada / Devolvida">↩️</button>
+                    </div>`;
+                } else if (e.status === 'WON') {
+                  statusCell = `<span class="badge badge-real">✅ Ganhou (${escapeHtml(e.settledBy || 'Manual')})</span>`;
+                } else if (e.status === 'LOST') {
+                  statusCell = `<span class="badge badge-alert">❌ Perdeu (${escapeHtml(e.settledBy || 'Manual')})</span>`;
+                } else {
+                  statusCell = `<span class="badge badge-test">↩️ Anulada</span>`;
+                }
+                return `
+                  <tr>
+                    <td>
+                      <strong>Semana #${e.weekNum}</strong>
+                      <div style="font-size:11px;color:var(--muted)">${escapeHtml(e.isoWeek)} · ${escapeHtml(fmtDatePT(e.createdAt))}</div>
+                    </td>
+                    <td>
+                      <strong style="font-size:12px">${escapeHtml(e.systemLabel)}</strong>
+                      <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${legsTxt}</div>
+                    </td>
+                    <td>
+                      <strong>${Number(e.stake).toFixed(2)} €</strong> @ ${e.odd}
+                      <div style="font-size:11px;color:var(--muted)">Pot.: ${(e.stake * e.odd).toFixed(2)} €</div>
+                    </td>
+                    <td>
+                      ${statusCell}
+                      <div style="margin-top:4px"><button type="button" class="icon-btn" onclick="deleteRoad1000Entry('${escapeJsAttr(e.id)}')" style="font-size:10.5px">🗑 Apagar</button></div>
+                    </td>
+                    <td style="color:${e.netProfit > 0 ? '#34d399' : (e.netProfit < 0 ? '#fca5a5' : 'var(--muted)')};font-weight:700">
+                      ${e.status === 'OPEN' ? '—' : `${e.netProfit >= 0 ? '+' : ''}${Number(e.netProfit).toFixed(2)} €`}
+                    </td>
+                    <td><strong>${Number(e.bankrollAfter).toFixed(2)} €</strong></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `<p style="color:var(--muted);margin:0">Ainda não registaste nenhuma semana. Revê a sugestão acima, confirma a odd na tua casa de apostas e clica em <strong>✅ Registar Aposta desta Semana</strong> para começar a corrida dos ${r.startBankroll}€ aos ${r.targetBankroll}€!</p>`}
+    </div>
+  `;
+
+  return heroHtml + weeklyCardHtml + chartHtml + tableHtml;
+}
+
 function renderChallengeView(list) {
+  const subTabsHtml = `
+    <div class="subtabs-bar">
+      <button type="button" class="subtab-btn ${state.challengeSubTab === 'groups' ? 'active' : ''}" onclick="switchChallengeSubTab('groups')" data-tip="Gerador de 1 a 10 grupos (ex.: 5 grupos de 5 equipas) calibrados para lucro em 1 acerto, com fixar e excluir.">
+        🎲 Gerador de Grupos & Múltiplas
+      </button>
+      <button type="button" class="subtab-btn ${state.challengeSubTab === 'road1000' ? 'active' : ''}" onclick="switchChallengeSubTab('road1000')" data-tip="Modo jogo semanal com prevenção de perdas: gere a banca real dos 10€ até aos 1000€ registando lucros e perdas reais.">
+        🏆 Dos ${state.road1000.startBankroll}€ aos ${state.road1000.targetBankroll}€ <span class="badge badge-real">${state.road1000.currentBankroll.toFixed(2)} €</span>
+      </button>
+    </div>
+  `;
+  if (state.challengeSubTab === 'road1000') {
+    if (!state.road1000.loaded) {
+      loadRoad1000State().then(() => { tryAutoSettleRoad1000FromBacktest(true); render(); });
+    }
+    return subTabsHtml + renderRoad1000View(list);
+  }
   const cfg = state.challenge;
   const sol = generateChallengeSolution(list, cfg);
   const realOddsCount = list.filter(m => m.provenance?.odds === 'REAL' && m.analysis?.oddsEval?.bestOdd > 1.01).length;
@@ -1909,13 +3501,13 @@ function renderChallengeView(list) {
       ${pinnedMatches.map(m => `
         <span class="lock-chip pin" data-tip="Jogo fixado manualmente no Desafio.">
           📌 ${escapeHtml(m.home)} vs ${escapeHtml(m.away)}
-          <button type="button" onclick="togglePinMatch('${escapeHtml(m.id)}', event)" title="Desfixar">✕</button>
+          <button type="button" onclick="togglePinMatch('${escapeJsAttr(m.id)}', event)" title="Desfixar">✕</button>
         </span>
       `).join('')}
       ${excludedMatches.map(m => `
         <span class="lock-chip excl" data-tip="Jogo excluído do Desafio.">
           🚫 ${escapeHtml(m.home)} vs ${escapeHtml(m.away)}
-          <button type="button" onclick="toggleExcludeMatch('${escapeHtml(m.id)}', event)" title="Restaurar">✕</button>
+          <button type="button" onclick="toggleExcludeMatch('${escapeJsAttr(m.id)}', event)" title="Restaurar">✕</button>
         </span>
       `).join('')}
       ${cfg.mode === 'multi' && pinnedMatches.length > 0 ? `
@@ -1996,6 +3588,10 @@ function renderChallengeView(list) {
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <label class="check-label" data-tip="Bloqueia automaticamente jogos com Alarme de Armadilha (divergência >= 13 pp vs Pinnacle) e jogos marcados 🔴 EVITAR pelo Bot 0.">
+          <input type="checkbox" ${cfg.avoidTraps ? 'checked' : ''} onchange="updateChallengeCfg('avoidTraps', this.checked)" />
+          🛡️ Bloquear Armadilhas / Vermelhos (Bot 0)
+        </label>
         <label class="check-label" data-tip="Quando ativo, evita repetir a mesma equipa em vários grupos para que um único deslize não derrube o desafio todo.">
           <input type="checkbox" ${cfg.avoidOverlap ? 'checked' : ''} onchange="updateChallengeCfg('avoidOverlap', this.checked)" />
           Diversificar (evitar repetir equipas entre grupos)
@@ -2026,8 +3622,8 @@ function renderChallengeView(list) {
                     <span style="color:var(--muted);margin-left:6px">${escapeHtml(m.analysis?.pickLabel || '')} (${m.analysis?.successRate || 0}% · @${oddI?.odd || '-'})</span>
                   </div>
                   <div style="display:flex;gap:5px;flex-shrink:0">
-                    <button type="button" class="icon-btn ${isPin ? 'pinned' : ''}" onclick="togglePinMatch('${escapeHtml(m.id)}', event)">${isPin ? '📌 Fixado' : '📌 Fixar'}</button>
-                    <button type="button" class="icon-btn danger" style="${isExcl ? 'background:var(--danger-bg);color:#fca5a5;border-color:rgba(239,68,68,0.5)' : ''}" onclick="toggleExcludeMatch('${escapeHtml(m.id)}', event)">${isExcl ? '↩️ Restaurar' : '🚫 Excluir'}</button>
+                    <button type="button" class="icon-btn ${isPin ? 'pinned' : ''}" onclick="togglePinMatch('${escapeJsAttr(m.id)}', event)">${isPin ? '📌 Fixado' : '📌 Fixar'}</button>
+                    <button type="button" class="icon-btn danger" style="${isExcl ? 'background:var(--danger-bg);color:#fca5a5;border-color:rgba(239,68,68,0.5)' : ''}" onclick="toggleExcludeMatch('${escapeJsAttr(m.id)}', event)">${isExcl ? '↩️ Restaurar' : '🚫 Excluir'}</button>
                   </div>
                 </div>
               `;
@@ -2039,7 +3635,7 @@ function renderChallengeView(list) {
   `;
 
   if (!sol.ok) {
-    return controlsHtml + `
+    return subTabsHtml + controlsHtml + `
       <div class="empty-state">
         <h3>Jogos insuficientes com os critérios atuais (${sol.available} disponíveis · mínimo ${sol.needed})</h3>
         <p>${!cfg.allowEstimated ? 'Apenas ' + realOddsCount + ' jogo(s) têm odd real da API neste momento. Ativa <strong>"Usar Odd Estimada (TESTE)"</strong> acima ou adiciona a chave gratuita <code>ODDS_API_KEY</code> nos Secrets do GitHub / .env.' : 'Alarga a Zona para <strong>Todos</strong>, limpa jogos excluídos ou carrega mais jogos reais no botão verde no topo.'}</p>
@@ -2088,7 +3684,7 @@ function renderChallengeView(list) {
 
           <div class="leg-list">
             ${g.legs.map(l => `
-              <div class="leg-row ${l.isPinned ? 'is-pinned' : ''}" onclick="openMatchDetail('${escapeHtml(l.id)}')">
+              <div class="leg-row ${l.isPinned ? 'is-pinned' : ''}" onclick="openMatchDetail('${escapeJsAttr(l.id)}')">
                 <div class="leg-main">
                   <span class="leg-teams">${l.isPinned ? '📌 ' : ''}${escapeHtml(l.match.home)} vs ${escapeHtml(l.match.away)}</span>
                   <span class="leg-meta">${escapeHtml(l.match.region)} · ${escapeHtml(l.match.league)} · ${escapeHtml(fmtDatePT(l.match.date))}</span>
@@ -2100,8 +3696,8 @@ function renderChallengeView(list) {
                     <div style="margin-top:2px">${l.oddIsReal ? `<span class="badge badge-real">REAL</span>` : `<span class="badge badge-test">TESTE</span>`}</div>
                   </div>
                   <div class="leg-actions">
-                    <button type="button" class="icon-btn ${l.isPinned ? 'pinned' : ''}" onclick="togglePinMatch('${escapeHtml(l.id)}', event)" data-tip="${l.isPinned ? 'Desfixar este jogo do Desafio.' : 'Fixar/Bloquear este jogo à força no Desafio e recalcular os grupos à volta dele.'}">📌</button>
-                    <button type="button" class="icon-btn danger" onclick="toggleExcludeMatch('${escapeHtml(l.id)}', event)" data-tip="Excluir este jogo do Desafio e substituí-lo automaticamente pelo próximo melhor candidato.">🚫</button>
+                    <button type="button" class="icon-btn ${l.isPinned ? 'pinned' : ''}" onclick="togglePinMatch('${escapeJsAttr(l.id)}', event)" data-tip="${l.isPinned ? 'Desfixar este jogo do Desafio.' : 'Fixar/Bloquear este jogo à força no Desafio e recalcular os grupos à volta dele.'}">📌</button>
+                    <button type="button" class="icon-btn danger" onclick="toggleExcludeMatch('${escapeJsAttr(l.id)}', event)" data-tip="Excluir este jogo do Desafio e substituí-lo automaticamente pelo próximo melhor candidato.">🚫</button>
                   </div>
                 </div>
               </div>
@@ -2118,16 +3714,385 @@ function renderChallengeView(list) {
     </div>
   `;
 
-  return controlsHtml + profitBanner + '<div style="height:12px"></div>' + kpisHtml + groupsHtml;
+  return subTabsHtml + controlsHtml + profitBanner + '<div style="height:12px"></div>' + kpisHtml + groupsHtml;
+}
+
+
+// =========================================================================
+// Backtesting & Histórico Real (v5.3 — Local Node + Modo Nuvem GitHub Pages)
+// =========================================================================
+async function fetchBacktestData() {
+  try {
+    if (state.nodeConnected) {
+      const res = await fetch('/api/backtest', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        state.backtest.records = Array.isArray(data.records) ? data.records : [];
+        state.backtest.updatedAt = data.updatedAt || null;
+        state.backtest.lastSettledAt = data.lastSettledAt || null;
+        state.backtest.loaded = true;
+        if (state.tab === 'backtest') render();
+        return true;
+      }
+    }
+    // Modo Nuvem / GitHub Pages: tenta ./data/prediction-history.json ou pasta do cloudUrl
+    const candidates = ['./data/prediction-history.json?t=' + Date.now()];
+    if (state.cloudUrl && state.cloudUrl.includes('real-matches.json')) {
+      candidates.push(state.cloudUrl.replace('real-matches.json', 'prediction-history.json') + '?t=' + Date.now());
+    }
+    for (const u of candidates) {
+      try {
+        const res = await fetch(u, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data && Array.isArray(data.records)) {
+          state.backtest.records = data.records;
+          state.backtest.updatedAt = data.updatedAt || null;
+          state.backtest.lastSettledAt = data.lastSettledAt || null;
+          state.backtest.loaded = true;
+          if (state.tab === 'backtest') render();
+          return true;
+        }
+      } catch {}
+    }
+  } catch {}
+  state.backtest.loaded = true;
+  return false;
+}
+
+window.triggerAutoSettleBacktest = async function() {
+  if (!state.nodeConnected) {
+    showToast('☁ A recarregar histórico da Nuvem (GitHub Actions)...');
+    await fetchBacktestData();
+    render();
+    return;
+  }
+  showToast('🔄 A verificar resultados finais dos jogos pendentes...');
+  try {
+    const res = await fetch('/api/backtest/settle-auto', { method: 'POST' });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      state.backtest.records = data.records || [];
+      state.backtest.updatedAt = data.updatedAt || null;
+      state.backtest.lastSettledAt = data.lastSettledAt || null;
+      showToast(`✅ Verificação concluída: ${data.settledNow || 0} jogo(s) liquidado(s) agora!`);
+      render();
+    } else {
+      showToast(`⚠️ ${data.error || 'Erro ao verificar resultados'}`);
+    }
+  } catch {
+    showToast('⚠️ Erro de ligação ao servidor Node.');
+  }
+};
+
+window.settleBacktestManual = async function(recordKey, winnerSide) {
+  if (!state.nodeConnected) {
+    showToast('⚠️ Liga o servidor Node local para liquidar jogos manualmente.');
+    return;
+  }
+  const res = await fetch('/api/backtest/settle-manual', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ recordKey, winnerSide })
+  });
+  if (res.ok) {
+    const data = await res.json();
+    state.backtest.records = data.records || [];
+    state.backtest.updatedAt = data.updatedAt || null;
+    showToast('✅ Resultado registado no histórico de Backtesting!');
+    render();
+  } else {
+    showToast('Erro ao liquidar manualmente.');
+  }
+};
+
+window.exportBacktestCsv = function() {
+  const recs = state.backtest.records || [];
+  if (!recs.length) {
+    showToast('Ainda não há registos no histórico para exportar.');
+    return;
+  }
+  const header = ['Data', 'Categoria', 'Pais', 'Liga', 'Casa', 'Fora', 'Previsao', 'ProbPct', 'Estrelas', 'StatsReal', 'OddsReal', 'Odd', 'EVPct', 'Estado', 'Placar', 'Acertou', 'Brier', 'LucroUnidades'];
+  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = recs.map(r => [
+    String(r.date || '').slice(0, 16), r.category, r.region, r.league, r.home, r.away,
+    r.pickLabel, r.successRate, r.stars, r.statsReal ? 'REAL' : 'TESTE', r.oddsReal ? 'REAL' : 'TESTE',
+    r.bestOdd ?? '', r.evPct ?? '', r.status,
+    (r.scoreHome !== null && r.scoreAway !== null) ? `${r.scoreHome}-${r.scoreAway}` : '',
+    r.hit === null ? '' : (r.hit ? 'SIM' : 'NAO'),
+    r.brier ?? '', r.unitProfit ?? ''
+  ].map(esc).join(','));
+  const blob = new Blob(['\uFEFF' + [header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `apexstats-backtest-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('📥 CSV do Backtesting exportado!');
+};
+
+function computeBacktestClientStats(records, filterCat, filterQuality) {
+  let list = Array.isArray(records) ? records : [];
+  if (filterCat && filterCat !== 'Todas') list = list.filter(r => r.category === filterCat);
+  if (filterQuality === 'statsReal') list = list.filter(r => r.statsReal);
+  else if (filterQuality === 'oddsReal') list = list.filter(r => r.oddsReal);
+
+  const settled = list.filter(r => r.status === 'SETTLED');
+  const pending = list.filter(r => r.status === 'PENDING');
+  const hits = settled.filter(r => r.hit).length;
+  const hitRatePct = settled.length ? +((hits / settled.length) * 100).toFixed(1) : null;
+  const avgBrier = settled.length ? +(settled.reduce((s, r) => s + (r.brier || 0), 0) / settled.length).toFixed(3) : null;
+
+  const withRealOdds = settled.filter(r => r.oddsReal && Number.isFinite(r.unitProfit));
+  const totalProfitUnits = +withRealOdds.reduce((s, r) => s + r.unitProfit, 0).toFixed(2);
+  const roiPct = withRealOdds.length ? +((totalProfitUnits / withRealOdds.length) * 100).toFixed(1) : null;
+
+  const posEv = withRealOdds.filter(r => Number.isFinite(r.evPct) && r.evPct > 0);
+  const posEvProfit = +posEv.reduce((s, r) => s + r.unitProfit, 0).toFixed(2);
+  const posEvRoiPct = posEv.length ? +((posEvProfit / posEv.length) * 100).toFixed(1) : null;
+
+  const byStars = [5, 4, 3, 2, 1].map(st => {
+    const grp = settled.filter(r => r.stars === st);
+    const h = grp.filter(r => r.hit).length;
+    const avgPred = grp.length ? +(grp.reduce((s, r) => s + (r.successRate || 0), 0) / grp.length).toFixed(1) : null;
+    const realPct = grp.length ? +((h / grp.length) * 100).toFixed(1) : null;
+    return {
+      stars: st, total: grp.length, hits: h, avgPredictedPct: avgPred, realHitPct: realPct,
+      diffPct: (avgPred !== null && realPct !== null) ? +(realPct - avgPred).toFixed(1) : null
+    };
+  });
+
+  const leagueMap = new Map();
+  for (const r of settled) {
+    const k = `${r.region} · ${r.league} (${r.category})`;
+    if (!leagueMap.has(k)) {
+      leagueMap.set(k, { key: k, category: r.category, region: r.region, league: r.league, total: 0, hits: 0, brierSum: 0, oddsCount: 0, profitUnits: 0 });
+    }
+    const obj = leagueMap.get(k);
+    obj.total++;
+    if (r.hit) obj.hits++;
+    obj.brierSum += (r.brier || 0);
+    if (r.oddsReal && Number.isFinite(r.unitProfit)) {
+      obj.oddsCount++;
+      obj.profitUnits += r.unitProfit;
+    }
+  }
+  const byLeague = [...leagueMap.values()].map(l => ({
+    ...l,
+    hitRatePct: +((l.hits / l.total) * 100).toFixed(1),
+    avgBrier: +(l.brierSum / l.total).toFixed(3),
+    profitUnits: +l.profitUnits.toFixed(2),
+    roiPct: l.oddsCount > 0 ? +((l.profitUnits / l.oddsCount) * 100).toFixed(1) : null
+  })).sort((a, b) => (b.total >= 3 ? 1 : 0) - (a.total >= 3 ? 1 : 0) || b.hitRatePct - a.hitRatePct || a.avgBrier - b.avgBrier);
+
+  return {
+    filteredList: list,
+    totalRecorded: list.length,
+    totalSettled: settled.length,
+    totalPending: pending.length,
+    hits, hitRatePct, avgBrier,
+    realOddsSettled: withRealOdds.length,
+    totalProfitUnits, roiPct,
+    posEvCount: posEv.length, posEvProfit, posEvRoiPct,
+    byStars, byLeague
+  };
+}
+
+window.updateBacktestFilter = function(key, val) {
+  state.backtest[key] = val;
+  render();
+};
+
+function renderBacktestView() {
+  const bt = state.backtest;
+  const st = computeBacktestClientStats(bt.records, bt.filterCat, bt.filterQuality);
+
+  const visibleHistory = st.filteredList.filter(r => {
+    if (bt.filterStatus === 'SETTLED') return r.status === 'SETTLED';
+    if (bt.filterStatus === 'PENDING') return r.status === 'PENDING';
+    return true;
+  }).slice(0, 60);
+
+  let diagBanner = '';
+  if (st.totalSettled < 10) {
+    diagBanner = `<div class="notice-banner">
+      <strong>📈 Registo Automático Ativo (${st.totalPending} previsão(ões) pré-jogo congelada(s) · ${st.totalSettled} liquidada(s)):</strong>
+      cada sincronização (no PC ou no GitHub Actions 2x/dia) congela automaticamente as previsões antes do início dos jogos reais e verifica os resultados finais assim que terminam. A partir de <strong>10 jogos concluídos</strong> começa a mostrar o diagnóstico de calibração e as tuas ligas mais fortes!
+    </div>`;
+  } else {
+    const topStrong = st.byLeague.filter(l => l.total >= 3 && l.hitRatePct >= 62).slice(0, 3);
+    const highStars = st.byStars.filter(s => s.stars >= 4 && s.total >= 3);
+    const avgBias = highStars.length
+      ? +(highStars.reduce((a, s) => a + (s.diffPct || 0), 0) / highStars.length).toFixed(1)
+      : null;
+    const biasMsg = avgBias === null ? '' : (avgBias < -6
+      ? `Nos jogos de 4★–5★, o motor está ${Math.abs(avgBias)} pp acima da taxa real (ligeiramente otimista — considera subir o peso do Bot 1 ou reduzir o do Bot 2/3 nas Definições).`
+      : (avgBias > 4 ? `Os jogos de 4★–5★ estão a superar a probabilidade prevista em +${avgBias} pp (calibração muito sólida!).`
+      : `Os jogos de 4★–5★ estão bem calibrados (${avgBias >= 0 ? '+' : ''}${avgBias} pp face ao previsto).`));
+    const strongTxt = topStrong.length
+      ? `Ligas mais fortes até agora: <strong>${topStrong.map(l => `${escapeHtml(l.league)} (${l.hitRatePct}%)`).join(', ')}</strong>.`
+      : '';
+    diagBanner = `<div class="notice-banner">
+      <strong>🧠 Diagnóstico do Motor (${st.totalSettled} jogos reais liquidados):</strong> ${biasMsg} ${strongTxt}
+    </div>`;
+  }
+
+  return `
+    <section class="bt-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <div>
+          <h2 style="margin:0;font-size:16.5px">📊 Histórico & Backtesting Automático (Só Jogos Reais)</h2>
+          <small style="color:var(--muted)">Previsões congeladas 10 min antes do início (sem viés retrospetivo · jogos DEMO nunca entram). Última verificação: <strong>${bt.lastSettledAt ? escapeHtml(fmtDatePT(bt.lastSettledAt)) : 'A aguardar primeira liquidação'}</strong></small>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn-real" onclick="triggerAutoSettleBacktest()" data-tip="Verifica imediatamente os resultados finais oficiais (ESPN, OpenLigaDB e TheSportsDB) para todos os jogos pendentes já terminados.">🔄 Verificar Resultados Agora</button>
+          <button type="button" onclick="exportBacktestCsv()" data-tip="Descarrega todo o histórico de previsões e resultados em formato CSV (Excel).">📥 Exportar CSV</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <select onchange="updateBacktestFilter('filterCat', this.value)">
+          ${['Todas', 'Futebol', 'Soccer', 'Basquetebol', 'Ténis', 'Futsal'].map(c => `<option value="${c}" ${bt.filterCat === c ? 'selected' : ''}>Modalidade: ${c}</option>`).join('')}
+        </select>
+        <select onchange="updateBacktestFilter('filterQuality', this.value)">
+          <option value="all" ${bt.filterQuality === 'all' ? 'selected' : ''}>Dados: Todos os Jogos Reais</option>
+          <option value="statsReal" ${bt.filterQuality === 'statsReal' ? 'selected' : ''}>Só c/ Stats Reais (ClubElo/BasketElo/Tabela)</option>
+          <option value="oddsReal" ${bt.filterQuality === 'oddsReal' ? 'selected' : ''}>Só c/ Odds Reais pré-jogo</option>
+        </select>
+        <select onchange="updateBacktestFilter('filterStatus', this.value)">
+          <option value="ALL" ${bt.filterStatus === 'ALL' ? 'selected' : ''}>Lista: Todos (${st.totalRecorded})</option>
+          <option value="SETTLED" ${bt.filterStatus === 'SETTLED' ? 'selected' : ''}>Só Liquidados (${st.totalSettled})</option>
+          <option value="PENDING" ${bt.filterStatus === 'PENDING' ? 'selected' : ''}>Só Pendentes (${st.totalPending})</option>
+        </select>
+      </div>
+    </section>
+
+    ${diagBanner}
+    <div style="height:12px"></div>
+
+    <div class="kpi-row" style="margin-bottom:14px">
+      <div class="kpi"><small>Avaliados / Pendentes</small><strong>${st.totalSettled} <span style="font-size:12px;color:var(--muted)">(${st.totalPending} pend.)</span></strong></div>
+      <div class="kpi"><small>Taxa de Acerto Global</small><strong style="color:${st.hitRatePct >= 55 ? '#34d399' : '#e8eef8'}">${st.hitRatePct !== null ? `${st.hitRatePct}% (${st.hits}/${st.totalSettled})` : '—'}</strong></div>
+      <div class="kpi" data-tip="Brier Score mede a precisão das probabilidades (0 = perfeito; < 0.55 excelente em 1X2; < 0.42 excelente em 2-Way)."><small>Brier Score (menor = melhor)</small><strong>${st.avgBrier !== null ? st.avgBrier : '—'}</strong></div>
+      <div class="kpi" data-tip="Retorno simulado apostando 1 unidade fixa em cada jogo que tinha Odd Real pré-jogo."><small>ROI Odds Reais (${st.realOddsSettled} jogos)</small><strong style="color:${st.totalProfitUnits > 0 ? '#34d399' : (st.totalProfitUnits < 0 ? '#fca5a5' : '#e8eef8')}">${st.roiPct !== null ? `${st.roiPct >= 0 ? '+' : ''}${st.roiPct}% (${st.totalProfitUnits >= 0 ? '+' : ''}${st.totalProfitUnits}u)` : '—'}</strong></div>
+      <div class="kpi" data-tip="Retorno simulado apenas nos jogos onde o motor detetou +EV% positivo com Odd Real."><small>ROI Só +EV% (${st.posEvCount} jogos)</small><strong style="color:${st.posEvProfit > 0 ? '#34d399' : (st.posEvProfit < 0 ? '#fca5a5' : '#e8eef8')}">${st.posEvRoiPct !== null ? `${st.posEvRoiPct >= 0 ? '+' : ''}${st.posEvRoiPct}% (${st.posEvProfit >= 0 ? '+' : ''}${st.posEvProfit}u)` : '—'}</strong></div>
+    </div>
+
+    <div class="bt-grid-2">
+      <div class="bt-card">
+        <h3>⭐ Calibração por Estrelas (Previsto vs Real)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Estrelas</th><th>Jogos</th><th>Previsto</th><th>Acerto Real</th><th>Desvio</th></tr></thead>
+            <tbody>
+              ${st.byStars.map(s => `
+                <tr>
+                  <td><span class="stars">${'★'.repeat(s.stars)}</span></td>
+                  <td>${s.hits}/${s.total}</td>
+                  <td>${s.avgPredictedPct !== null ? s.avgPredictedPct + '%' : '—'}</td>
+                  <td><strong>${s.realHitPct !== null ? s.realHitPct + '%' : '—'}</strong></td>
+                  <td style="color:${s.diffPct === null ? 'var(--muted)' : (Math.abs(s.diffPct) <= 6 ? '#6ee7b7' : (s.diffPct > 0 ? '#34d399' : '#fca5a5'))}">
+                    ${s.diffPct !== null ? `${s.diffPct >= 0 ? '+' : ''}${s.diffPct} pp` : '—'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bt-card">
+        <h3>🏆 Ranking de Precisão por Liga</h3>
+        ${st.byLeague.length ? `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Liga</th><th>Acerto</th><th>Brier</th><th>ROI Real</th><th>Selo</th></tr></thead>
+              <tbody>
+                ${st.byLeague.slice(0, 15).map(l => {
+                  const badge = l.total < 3
+                    ? '<span class="badge badge-today">Amostra curta</span>'
+                    : (l.hitRatePct >= 62 ? '<span class="badge badge-real">🟢 Forte</span>' : (l.hitRatePct >= 48 ? '<span class="badge badge-demo">🟡 Regular</span>' : '<span class="badge badge-alert">🔴 Cautela</span>'));
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(l.league)}</strong><div style="font-size:11px;color:var(--muted)">${escapeHtml(l.region)} · ${escapeHtml(l.category)}</div></td>
+                      <td><strong>${l.hitRatePct}%</strong> <span style="color:var(--muted)">(${l.hits}/${l.total})</span></td>
+                      <td>${l.avgBrier}</td>
+                      <td>${l.roiPct !== null ? `${l.roiPct >= 0 ? '+' : ''}${l.roiPct}%` : '—'}</td>
+                      <td>${badge}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : `<p style="color:var(--muted);margin:0">Assim que os primeiros jogos registados terminarem e forem liquidados, o ranking por liga aparece aqui automaticamente.</p>`}
+      </div>
+    </div>
+
+    <div class="bt-card">
+      <h3>📜 Histórico Recente de Previsões Congeladas (máx. 60)</h3>
+      ${visibleHistory.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data / Jogo</th><th>Previsão Motor</th><th>Odd Pré-Jogo</th><th>Placar / Estado</th><th>Ação / Resultado</th></tr></thead>
+            <tbody>
+              ${visibleHistory.map(r => {
+                const isDueManual = r.status === 'PENDING' && Date.parse(r.date) < Date.now() - 2 * 3600 * 1000;
+                const scoreTxt = (r.scoreHome !== null && r.scoreAway !== null) ? `<strong>${r.scoreHome} – ${r.scoreAway}</strong>` : (r.status === 'SETTLED' ? 'Concluído' : '⏳ Pendente');
+                let resCell = '';
+                if (r.status === 'SETTLED') {
+                  resCell = r.hit
+                    ? `<span class="badge badge-real">✅ Acertou${r.unitProfit !== null ? ` (+${r.unitProfit.toFixed(2)}u)` : ''}</span>`
+                    : `<span class="badge badge-alert">❌ Falhou${r.unitProfit !== null ? ` (-1.00u)` : ''}</span>`;
+                } else if (r.status === 'EXPIRED') {
+                  resCell = `<span class="badge badge-test">Expirado</span>`;
+                } else if (isDueManual && state.nodeConnected) {
+                  resCell = `<span class="settle-btns" title="Liquidar manualmente (ideal para Futsal/manuais)">
+                    <button type="button" onclick="settleBacktestManual('${escapeJsAttr(r.recordKey)}','home')">1</button>
+                    ${!r.isTwoWay ? `<button type="button" onclick="settleBacktestManual('${escapeJsAttr(r.recordKey)}','draw')">X</button>` : ''}
+                    <button type="button" onclick="settleBacktestManual('${escapeJsAttr(r.recordKey)}','away')">2</button>
+                  </span>`;
+                } else {
+                  resCell = `<span class="badge badge-today">A aguardar fim</span>`;
+                }
+                return `
+                  <tr>
+                    <td>
+                      <strong>${escapeHtml(r.home)} vs ${escapeHtml(r.away)}</strong>
+                      <div style="font-size:11px;color:var(--muted)">${escapeHtml(fmtDatePT(r.date))} · ${escapeHtml(r.region)} · ${escapeHtml(r.league)}</div>
+                    </td>
+                    <td>
+                      ${escapeHtml(r.pickLabel)} (<strong>${r.successRate}%</strong>)
+                      <div style="font-size:11px;color:var(--muted)">${'★'.repeat(r.stars || 1)} · ${r.statsReal ? 'Stats REAL' : 'Stats TESTE'}</div>
+                    </td>
+                    <td>${r.bestOdd ? `@${r.bestOdd} ${r.oddsReal ? '<span class="badge badge-real">REAL</span>' : '<span class="badge badge-test">TESTE</span>'}` : '—'}</td>
+                    <td>${scoreTxt}<div style="font-size:10.5px;color:var(--muted)">${escapeHtml(r.settledBy || '')}</div></td>
+                    <td>${resCell}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `<p style="color:var(--muted);margin:0">Ainda sem previsões no filtro atual. Clica em <strong>⚡ Carregar Jogos Reais</strong> para congelar automaticamente as próximas previsões reais.</p>`}
+    </div>
+  `;
 }
 
 function render() {
   const container = document.getElementById('viewContainer');
   const filterBar = document.getElementById('filterBar');
-  filterBar.style.display = state.tab === 'bots' ? 'none' : 'flex';
-  document.getElementById('zoneBar').style.display = state.tab === 'bots' ? 'none' : 'flex';
+  const hideGlobalBars = state.tab === 'bots' || state.tab === 'backtest';
+  filterBar.style.display = hideGlobalBars ? 'none' : 'flex';
+  document.getElementById('zoneBar').style.display = hideGlobalBars ? 'none' : 'flex';
 
   const list = getAllVisibleMatches();
+
+  if (state.tab === 'backtest') {
+    if (!state.backtest.loaded) fetchBacktestData();
+    container.innerHTML = renderBacktestView();
+    return;
+  }
 
   if (state.tab === 'challenge') {
     container.innerHTML = renderChallengeView(list);
@@ -2137,9 +4102,11 @@ function render() {
   if (state.tab === 'top20') {
     const top = list.slice(0, 20);
     if (top.length === 0) {
-      const regMsg = state.region !== 'Todas'
-        ? `<strong>${escapeHtml(state.region)}</strong> está ativo e monitorizado, mas não há jogos oficiais agendados nas APIs dentro do horizonte atual (ex.: pausa de Natal/seleções). Experimenta aumentar o Horizonte para <strong>Hoje + 14 dias</strong>, clicar em <strong>⚡ Carregar Jogos Reais</strong> ou usar <strong>+ Jogo Real</strong>.`
-        : `Clica em <strong>⚡ Carregar Jogos Reais (Hoje + Futuros)</strong> no topo ou desmarca "Ocultar jogos DEMO".`;
+      const regMsg = state.onlyGreen
+        ? `Nenhum jogo passou no filtro rigoroso <strong>🟢 Só Entradas Verdes</strong> nos filtros atuais (isso é bom sinal — o Bot 0 está a proteger-te de jogos incertos ou sem stats reais!). <br/><button type="button" style="margin-top:10px" onclick="state.onlyGreen=false; render();">Ver também jogos 🟡 Cautela</button>`
+        : (state.region !== 'Todas'
+          ? `<strong>${escapeHtml(state.region)}</strong> está ativo e monitorizado, mas não há jogos oficiais agendados nas APIs dentro do horizonte atual (ex.: pausa de Natal/seleções). Experimenta aumentar o Horizonte para <strong>Hoje + 14 dias</strong>, clicar em <strong>⚡ Carregar Jogos Reais</strong> ou usar <strong>+ Jogo Real</strong>.`
+          : `Clica em <strong>⚡ Carregar Jogos Reais (Hoje + Futuros)</strong> no topo ou desmarca "Ocultar jogos DEMO".`);
       container.innerHTML = `<div class="empty-state"><h3>Sem jogos para mostrar nos filtros atuais</h3><p>${regMsg}</p></div>`;
       return;
     }
@@ -2205,7 +4172,7 @@ function render() {
         for (const m of obj.games) {
           const isDemo = m.dataOrigin === 'DEMO';
           html += `
-            <div class="league-row" onclick="openMatchDetail('${escapeHtml(m.id)}')">
+            <div class="league-row" onclick="openMatchDetail('${escapeJsAttr(m.id)}')">
               <div>
                 ${isDemo ? '<span class="badge badge-demo">DEMO</span>' : '<span class="badge badge-real">REAL</span>'}
                 <strong style="margin-left:6px">${escapeHtml(m.home)} vs ${escapeHtml(m.away)}</strong>
@@ -2321,16 +4288,33 @@ window.openMatchDetail = function(id) {
         <small style="color:var(--muted)">${escapeHtml(m.category)} · ${escapeHtml(m.region)} · ${escapeHtml(m.league)} · ${escapeHtml(fmtDatePT(m.date))}</small>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">
-        <button type="button" class="icon-btn ${state.challenge.pinnedIds.includes(m.id) ? 'pinned' : ''}" onclick="togglePinMatch('${escapeHtml(m.id)}', event)" data-tip="Fixa/bloqueia este jogo na aba Desafio & Sugestões.">
+        <button type="button" class="icon-btn ${state.challenge.pinnedIds.includes(m.id) ? 'pinned' : ''}" onclick="togglePinMatch('${escapeJsAttr(m.id)}', event)" data-tip="Fixa/bloqueia este jogo na aba Desafio & Sugestões.">
           ${state.challenge.pinnedIds.includes(m.id) ? '📌 Fixado' : '📌 Fixar'}
         </button>
-        <button type="button" class="icon-btn danger" style="${state.challenge.excludedIds.includes(m.id) ? 'background:var(--danger-bg);color:#fca5a5;border-color:rgba(239,68,68,0.5)' : ''}" onclick="toggleExcludeMatch('${escapeHtml(m.id)}', event)" data-tip="Exclui este jogo da aba Desafio & Sugestões.">
+        <button type="button" class="icon-btn danger" style="${state.challenge.excludedIds.includes(m.id) ? 'background:var(--danger-bg);color:#fca5a5;border-color:rgba(239,68,68,0.5)' : ''}" onclick="toggleExcludeMatch('${escapeJsAttr(m.id)}', event)" data-tip="Exclui este jogo da aba Desafio & Sugestões.">
           ${state.challenge.excludedIds.includes(m.id) ? '↩️ Restaurar' : '🚫 Excluir'}
         </button>
-        ${m.dataOrigin === 'REAL_MANUAL' && state.nodeConnected ? `<button style="border-color:var(--danger);color:#fca5a5" onclick="deleteManualMatch('${escapeHtml(m.id)}')">Eliminar</button>` : ''}
+        ${m.dataOrigin === 'REAL_MANUAL' && (state.nodeConnected || String(m.id).startsWith('local_')) ? `<button style="border-color:var(--danger);color:#fca5a5" onclick="deleteManualMatch('${escapeJsAttr(m.id)}')">Eliminar</button>` : ''}
         <button onclick="closeModal('matchModalOverlay')">✕</button>
       </div>
     </div>
+
+    ${(() => {
+      const dec = an.decision || { status: 'CAUTION', badge: '🟡 CAUTELA', headline: '', positives: [], cautions: [], blockers: [] };
+      const vCls = dec.status === 'BET' ? 'bet' : (dec.status === 'AVOID' ? 'avoid' : 'caution');
+      const pts = [...(dec.blockers || []), ...(dec.cautions || []), ...(dec.positives || [])];
+      return `
+        <div class="verdict-box ${vCls}">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
+            <strong>🚦 Veredicto Bot 0: ${escapeHtml(dec.badge)}</strong>
+            ${oe.consensusStatus && oe.consensusStatus !== 'NO_ODDS' ? `<span class="badge ${oe.consensusStatus === 'TRAP' ? 'badge-avoid' : (oe.consensusStatus === 'VALUE' ? 'badge-value' : 'badge-real')}">${escapeHtml(oe.consensusLabel)}</span>` : ''}
+          </div>
+          <div style="font-size:13px;color:#fff">${escapeHtml(dec.headline)}</div>
+          ${pts.length ? `<ul>${pts.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+          ${oe.consensusNote && oe.hasRealOdds ? `<small style="color:var(--muted)">📌 Consenso Mercado: ${escapeHtml(oe.consensusNote)}</small>` : ''}
+        </div>
+      `;
+    })()}
 
     <div class="kpi-row">
       <div class="kpi"><small>Recomendação Motor</small><strong>${escapeHtml(an.pickLabel)}</strong></div>
@@ -2339,6 +4323,27 @@ window.openMatchDetail = function(id) {
       <div class="kpi"><small>Valor Esperado (+EV)</small><strong>${oe.evPct !== null ? `${oe.evPct >= 0 ? '+' : ''}${oe.evPct}%` : 'Sem odds reais'}</strong></div>
       <div class="kpi"><small>¼ Kelly Sugerido</small><strong>${oe.kellyQuarterPct !== null ? `${oe.kellyQuarterPct}% banca` : '—'}</strong></div>
     </div>
+
+    ${an.safeMarkets?.items?.length ? `
+      <div>
+        <h3 style="margin:0 0 8px;font-size:14px">🛡️ Mercados de Menor Variância (Recomendado: <span style="color:#6ee7b7">${escapeHtml(an.safeMarkets.bestSafePick.label)} · ${an.safeMarkets.bestSafePick.probPct}%</span>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mercado</th><th>Probabilidade</th><th>Odd Justa Mín.</th><th>Como funciona</th></tr></thead>
+            <tbody>
+              ${an.safeMarkets.items.map(sm => `
+                <tr style="${sm.code === an.safeMarkets.bestSafePick.code ? 'background:rgba(16,185,129,0.1)' : ''}">
+                  <td><strong>${sm.code === an.safeMarkets.bestSafePick.code ? '⭐ ' : ''}${escapeHtml(sm.label)}</strong></td>
+                  <td><strong>${sm.probPct}%</strong></td>
+                  <td>@${sm.fairOdd}</td>
+                  <td style="color:var(--muted)">${escapeHtml(sm.hint)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : ''}
 
     <div>
       <h3 style="margin:0 0 8px;font-size:14px">1. Odds & Comparador (${escapeHtml(prov.oddsNote || '')})</h3>
@@ -2351,7 +4356,7 @@ window.openMatchDetail = function(id) {
         </div>` : `<p style="color:var(--muted);margin:0 0 8px">Nenhuma odd real recebida da API para este jogo.</p>`}
 
       ${!isDemo && state.nodeConnected ? `
-        <form onsubmit="submitInlineOdds(event, '${escapeHtml(m.id)}', ${isTwo})" style="margin-top:10px;padding:10px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+        <form onsubmit="submitInlineOdds(event, '${escapeJsAttr(m.id)}', ${isTwo})" style="margin-top:10px;padding:10px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
           <div style="font-size:12px;font-weight:600;margin-bottom:6px">Inserir Odds Reais da tua corretora (ex.: Betclic PT / Betano):</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             <input name="bookmaker" value="Betclic PT" style="flex:1;min-width:110px" required />
@@ -2375,7 +4380,7 @@ window.openMatchDetail = function(id) {
         <div class="kpi">
           <small>Bot 2 (Moral 1–5 · sem odds)</small>
           <strong style="font-size:13.5px">Casa ${an.bot2.moraleHome} vs Fora ${an.bot2.moraleAway}</strong>
-          <small>Forma: ${escapeHtml(m.context?.formHome || 'N/D')} vs ${escapeHtml(m.context?.formAway || 'N/D')}</small>
+          <small>Forma: ${escapeHtml(m.context?.formHome || 'N/D')} vs ${escapeHtml(m.context?.formAway || 'N/D')}${m.category === 'Basquetebol' && (m.context?.restDaysHome <= 1 || m.context?.restDaysAway <= 1) ? ' · ⚠ Back-to-Back!' : ''}</small>
         </div>
         <div class="kpi">
           <small>Bot 3 (Instabilidade 1–5)</small>
@@ -2458,6 +4463,7 @@ window.closeModal = function(id) {
   }
 
   document.addEventListener('pointerover', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
     const t = e.target.closest('[data-tip]');
     if (!t || t === activeTarget) return;
     hideTip();
@@ -2496,11 +4502,59 @@ document.getElementById('manCat').addEventListener('change', (e) => {
   document.getElementById('manDrawWrap').style.display = (e.target.value === 'Ténis' || e.target.value === 'Basquetebol') ? 'none' : 'flex';
 });
 
+function loadLocalMobileManuals() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('apex_local_manuals') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function saveLocalMobileManuals(arr) {
+  try { localStorage.setItem('apex_local_manuals', JSON.stringify(arr)); } catch {}
+}
+
 document.getElementById('manualForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(e.target).entries());
   if (!state.nodeConnected) {
-    showToast('⚠️ Liga o servidor Node (INICIAR_APEXSTATS.bat) para guardar jogos reais no disco.');
+    // Modo Telemóvel / Nuvem: guarda persistentemente no localStorage do dispositivo!
+    const isTwo = data.category === 'Ténis' || data.category === 'Basquetebol';
+    const bk = (data.bookmaker || 'Betclic PT').trim();
+    const oH = Number(data.oddHome), oD = Number(data.oddDraw), oA = Number(data.oddAway);
+    const hasOdds = isTwo ? (oH > 1.01 && oA > 1.01) : (oH > 1.01 && oD > 1.01 && oA > 1.01);
+    const rawMatch = {
+      id: `local_man_${Date.now()}`,
+      dataOrigin: 'REAL_MANUAL',
+      sourceName: `Real (Manual · ${bk})`,
+      category: data.category || 'Futsal',
+      region: data.region || 'Portugal',
+      league: data.league || 'Liga Placard',
+      date: new Date(data.date).toISOString(),
+      status: 'SCHEDULED',
+      statusDetail: 'Guardado no dispositivo',
+      home: String(data.home || '').trim(),
+      away: String(data.away || '').trim(),
+      stats: {},
+      context: {
+        formHome: String(data.formHome || '').toUpperCase().replace(/[^WDL]/g, '').slice(0, 5),
+        formAway: String(data.formAway || '').toUpperCase().replace(/[^WDL]/g, '').slice(0, 5),
+        absencesHome: Number(data.absencesHome) || 0,
+        absencesAway: Number(data.absencesAway) || 0,
+        restDaysHome: 4, restDaysAway: 4
+      },
+      odds: hasOdds ? { [bk]: isTwo ? { home: oH, away: oA } : { home: oH, draw: oD, away: oA } } : {},
+      news: [],
+      provenance: { fixture: 'REAL', stats: 'TESTE', odds: hasOdds ? 'REAL' : 'TESTE', oddsNote: hasOdds ? `Odds reais (${bk})` : 'Sem odds reais', news: 'REAL' }
+    };
+    const saved = loadLocalMobileManuals();
+    saved.push(rawMatch);
+    saveLocalMobileManuals(saved);
+    state.realMatches = [...state.realMatches, evaluateMatchClientSide(rawMatch)];
+    closeModal('manualModalOverlay');
+    e.target.reset();
+    populateRegionFilter();
+    updateHeaderAndSummary();
+    render();
+    showToast('✅ Jogo Real guardado no teu dispositivo e analisado pelos 3 Bots!');
     return;
   }
   const res = await fetch('/api/manual-match', {
@@ -2517,13 +4571,16 @@ document.getElementById('manualForm').addEventListener('submit', async (e) => {
   }
 });
 
-document.querySelectorAll('.tab').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    state.tab = btn.dataset.tab;
-    render();
+function setActiveTab(tabName) {
+  state.tab = tabName;
+  document.querySelectorAll('.tab, .m-nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabName);
   });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+document.querySelectorAll('.tab, .m-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
 });
 
 
@@ -2545,6 +4602,13 @@ document.querySelectorAll('#catPills .pill').forEach(btn => {
     state.category = btn.dataset.cat;
     render();
   });
+});
+
+
+document.getElementById('btnOnlyGreen').addEventListener('click', () => {
+  state.onlyGreen = !state.onlyGreen;
+  render();
+  showToast(state.onlyGreen ? '🟢 Modo Precisão ativo: a mostrar apenas entradas limpas (Bot 0).' : 'A mostrar todos os jogos (🟢 Verdes, 🟡 Cautela e 🔴 Evitar).');
 });
 
 document.getElementById('selSort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
@@ -2581,9 +4645,15 @@ document.getElementById('btnApplyWeights').addEventListener('click', async () =>
     w3: Number(document.getElementById('rngW3').value) / 100,
     halfLife: Number(document.getElementById('rngHL').value)
   };
+  try { localStorage.setItem('apex_weights', JSON.stringify(state.weights)); } catch {}
   closeModal('settingsOverlay');
-  if (state.nodeConnected) await fetchFromNode(false);
-  else render();
+  if (state.nodeConnected) {
+    await fetchFromNode(false);
+  } else {
+    state.realMatches = state.realMatches.map(evaluateMatchClientSide);
+    state.demoMatches = state.demoMatches.map(evaluateMatchClientSide);
+    render();
+  }
   showToast('✅ Pesos atualizados e ranking recalculado.');
 });
 
@@ -2596,6 +4666,17 @@ document.getElementById('btnApplyWeights').addEventListener('click', async () =>
 
 window.deleteManualMatch = async function(id) {
   if (!confirm('Eliminar este jogo manual?')) return;
+  if (String(id).startsWith('local_')) {
+    const remaining = loadLocalMobileManuals().filter(m => m.id !== id);
+    saveLocalMobileManuals(remaining);
+    state.realMatches = state.realMatches.filter(m => m.id !== id);
+    closeModal('matchModalOverlay');
+    populateRegionFilter();
+    updateHeaderAndSummary();
+    render();
+    showToast('Jogo manual removido do dispositivo.');
+    return;
+  }
   const res = await fetch(`/api/manual-match/${encodeURIComponent(id)}`, { method: 'DELETE' });
   if (res.ok) {
     closeModal('matchModalOverlay');
@@ -2866,11 +4947,40 @@ document.getElementById('bulkModalOverlay').addEventListener('click', (e) => {
       if (Array.isArray(savedLocks.excludedIds)) state.challenge.excludedIds = savedLocks.excludedIds;
       if (savedLocks.pinMode === 'banker' || savedLocks.pinMode === 'distribute') state.challenge.pinMode = savedLocks.pinMode;
     }
+    const savedSub = localStorage.getItem('apex_challenge_subtab');
+    if (savedSub === 'groups' || savedSub === 'road1000') state.challengeSubTab = savedSub;
+  } catch {}
+  try {
+    const savedW = JSON.parse(localStorage.getItem('apex_weights') || 'null');
+    if (savedW && Number.isFinite(savedW.w1)) {
+      state.weights = { ...state.weights, ...savedW };
+      document.getElementById('rngW1').value = Math.round(state.weights.w1 * 100);
+      document.getElementById('valW1').textContent = Math.round(state.weights.w1 * 100) + '%';
+      document.getElementById('rngW2').value = Math.round(state.weights.w2 * 100);
+      document.getElementById('valW2').textContent = Math.round(state.weights.w2 * 100) + '%';
+      document.getElementById('rngW3').value = Math.round(state.weights.w3 * 100);
+      document.getElementById('valW3').textContent = Math.round(state.weights.w3 * 100) + '%';
+      document.getElementById('rngHL').value = state.weights.halfLife;
+      document.getElementById('valHL').textContent = state.weights.halfLife;
+    }
   } catch {}
   state.demoMatches = buildDemoMatches();
   populateManualPresets();
   populateRegionFilter();
   const connected = await fetchFromNode(false);
+  if (!connected && state.realMatches.length === 0) {
+    const localMans = loadLocalMobileManuals();
+    if (localMans.length) {
+      state.realMatches = localMans.map(evaluateMatchClientSide);
+      populateRegionFilter();
+      updateHeaderAndSummary();
+      render();
+    }
+  }
+  await Promise.all([fetchBacktestData(), loadRoad1000State()]);
+  tryAutoSettleRoad1000FromBacktest(true);
+  if (state.tab === 'challenge' || state.tab === 'backtest') render();
+
   const autoLoad = document.getElementById('chkAutoLoad').checked;
   const isStale = !state.syncedAt || (Date.now() - Date.parse(state.syncedAt)) > 2 * 3600 * 1000;
   // Se o servidor Node está ligado e a cache está vazia ou tem mais de 2h, carrega hoje + futuros automaticamente!
