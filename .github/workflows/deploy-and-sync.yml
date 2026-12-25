@@ -1,14 +1,20 @@
-name: ApexStats v4.8 — Sync APIs, Odds & Deploy GitHub Pages
+name: ApexStats v5.3 — Sync APIs, BasketElo, Backtest & Deploy GitHub Pages
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    # Corre 2x por dia (09:00 e 21:00 UTC) para recolher jogos/odds + liquidar resultados no Backtesting!
+    - cron: '0 9,21 * * *'
   push:
     branches: [ main ]
     paths-ignore:
       - 'data/real-matches.json'
       - 'data/league-health.json'
+      - 'data/basket-elo-cache.json'
+      - 'data/prediction-history.json'
+      - 'data/road1000-state.json'
       - 'public/data/real-matches.json'
+      - 'public/data/prediction-history.json'
+      - 'public/data/road1000-state.json'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +38,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Recolher jogos reais + Odds reais (ESPN, API-Sports, The Odds API)
+      - name: Recolher jogos reais + BasketElo MOV + Odds + Backtest Automático
         env:
           API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
           API_SPORTS_DAYS: '5'
@@ -40,16 +46,16 @@ jobs:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDS_HORIZON_HOURS: '72'
-          ODDS_MAX_LEAGUES: '16'
+          ODDS_MAX_LEAGUES: '8'
           DEFAULT_SYNC_DAYS: '14'
         run: node collector.js 14
 
-      - name: Guardar cache atualizada no repositório
+      - name: Guardar cache e histórico de Backtesting no repositório
         run: |
           git config user.name "ApexStats Bot"
           git config user.email "bot@apexstats.local"
-          git add data/real-matches.json data/league-health.json public/data/real-matches.json
-          git diff --staged --quiet || git commit -m "chore: sync real matches v4.8"
+          git add data/real-matches.json data/league-health.json data/prediction-history.json public/data/real-matches.json public/data/prediction-history.json
+          git diff --staged --quiet || git commit -m "chore: sync matches & backtest v5.3"
           git push
 
       - name: Preparar GitHub Pages
