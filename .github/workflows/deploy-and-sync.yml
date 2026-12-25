@@ -32,11 +32,13 @@ jobs:
     steps:
       - name: Descarregar repositório
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configurar Node.js 20
+      - name: Configurar Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Recolher jogos reais + BasketElo MOV + Odds + Backtest Automático
         env:
@@ -51,12 +53,20 @@ jobs:
         run: node collector.js 14
 
       - name: Guardar cache e histórico de Backtesting no repositório
+        continue-on-error: true
         run: |
           git config user.name "ApexStats Bot"
           git config user.email "bot@apexstats.local"
-          git add data/real-matches.json data/league-health.json data/prediction-history.json public/data/real-matches.json public/data/prediction-history.json
-          git diff --staged --quiet || git commit -m "chore: sync matches & backtest v5.3"
-          git push
+          for f in data/real-matches.json data/league-health.json data/prediction-history.json public/data/real-matches.json public/data/prediction-history.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync matches & backtest v5.3"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          fi
 
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
