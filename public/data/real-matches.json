@@ -1,7 +1,7 @@
 {
   "schemaVersion": 4.81,
-  "syncedAt": "2026-12-25T22:43:13.179Z",
-  "durationSec": 17.7,
+  "syncedAt": "2026-12-25T22:49:51.221Z",
+  "durationSec": 14.3,
   "daysAhead": 14,
   "smartSkippedCount": 61,
   "totalMonitoredLeagues": 118,
@@ -174,8 +174,9 @@
       "league": "Serie B",
       "path": "soccer/ita.2",
       "priority": 2,
-      "count": 1,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -185,7 +186,8 @@
       "path": "soccer/ita.coppa_italia",
       "priority": 2,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -195,7 +197,8 @@
       "path": "soccer/ita.super_cup",
       "priority": 2,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -215,7 +218,8 @@
       "path": "soccer/ger.2",
       "priority": 2,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -225,7 +229,8 @@
       "path": "soccer/ger.dfb_pokal",
       "priority": 2,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -244,8 +249,9 @@
       "league": "Ligue 2",
       "path": "soccer/fra.2",
       "priority": 2,
-      "count": 6,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -255,7 +261,8 @@
       "path": "soccer/fra.coupe_de_france",
       "priority": 2,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -275,7 +282,8 @@
       "path": "soccer/ned.2",
       "priority": 3,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -285,7 +293,8 @@
       "path": "soccer/ned.cup",
       "priority": 3,
       "count": 0,
-      "status": "ok",
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -426,7 +435,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -457,7 +466,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -468,7 +477,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -479,7 +488,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -490,7 +499,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -501,7 +510,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -610,8 +619,9 @@
       "league": "Qualificação UEFA Euro",
       "path": "soccer/uefa.euroq",
       "priority": 2,
-      "count": 12,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -642,7 +652,7 @@
       "priority": 2,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -721,8 +731,9 @@
       "league": "AFC Champions League Elite",
       "path": "soccer/afc.champions",
       "priority": 2,
-      "count": 1,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -763,7 +774,7 @@
       "priority": 2,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -802,8 +813,9 @@
       "league": "Liga de Expansión MX",
       "path": "soccer/mex.2",
       "priority": 3,
-      "count": 1,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -892,8 +904,9 @@
       "league": "Primera División Costa Rica",
       "path": "soccer/crc.1",
       "priority": 3,
-      "count": 1,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -1124,7 +1137,7 @@
       "priority": 3,
       "count": 0,
       "status": "error",
-      "error": "HTTP 400",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -1153,8 +1166,9 @@
       "league": "WNBA",
       "path": "basketball/wnba",
       "priority": 2,
-      "count": 3,
-      "status": "ok",
+      "count": 0,
+      "status": "error",
+      "error": "HTTP 403",
       "skipped": false
     },
     {
@@ -1199,13 +1213,13 @@
     }
   ],
   "summary": {
-    "totalReal": 169,
+    "totalReal": 135,
     "todayReal": 1,
-    "futureReal": 168,
-    "withRealStats": 60,
-    "withRealOdds": 150,
-    "withoutRealOdds": 19,
-    "oddsQuotaRemaining": "415"
+    "futureReal": 134,
+    "withRealStats": 52,
+    "withRealOdds": 133,
+    "withoutRealOdds": 2,
+    "oddsQuotaRemaining": "395"
   },
   "apiStatus": {
     "espn": true,
@@ -1219,7 +1233,7 @@
     "oddsApiKeyConfigured": true
   },
   "logs": [
-    "[2026-12-25T22:42:55.490Z] ApexStats v4.8.1 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
+    "[2026-12-25T22:49:36.970Z] ApexStats v4.8.1 Sync (SMART SKIP · Hoje + 14d · 9 APIs)...",
     "[API-Sports] 2026-12-25: TypeError",
     "[API-Sports] 2026-12-26: TypeError",
     "[API-Sports] 2026-12-27: TypeError",
@@ -1231,11 +1245,11 @@
     "[ClubElo] Indisponível (AbortError).",
     "[Fase 1] Concluída em 10.1s → 29 jogos rápidos.",
     "[TheSportsDB Free] 23 ligas consultadas (Top 7, Europa, Américas & Basquetebol) (23 erros) → 0 jogo(s) próximos obtidos.",
-    "[ESPN] 46 ligas OK · 11 erros · 61 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/pol.1: HTTP 400 | soccer/cro.1: HTTP 400 | soccer/srb.1: HTTP 400",
+    "[ESPN] 32 ligas OK · 25 erros · 61 Smart Skip. Exemplos erro: soccer/por.2: HTTP 400 | soccer/por.league_cup: HTTP 400 | soccer/ita.2: HTTP 403 | soccer/ita.coppa_italia: HTTP 403 | soccer/ita.super_cup: HTTP 403",
     "[football-data.org] Opcional (sem FOOTBALL_DATA_API_KEY no .env/Secrets).",
-    "[The Odds API] Janela quente 72h: 7 liga(s) → 134 jogo(s) com odds reais. Quota restante: 415.",
-    "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (135 associadas).",
-    "[Concluído em 17.7s] 169 jogos REAIS · Stats reais: 60 · Odds reais: 150."
+    "[The Odds API] Janela quente 72h: 6 liga(s) → 124 jogo(s) com odds reais. Quota restante: 395.",
+    "[RSS Bot 3] 6 novos · 0 ETag-304 · 0 cache 3h → 192 notícias (119 associadas).",
+    "[Concluído em 14.3s] 135 jogos REAIS · Stats reais: 52 · Odds reais: 133."
   ],
   "matches": [
     {
@@ -1251,7 +1265,7 @@
       "priority": 1,
       "date": "2026-12-25T22:00Z",
       "status": "LIVE",
-      "statusDetail": "1:09 - 1st",
+      "statusDetail": "End of 1st",
       "venue": "crypto.com Arena",
       "home": "Los Angeles Lakers",
       "away": "Philadelphia 76ers",
@@ -1279,80 +1293,76 @@
       },
       "odds": {
         "Unibet (SE)": {
-          "home": 1.21,
-          "away": 4.4
+          "home": 1.29,
+          "away": 3.55
         },
         "PMU (FR)": {
-          "home": 1.14,
-          "away": 3.9
+          "home": 1.2,
+          "away": 3.3
         },
         "LeoVegas (SE)": {
-          "home": 1.18,
-          "away": 4.35
+          "home": 1.27,
+          "away": 3.5
         },
         "Unibet (NL)": {
-          "home": 1.22,
-          "away": 4.2
+          "home": 1.26,
+          "away": 3.8
         },
         "Unibet (FR)": {
-          "home": 1.15,
-          "away": 3.95
+          "home": 1.18,
+          "away": 3.6
         },
         "Betclic (FR)": {
-          "home": 1.19,
-          "away": 3.53
+          "home": 1.18,
+          "away": 3.65
         },
         "888sport": {
-          "home": 1.17,
-          "away": 4.5
+          "home": 1.22,
+          "away": 4
         },
         "Winamax (FR)": {
-          "home": 1.16,
-          "away": 3.7
+          "home": 1.17,
+          "away": 3.65
         },
         "Winamax (DE)": {
-          "home": 1.16,
-          "away": 4.4
-        },
-        "GTbets": {
-          "home": 1.19,
-          "away": 4.48
+          "home": 1.21,
+          "away": 3.9
         },
         "Nordic Bet": {
-          "home": 1.19,
-          "away": 4
-        },
-        "Betsson": {
-          "home": 1.19,
-          "away": 4
-        },
-        "William Hill": {
-          "home": 1.17,
+          "home": 1.15,
           "away": 4.5
         },
+        "Betsson": {
+          "home": 1.15,
+          "away": 4.5
+        },
+        "William Hill": {
+          "home": 1.25,
+          "away": 3.75
+        },
         "Betfair": {
-          "home": 1.29,
-          "away": 4.3
+          "home": 1.28,
+          "away": 4.4
         },
         "Coolbet": {
           "home": 1.22,
-          "away": 4.1
+          "away": 4.2
         },
         "Tipico": {
-          "home": 1.15,
-          "away": 4.7
+          "home": 1.18,
+          "away": 4.3
         },
         "Marathon Bet": {
           "home": 1.21,
           "away": 4.1
         },
         "Matchbook": {
-          "home": 1.24,
-          "away": 4.7
+          "home": 1.27,
+          "away": 4.3
         },
         "MyBookie.ag": {
           "home": 1.25,
-          "away": 3.85
+          "away": 3.75
         },
         "Pinnacle": {
           "home": 1.29,
@@ -1384,7 +1394,7 @@
         "stats": "REAL",
         "statsNote": "Registo época real (23-7 vs 19-11)",
         "odds": "REAL",
-        "oddsNote": "The Odds API (20 corretoras reais)",
+        "oddsNote": "The Odds API (19 corretoras reais)",
         "roster": "TESTE",
         "h2h": "TESTE",
         "news": "REAL"
@@ -1430,7 +1440,7 @@
         "restDaysAway": 4
       },
       "odds": {
-        "DraftKings": {
+        "Draft Kings": {
           "home": 1.56,
           "away": 2.49
         },
@@ -1594,7 +1604,7 @@
         "restDaysAway": 4
       },
       "odds": {
-        "DraftKings": {
+        "Draft Kings": {
           "home": 2.55,
           "away": 1.54
         },
@@ -1655,8 +1665,8 @@
           "away": 1.54
         },
         "Betfair": {
-          "home": 2.62,
-          "away": 1.61
+          "home": 2.66,
+          "away": 1.59
         },
         "William Hill": {
           "home": 2.5,
@@ -1687,8 +1697,8 @@
           "away": 1.56
         },
         "Matchbook": {
-          "home": 2.62,
-          "away": 1.61
+          "home": 2.66,
+          "away": 1.59
         },
         "Pinnacle": {
           "home": 2.52,
@@ -1892,6 +1902,17 @@
       "news": [
         {
           "team": "Aston Villa",
+          "title": "Aston Villa latest: Buendia pens new Villa deal",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+          "date": "2026-12-25T10:03:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Aston Villa",
           "title": "Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run",
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sport/football/videos/cxj05vve9lr1o?at_medium=RSS&at_campaign=rss",
@@ -1920,17 +1941,6 @@
           "date": "2026-12-21T23:11:28.000Z",
           "eventType": "lesao",
           "severity": 4,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Aston Villa",
-          "title": "Aston Villa latest: Buendia pens new Villa deal",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
-          "date": "2026-12-25T10:03:00.000Z",
-          "eventType": "geral",
-          "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
         },
@@ -2803,7 +2813,7 @@
           "away": 1.58
         },
         "Betfair": {
-          "home": 5.1,
+          "home": 5.2,
           "draw": 4.4,
           "away": 1.71
         },
@@ -3956,9 +3966,9 @@
           "away": 4.09
         },
         "Betfair": {
-          "home": 1.99,
+          "home": 1.98,
           "draw": 3.65,
-          "away": 4.3
+          "away": 4.4
         },
         "Marathon Bet": {
           "home": 1.85,
@@ -3976,9 +3986,9 @@
           "away": 3.9
         },
         "Matchbook": {
-          "home": 1.99,
+          "home": 1.98,
           "draw": 3.65,
-          "away": 4.3
+          "away": 4.4
         },
         "BetOnline.ag": {
           "home": 1.93,
@@ -4131,12 +4141,12 @@
           "away": 2.8
         },
         "Matchbook": {
-          "home": 2.68,
+          "home": 2.7,
           "draw": 3.5,
           "away": 2.88
         },
         "Betfair": {
-          "home": 2.66,
+          "home": 2.68,
           "draw": 3.5,
           "away": 2.88
         },
@@ -4328,7 +4338,7 @@
         "Matchbook": {
           "home": 1.67,
           "draw": 4.3,
-          "away": 5.6
+          "away": 5.7
         },
         "BetOnline.ag": {
           "home": 1.63,
@@ -4657,7 +4667,7 @@
         },
         "Betfair": {
           "home": 1.74,
-          "draw": 4.3,
+          "draw": 4.4,
           "away": 5
         },
         "Marathon Bet": {
@@ -4682,7 +4692,7 @@
         },
         "BetOnline.ag": {
           "home": 1.69,
-          "draw": 4.13,
+          "draw": 4.15,
           "away": 4.57
         },
         "GTbets": {
@@ -4849,9 +4859,9 @@
           "away": 5.92
         },
         "Pinnacle": {
-          "home": 1.52,
-          "draw": 4.55,
-          "away": 6.05
+          "home": 1.53,
+          "draw": 4.52,
+          "away": 5.99
         },
         "Betfair": {
           "home": 1.58,
@@ -4876,7 +4886,7 @@
         "Matchbook": {
           "home": 1.58,
           "draw": 4.6,
-          "away": 6.2
+          "away": 6.4
         },
         "BetOnline.ag": {
           "home": 1.51,
@@ -5140,7 +5150,7 @@
         },
         "Betfair": {
           "home": 3.5,
-          "draw": 3.85,
+          "draw": 3.8,
           "away": 2.14
         },
         "Marathon Bet": {
@@ -5459,7 +5469,7 @@
           "away": 8.5
         },
         "Matchbook": {
-          "home": 1.33,
+          "home": 1.32,
           "draw": 6.2,
           "away": 10.5
         },
@@ -6308,9 +6318,9 @@
           "away": 3.7
         },
         "Codere (IT)": {
-          "home": 1.8,
-          "draw": 3.55,
-          "away": 3.8
+          "home": 1.75,
+          "draw": 3.65,
+          "away": 3.95
         },
         "Pinnacle": {
           "home": 1.81,
@@ -6343,14 +6353,14 @@
           "away": 3.9
         },
         "Betsson": {
-          "home": 1.82,
+          "home": 1.78,
           "draw": 3.6,
-          "away": 3.95
+          "away": 4.1
         },
         "Nordic Bet": {
-          "home": 1.82,
+          "home": 1.78,
           "draw": 3.6,
-          "away": 3.95
+          "away": 4.1
         },
         "Tipico": {
           "home": 1.65,
@@ -7253,7 +7263,7 @@
           "away": 5.4
         },
         "Matchbook": {
-          "home": 1.58,
+          "home": 1.61,
           "draw": 4.4,
           "away": 6.2
         },
@@ -7703,7 +7713,7 @@
           "away": 3.6
         },
         "Matchbook": {
-          "home": 1.96,
+          "home": 1.98,
           "draw": 3.85,
           "away": 4
         },
@@ -8483,176 +8493,6 @@
       }
     },
     {
-      "id": "espn_soccer_ita.2_401899478",
-      "matchKey": "Futebol|2026-12-26|avellino|juve stabia",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-26T16:15Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Partenio",
-      "home": "US Avellino",
-      "away": "Juve Stabia",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "7-6-5",
-        "away": "6-5-7"
-      },
-      "stats": {
-        "xgHome": 1.51,
-        "xgaHome": 1.13,
-        "xgAway": 1.43,
-        "xgaAway": 1.27,
-        "playedHome": 18,
-        "playedAway": 18
-      },
-      "context": {
-        "formHome": "DWLDL",
-        "formAway": "LWDWL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 1.87,
-          "draw": 3.7,
-          "away": 3.95
-        },
-        "Unibet (SE)": {
-          "home": 1.92,
-          "draw": 3.6,
-          "away": 3.7
-        },
-        "PMU (FR)": {
-          "home": 1.76,
-          "draw": 3.3,
-          "away": 3.4
-        },
-        "Unibet (FR)": {
-          "home": 1.69,
-          "draw": 3.25,
-          "away": 3.7
-        },
-        "LeoVegas (SE)": {
-          "home": 1.83,
-          "draw": 3.4,
-          "away": 3.5
-        },
-        "Unibet (NL)": {
-          "home": 1.92,
-          "draw": 3.6,
-          "away": 3.7
-        },
-        "Nordic Bet": {
-          "home": 1.85,
-          "draw": 3.4,
-          "away": 3.9
-        },
-        "Betclic (FR)": {
-          "home": 1.67,
-          "draw": 3.53,
-          "away": 3.85
-        },
-        "Betsson": {
-          "home": 1.85,
-          "draw": 3.4,
-          "away": 3.9
-        },
-        "Codere (IT)": {
-          "home": 1.87,
-          "draw": 3.6,
-          "away": 4.1
-        },
-        "Winamax (FR)": {
-          "home": 1.76,
-          "draw": 3.3,
-          "away": 3.45
-        },
-        "Winamax (DE)": {
-          "home": 1.82,
-          "draw": 3.45,
-          "away": 3.6
-        },
-        "Pinnacle": {
-          "home": 1.85,
-          "draw": 3.82,
-          "away": 4.21
-        },
-        "1xBet": {
-          "home": 1.85,
-          "draw": 3.7,
-          "away": 3.85
-        },
-        "Marathon Bet": {
-          "home": 1.83,
-          "draw": 3.7,
-          "away": 3.86
-        },
-        "William Hill": {
-          "home": 1.83,
-          "draw": 3.5,
-          "away": 3.9
-        },
-        "888sport": {
-          "home": 1.83,
-          "draw": 3.5,
-          "away": 3.9
-        },
-        "Tipico": {
-          "home": 1.7,
-          "draw": 3.6,
-          "away": 4.1
-        },
-        "Coolbet": {
-          "home": 1.88,
-          "draw": 3.75,
-          "away": 3.85
-        },
-        "Betfair": {
-          "home": 1.91,
-          "draw": 3.8,
-          "away": 4.3
-        },
-        "Matchbook": {
-          "home": 1.91,
-          "draw": 3.8,
-          "away": 4.3
-        },
-        "BetOnline.ag": {
-          "home": 1.84,
-          "draw": 3.7,
-          "away": 4
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (7-6-5 vs 6-5-7)",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
       "id": "espn_soccer_eng.1_401878733",
       "matchKey": "Futebol|2026-12-26|hull city|liverpool",
       "dataOrigin": "REAL_API",
@@ -9068,234 +8908,6 @@
       }
     },
     {
-      "id": "espn_soccer_crc.1_401915248",
-      "matchKey": "Soccer|2026-12-27|cartagines|alajuelense",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Soccer",
-      "region": "Costa Rica",
-      "league": "Primera División Costa Rica",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 3,
-      "date": "2026-12-27T02:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Estadio José Rafael \"Fello\" Meza Ivankovich",
-      "home": "Cartaginés",
-      "away": "Alajuelense",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DDDLD",
-        "formAway": "DLWWD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 2.1,
-          "draw": 2.95,
-          "away": 3.5
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_32a32463c9642d094b2b9904ac953a75",
-      "matchKey": "Futebol|2026-12-27|modena|palermo",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T11:30:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Modena",
-      "away": "Palermo",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "LeoVegas (SE)": {
-          "home": 2.12,
-          "draw": 3.2,
-          "away": 2.95
-        },
-        "Unibet (NL)": {
-          "home": 2.2,
-          "draw": 3.35,
-          "away": 3.1
-        },
-        "Nordic Bet": {
-          "home": 2.18,
-          "draw": 3.15,
-          "away": 3.15
-        },
-        "Unibet (SE)": {
-          "home": 2.2,
-          "draw": 3.35,
-          "away": 3.1
-        },
-        "Unibet (FR)": {
-          "home": 1.97,
-          "draw": 3.1,
-          "away": 3.05
-        },
-        "PMU (FR)": {
-          "home": 2.04,
-          "draw": 3.1,
-          "away": 2.85
-        },
-        "Betsson": {
-          "home": 2.18,
-          "draw": 3.15,
-          "away": 3.15
-        },
-        "Betclic (FR)": {
-          "home": 2.08,
-          "draw": 2.85,
-          "away": 3.23
-        },
-        "Winamax (DE)": {
-          "home": 2.1,
-          "draw": 3.2,
-          "away": 2.95
-        },
-        "Winamax (FR)": {
-          "home": 2.05,
-          "draw": 3.1,
-          "away": 2.85
-        },
-        "Codere (IT)": {
-          "home": 2.26,
-          "draw": 3.2,
-          "away": 3.25
-        },
-        "1xBet": {
-          "home": 2.18,
-          "draw": 3.24,
-          "away": 3.31
-        },
-        "BetOnline.ag": {
-          "home": 2.24,
-          "draw": 2.94,
-          "away": 3.4
-        },
-        "Pinnacle": {
-          "home": 2.29,
-          "draw": 3.08,
-          "away": 3.49
-        },
-        "Marathon Bet": {
-          "home": 2.16,
-          "draw": 3.24,
-          "away": 3.3
-        },
-        "888sport": {
-          "home": 2.15,
-          "draw": 3.3,
-          "away": 3
-        },
-        "William Hill": {
-          "home": 2.15,
-          "draw": 3.3,
-          "away": 3
-        },
-        "Tipico": {
-          "home": 2.25,
-          "draw": 2.8,
-          "away": 3.3
-        },
-        "Betfair": {
-          "home": 2.32,
-          "draw": 3.3,
-          "away": 3.45
-        },
-        "Coolbet": {
-          "home": 2.2,
-          "draw": 3.3,
-          "away": 3.25
-        },
-        "Matchbook": {
-          "home": 2.32,
-          "draw": 3.3,
-          "away": 3.45
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
       "id": "oddsapi_35e5fdddd98872b3c4efe4a58ce46563",
       "matchKey": "Futebol|2026-12-27|coventry city|chelsea",
       "dataOrigin": "REAL_API",
@@ -9462,6 +9074,17 @@
       "news": [
         {
           "team": "Chelsea",
+          "title": "Chelsea latest: Penders signs contract extension",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+          "date": "2026-12-24T11:38:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Chelsea",
           "title": "Arsenal back in for Vinicius Jr - Friday's gossip",
           "source": "BBC Sport Football",
           "link": "https://www.bbc.co.uk/sport/football/articles/cr5yy34dxx78o?at_medium=RSS&at_campaign=rss",
@@ -9506,10 +9129,10 @@
         },
         {
           "team": "Chelsea",
-          "title": "Chelsea latest: Penders signs contract extension",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
-          "date": "2026-12-24T11:38:00.000Z",
+          "title": "Pedro Neto e Quenda admitem Ronaldo como ídolo: \"É a maior referência\"",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/selecao/cristiano-ronaldo/pedro-neto-e-quenda-admitem-ronaldo-como-idolo-e-a-maior-referencia",
+          "date": "2026-12-25T19:52:00.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -9521,17 +9144,6 @@
           "source": "ZeroZero (PT)",
           "link": "https://www.zerozero.pt/noticias/morgan-rogers-segue-as-pisadas-de-bellingham-com-distincao-civica/1294513",
           "date": "2026-12-24T09:45:37.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Chelsea",
-          "title": "Pedro Neto e Quenda admitem Ronaldo como ídolo: \"É a maior referência\"",
-          "source": "Maisfutebol (PT)",
-          "link": "https://maisfutebol.iol.pt/selecao/cristiano-ronaldo/pedro-neto-e-quenda-admitem-ronaldo-como-idolo-e-a-maior-referencia",
-          "date": "2026-12-25T19:52:00.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -9551,984 +9163,6 @@
         "statsNote": "A aguardar ClubElo / classificação",
         "odds": "REAL",
         "oddsNote": "The Odds API (25 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_5b77e0ab68cd14c04418de52484a4195",
-      "matchKey": "Futebol|2026-12-27|arezzo|vicenza",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T14:00:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Arezzo",
-      "away": "Vicenza",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "PMU (FR)": {
-          "home": 2.06,
-          "draw": 2.95,
-          "away": 2.88
-        },
-        "Unibet (NL)": {
-          "home": 2.23,
-          "draw": 3.25,
-          "away": 3.15
-        },
-        "LeoVegas (SE)": {
-          "home": 2.14,
-          "draw": 3.1,
-          "away": 3
-        },
-        "Unibet (SE)": {
-          "home": 2.23,
-          "draw": 3.25,
-          "away": 3.15
-        },
-        "Unibet (FR)": {
-          "home": 1.97,
-          "draw": 3,
-          "away": 3.15
-        },
-        "Betclic (FR)": {
-          "home": 2.03,
-          "draw": 2.9,
-          "away": 3.3
-        },
-        "Winamax (FR)": {
-          "home": 2.05,
-          "draw": 2.95,
-          "away": 3.05
-        },
-        "Winamax (DE)": {
-          "home": 2.15,
-          "draw": 3.1,
-          "away": 3.15
-        },
-        "Nordic Bet": {
-          "home": 2.18,
-          "draw": 3.05,
-          "away": 3.3
-        },
-        "Betsson": {
-          "home": 2.18,
-          "draw": 3.05,
-          "away": 3.3
-        },
-        "Codere (IT)": {
-          "home": 2.26,
-          "draw": 3.1,
-          "away": 3.4
-        },
-        "Pinnacle": {
-          "home": 2.27,
-          "draw": 3.09,
-          "away": 3.54
-        },
-        "1xBet": {
-          "home": 2.17,
-          "draw": 3.28,
-          "away": 3.29
-        },
-        "Marathon Bet": {
-          "home": 2.15,
-          "draw": 3.28,
-          "away": 3.28
-        },
-        "888sport": {
-          "home": 2.2,
-          "draw": 3,
-          "away": 3.2
-        },
-        "William Hill": {
-          "home": 2.2,
-          "draw": 3,
-          "away": 3.2
-        },
-        "BetOnline.ag": {
-          "home": 2.24,
-          "draw": 2.98,
-          "away": 3.4
-        },
-        "Tipico": {
-          "home": 2,
-          "draw": 3.1,
-          "away": 3.5
-        },
-        "Betfair": {
-          "home": 2.26,
-          "draw": 3.15,
-          "away": 3.6
-        },
-        "Coolbet": {
-          "home": 2.3,
-          "draw": 3.1,
-          "away": 3.3
-        },
-        "Matchbook": {
-          "home": 2.28,
-          "draw": 3.15,
-          "away": 3.6
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_da0fa9622f3aa2d6a16348bef7819c92",
-      "matchKey": "Futebol|2026-12-27|cremonese|ascoli",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T14:00:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Cremonese",
-      "away": "Ascoli",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Unibet (NL)": {
-          "home": 1.92,
-          "draw": 3.7,
-          "away": 3.6
-        },
-        "LeoVegas (SE)": {
-          "home": 1.83,
-          "draw": 3.5,
-          "away": 3.45
-        },
-        "Unibet (SE)": {
-          "home": 1.92,
-          "draw": 3.7,
-          "away": 3.6
-        },
-        "PMU (FR)": {
-          "home": 1.76,
-          "draw": 3.4,
-          "away": 3.3
-        },
-        "Unibet (FR)": {
-          "home": 1.86,
-          "draw": 3.3,
-          "away": 3.15
-        },
-        "Betclic (FR)": {
-          "home": 1.81,
-          "draw": 3.3,
-          "away": 3.27
-        },
-        "Winamax (DE)": {
-          "home": 1.98,
-          "draw": 3.45,
-          "away": 3.05
-        },
-        "Nordic Bet": {
-          "home": 2.05,
-          "draw": 3.4,
-          "away": 3.25
-        },
-        "Winamax (FR)": {
-          "home": 1.92,
-          "draw": 3.3,
-          "away": 2.95
-        },
-        "Betsson": {
-          "home": 2.05,
-          "draw": 3.4,
-          "away": 3.25
-        },
-        "Codere (IT)": {
-          "home": 2.11,
-          "draw": 3.45,
-          "away": 3.4
-        },
-        "Pinnacle": {
-          "home": 2.01,
-          "draw": 3.64,
-          "away": 3.63
-        },
-        "1xBet": {
-          "home": 2.03,
-          "draw": 3.58,
-          "away": 3.35
-        },
-        "Marathon Bet": {
-          "home": 2.01,
-          "draw": 3.58,
-          "away": 3.35
-        },
-        "888sport": {
-          "home": 2.05,
-          "draw": 3.3,
-          "away": 3.3
-        },
-        "William Hill": {
-          "home": 2.05,
-          "draw": 3.3,
-          "away": 3.3
-        },
-        "BetOnline.ag": {
-          "home": 2,
-          "draw": 3.45,
-          "away": 3.5
-        },
-        "Tipico": {
-          "home": 2,
-          "draw": 3.1,
-          "away": 3.5
-        },
-        "Betfair": {
-          "home": 2.04,
-          "draw": 3.6,
-          "away": 3.55
-        },
-        "Coolbet": {
-          "home": 2,
-          "draw": 3.6,
-          "away": 3.5
-        },
-        "Matchbook": {
-          "home": 2.08,
-          "draw": 3.6,
-          "away": 3.6
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_0d2f647dc5341d3308dfff76d331634f",
-      "matchKey": "Futebol|2026-12-27|virtus entella|benevento",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T14:00:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Virtus Entella",
-      "away": "Benevento",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Unibet (NL)": {
-          "home": 3.2,
-          "draw": 3.25,
-          "away": 2.2
-        },
-        "PMU (FR)": {
-          "home": 2.95,
-          "draw": 3,
-          "away": 2.02
-        },
-        "LeoVegas (SE)": {
-          "home": 3.05,
-          "draw": 3.1,
-          "away": 2.1
-        },
-        "Unibet (SE)": {
-          "home": 3.2,
-          "draw": 3.25,
-          "away": 2.2
-        },
-        "Unibet (FR)": {
-          "home": 3.1,
-          "draw": 3,
-          "away": 1.98
-        },
-        "Nordic Bet": {
-          "home": 3.4,
-          "draw": 3.1,
-          "away": 2.1
-        },
-        "Betclic (FR)": {
-          "home": 3.35,
-          "draw": 2.92,
-          "away": 2
-        },
-        "Betsson": {
-          "home": 3.4,
-          "draw": 3.1,
-          "away": 2.1
-        },
-        "Winamax (FR)": {
-          "home": 3.15,
-          "draw": 3,
-          "away": 2
-        },
-        "Winamax (DE)": {
-          "home": 3.25,
-          "draw": 3.15,
-          "away": 2.05
-        },
-        "Codere (IT)": {
-          "home": 3.55,
-          "draw": 3.15,
-          "away": 2.18
-        },
-        "1xBet": {
-          "home": 3.42,
-          "draw": 3.18,
-          "away": 2.16
-        },
-        "Pinnacle": {
-          "home": 3.56,
-          "draw": 3.11,
-          "away": 2.25
-        },
-        "Marathon Bet": {
-          "home": 3.42,
-          "draw": 3.18,
-          "away": 2.14
-        },
-        "888sport": {
-          "home": 3.4,
-          "draw": 2.9,
-          "away": 2.2
-        },
-        "William Hill": {
-          "home": 3.4,
-          "draw": 2.9,
-          "away": 2.2
-        },
-        "BetOnline.ag": {
-          "home": 3.45,
-          "draw": 3,
-          "away": 2.2
-        },
-        "Tipico": {
-          "home": 3.5,
-          "draw": 3.1,
-          "away": 2
-        },
-        "Betfair": {
-          "home": 3.65,
-          "draw": 3.2,
-          "away": 2.22
-        },
-        "Coolbet": {
-          "home": 3.4,
-          "draw": 3.2,
-          "away": 2.2
-        },
-        "Matchbook": {
-          "home": 3.65,
-          "draw": 3.2,
-          "away": 2.22
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_ed51126bb981ccdc5f5eb1ce0a811f95",
-      "matchKey": "Futebol|2026-12-27|sudtirol|carrarese",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T14:00:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Südtirol",
-      "away": "Carrarese",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Betclic (FR)": {
-          "home": 2.85,
-          "draw": 2.53,
-          "away": 2.53
-        },
-        "Unibet (FR)": {
-          "home": 2.7,
-          "draw": 2.85,
-          "away": 2.3
-        },
-        "Nordic Bet": {
-          "home": 2.75,
-          "draw": 2.92,
-          "away": 2.62
-        },
-        "Betsson": {
-          "home": 2.75,
-          "draw": 2.92,
-          "away": 2.62
-        },
-        "Unibet (SE)": {
-          "home": 2.63,
-          "draw": 3.05,
-          "away": 2.75
-        },
-        "LeoVegas (SE)": {
-          "home": 2.5,
-          "draw": 2.9,
-          "away": 2.6
-        },
-        "PMU (FR)": {
-          "home": 2.4,
-          "draw": 2.8,
-          "away": 2.5
-        },
-        "Unibet (NL)": {
-          "home": 2.63,
-          "draw": 3.05,
-          "away": 2.75
-        },
-        "Winamax (FR)": {
-          "home": 2.7,
-          "draw": 2.6,
-          "away": 2.5
-        },
-        "Winamax (DE)": {
-          "home": 2.8,
-          "draw": 2.7,
-          "away": 2.6
-        },
-        "Pinnacle": {
-          "home": 3.12,
-          "draw": 2.7,
-          "away": 2.82
-        },
-        "1xBet": {
-          "home": 2.8,
-          "draw": 2.93,
-          "away": 2.65
-        },
-        "Marathon Bet": {
-          "home": 2.8,
-          "draw": 2.93,
-          "away": 2.65
-        },
-        "888sport": {
-          "home": 2.75,
-          "draw": 3,
-          "away": 2.5
-        },
-        "William Hill": {
-          "home": 2.75,
-          "draw": 3,
-          "away": 2.5
-        },
-        "Tipico": {
-          "home": 2.95,
-          "draw": 2.55,
-          "away": 2.65
-        },
-        "Codere (IT)": {
-          "home": 2.85,
-          "draw": 2.95,
-          "away": 2.7
-        },
-        "Betfair": {
-          "home": 3.1,
-          "draw": 3,
-          "away": 2.74
-        },
-        "BetOnline.ag": {
-          "home": 3,
-          "draw": 2.66,
-          "away": 2.72
-        },
-        "Coolbet": {
-          "home": 2.85,
-          "draw": 2.95,
-          "away": 2.65
-        },
-        "Matchbook": {
-          "home": 3.1,
-          "draw": 3,
-          "away": 2.8
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_f33d44439415cb0af0e83757a222d3fe",
-      "matchKey": "Futebol|2026-12-27|catanzaro 1929|empoli",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T14:00:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "US Catanzaro 1929",
-      "away": "Empoli",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Unibet (NL)": {
-          "home": 1.83,
-          "draw": 3.7,
-          "away": 3.95
-        },
-        "LeoVegas (SE)": {
-          "home": 1.76,
-          "draw": 3.5,
-          "away": 3.75
-        },
-        "PMU (FR)": {
-          "home": 1.68,
-          "draw": 3.35,
-          "away": 3.6
-        },
-        "Unibet (SE)": {
-          "home": 1.83,
-          "draw": 3.7,
-          "away": 3.95
-        },
-        "Betclic (FR)": {
-          "home": 1.61,
-          "draw": 3.53,
-          "away": 3.9
-        },
-        "Unibet (FR)": {
-          "home": 1.65,
-          "draw": 3.4,
-          "away": 3.85
-        },
-        "Nordic Bet": {
-          "home": 1.8,
-          "draw": 3.45,
-          "away": 4
-        },
-        "Codere (IT)": {
-          "home": 1.82,
-          "draw": 3.7,
-          "away": 4.2
-        },
-        "Winamax (FR)": {
-          "home": 1.7,
-          "draw": 3.4,
-          "away": 3.55
-        },
-        "Betsson": {
-          "home": 1.8,
-          "draw": 3.45,
-          "away": 4
-        },
-        "Winamax (DE)": {
-          "home": 1.76,
-          "draw": 3.55,
-          "away": 3.75
-        },
-        "Pinnacle": {
-          "home": 1.8,
-          "draw": 3.85,
-          "away": 4.27
-        },
-        "1xBet": {
-          "home": 1.8,
-          "draw": 3.82,
-          "away": 3.96
-        },
-        "Marathon Bet": {
-          "home": 1.78,
-          "draw": 3.82,
-          "away": 3.98
-        },
-        "888sport": {
-          "home": 1.8,
-          "draw": 3.5,
-          "away": 4
-        },
-        "William Hill": {
-          "home": 1.8,
-          "draw": 3.5,
-          "away": 4
-        },
-        "Tipico": {
-          "home": 1.65,
-          "draw": 3.7,
-          "away": 4.3
-        },
-        "Betfair": {
-          "home": 1.83,
-          "draw": 3.9,
-          "away": 4.4
-        },
-        "Coolbet": {
-          "home": 1.78,
-          "draw": 3.85,
-          "away": 4.2
-        },
-        "BetOnline.ag": {
-          "home": 1.78,
-          "draw": 3.7,
-          "away": 4
-        },
-        "Matchbook": {
-          "home": 1.83,
-          "draw": 3.9,
-          "away": 4.4
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_ef2a18ca2b80e773c4191b515527af5e",
-      "matchKey": "Futebol|2026-12-27|mantova|padova",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T14:00:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Mantova",
-      "away": "Padova",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Unibet (NL)": {
-          "home": 1.56,
-          "draw": 4.1,
-          "away": 5.4
-        },
-        "LeoVegas (SE)": {
-          "home": 1.5,
-          "draw": 3.9,
-          "away": 5.1
-        },
-        "Unibet (SE)": {
-          "home": 1.56,
-          "draw": 4.1,
-          "away": 5.4
-        },
-        "Unibet (FR)": {
-          "home": 1.38,
-          "draw": 4.05,
-          "away": 5.3
-        },
-        "PMU (FR)": {
-          "home": 1.43,
-          "draw": 3.75,
-          "away": 4.9
-        },
-        "Betclic (FR)": {
-          "home": 1.39,
-          "draw": 4.4,
-          "away": 5.25
-        },
-        "Winamax (DE)": {
-          "home": 1.47,
-          "draw": 4.3,
-          "away": 5.1
-        },
-        "Nordic Bet": {
-          "home": 1.48,
-          "draw": 4.25,
-          "away": 5.7
-        },
-        "Winamax (FR)": {
-          "home": 1.44,
-          "draw": 4,
-          "away": 4.8
-        },
-        "Betsson": {
-          "home": 1.48,
-          "draw": 4.25,
-          "away": 5.7
-        },
-        "Codere (IT)": {
-          "home": 1.52,
-          "draw": 4.3,
-          "away": 6
-        },
-        "Pinnacle": {
-          "home": 1.53,
-          "draw": 4.34,
-          "away": 5.86
-        },
-        "1xBet": {
-          "home": 1.47,
-          "draw": 4.5,
-          "away": 5.97
-        },
-        "Marathon Bet": {
-          "home": 1.46,
-          "draw": 4.5,
-          "away": 5.95
-        },
-        "888sport": {
-          "home": 1.5,
-          "draw": 4,
-          "away": 5.5
-        },
-        "William Hill": {
-          "home": 1.5,
-          "draw": 4,
-          "away": 5.5
-        },
-        "Tipico": {
-          "home": 1.42,
-          "draw": 4.2,
-          "away": 6
-        },
-        "BetOnline.ag": {
-          "home": 1.5,
-          "draw": 4.1,
-          "away": 5.6
-        },
-        "Betfair": {
-          "home": 1.54,
-          "draw": 4.4,
-          "away": 6.4
-        },
-        "Coolbet": {
-          "home": 1.5,
-          "draw": 4.4,
-          "away": 6
-        },
-        "Matchbook": {
-          "home": 1.54,
-          "draw": 4.4,
-          "away": 6.4
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
         "roster": "TESTE",
         "h2h": "TESTE",
         "news": "REAL"
@@ -10682,6 +9316,17 @@
       },
       "news": [
         {
+          "team": "Estrela",
+          "title": "Doncic gasta milhares de dólares para presentear funcionários dos Lakers",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/incrivel/luka-doncic/doncic-gasta-milhares-de-dolares-para-presentear-funcionarios-dos-lakers",
+          "date": "2026-12-25T21:42:14.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
           "team": "Santa Clara",
           "title": "Djé Tavares e um «amigo para a vida»: a bonita história de natal que o Santa Clara partilhou",
           "source": "ZeroZero (PT)",
@@ -10713,17 +9358,6 @@
           "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
-        },
-        {
-          "team": "Estrela",
-          "title": "Doncic gasta milhares de dólares para presentear funcionários dos Lakers",
-          "source": "Maisfutebol (PT)",
-          "link": "https://maisfutebol.iol.pt/incrivel/luka-doncic/doncic-gasta-milhares-de-dolares-para-presentear-funcionarios-dos-lakers",
-          "date": "2026-12-25T21:42:14.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
         }
       ],
       "h2h": [],
@@ -10737,258 +9371,6 @@
         "fixture": "REAL",
         "stats": "REAL",
         "statsNote": "Registo época real (7-5-3 vs 3-6-6)",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (20 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_afc.champions_401912622",
-      "matchKey": "Futebol|2026-12-27|al nassr|al wasl",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Ásia (AFC)",
-      "league": "AFC Champions League Elite",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T16:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Al-Awwal Park",
-      "home": "Al Nassr",
-      "away": "Al Wasl",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "4-0-1",
-        "away": "3-0-2"
-      },
-      "stats": {
-        "xgHome": 2.11,
-        "xgaHome": 1.02,
-        "xgAway": 1.82,
-        "xgaAway": 1.29,
-        "playedHome": 5,
-        "playedAway": 5
-      },
-      "context": {
-        "formHome": "WWWWW",
-        "formAway": "WWWLL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [
-        {
-          "team": "Al Nassr",
-          "title": "Ronaldo scores 992nd goal as Al-Nassr win Super Cup",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cwdrrdlv1z56o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-23T19:20:34.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Al Nassr",
-          "title": "Al-Nassr prepara renovação de João Félix: «Se Deus quiser, será resolvido muito em breve»",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/al-nassr-prepara-renovacao-de-joao-felix-se-deus-quiser-sera-resolvido-muito-em-breve/1294494",
-          "date": "2026-12-24T09:15:02.000Z",
-          "eventType": "positivo",
-          "severity": 1,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        }
-      ],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (4-0-1 vs 3-0-2)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_72759da6fb4e8aabb71b26a68f4a6dfb",
-      "matchKey": "Futebol|2026-12-27|cesena|pisa",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T16:15:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Cesena FC",
-      "away": "Pisa",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Betclic (FR)": {
-          "home": 3.15,
-          "draw": 3.13,
-          "away": 1.98
-        },
-        "Unibet (NL)": {
-          "home": 3.2,
-          "draw": 3.35,
-          "away": 2.16
-        },
-        "Nordic Bet": {
-          "home": 3.2,
-          "draw": 3.3,
-          "away": 2.12
-        },
-        "PMU (FR)": {
-          "home": 2.95,
-          "draw": 3.1,
-          "away": 1.97
-        },
-        "Betsson": {
-          "home": 3.2,
-          "draw": 3.3,
-          "away": 2.12
-        },
-        "LeoVegas (SE)": {
-          "home": 3.05,
-          "draw": 3.2,
-          "away": 2.06
-        },
-        "Unibet (SE)": {
-          "home": 3.2,
-          "draw": 3.35,
-          "away": 2.16
-        },
-        "Unibet (FR)": {
-          "home": 3.1,
-          "draw": 3.2,
-          "away": 1.91
-        },
-        "1xBet": {
-          "home": 3.21,
-          "draw": 3.5,
-          "away": 2.12
-        },
-        "Winamax (DE)": {
-          "home": 3,
-          "draw": 3.35,
-          "away": 2.05
-        },
-        "Winamax (FR)": {
-          "home": 2.9,
-          "draw": 3.2,
-          "away": 1.98
-        },
-        "Pinnacle": {
-          "home": 3.4,
-          "draw": 3.4,
-          "away": 2.18
-        },
-        "888sport": {
-          "home": 3.2,
-          "draw": 3.3,
-          "away": 2.1
-        },
-        "William Hill": {
-          "home": 3.2,
-          "draw": 3.3,
-          "away": 2.1
-        },
-        "Tipico": {
-          "home": 3.3,
-          "draw": 2.95,
-          "away": 2.15
-        },
-        "Codere (IT)": {
-          "home": 3.3,
-          "draw": 3.35,
-          "away": 2.18
-        },
-        "Betfair": {
-          "home": 3.4,
-          "draw": 3.5,
-          "away": 2.18
-        },
-        "Coolbet": {
-          "home": 3.3,
-          "draw": 3.4,
-          "away": 2.12
-        },
-        "Matchbook": {
-          "home": 3.4,
-          "draw": 3.5,
-          "away": 2.18
-        },
-        "BetOnline.ag": {
-          "home": 3.3,
-          "draw": 3.25,
-          "away": 2.14
-        }
-      },
-      "news": [
-        {
-          "team": "Pisa",
-          "title": "Morgan Rogers segue as pisadas de Bellingham com distinção cívica",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/morgan-rogers-segue-as-pisadas-de-bellingham-com-distincao-civica/1294513",
-          "date": "2026-12-24T09:45:37.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        }
-      ],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
         "odds": "REAL",
         "oddsNote": "The Odds API (20 corretoras reais)",
         "roster": "TESTE",
@@ -11035,9 +9417,9 @@
       },
       "odds": {
         "Pinnacle": {
-          "home": 2.05,
+          "home": 2.06,
           "draw": 3.8,
-          "away": 3.56
+          "away": 3.53
         },
         "1xBet": {
           "home": 2.1,
@@ -11241,169 +9623,6 @@
         "statsNote": "A aguardar ClubElo / classificação",
         "odds": "REAL",
         "oddsNote": "The Odds API (25 corretoras reais)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "oddsapi_d82b64ce7620886067e5225b534eaf21",
-      "matchKey": "Futebol|2026-12-27|sampdoria|hellas verona",
-      "dataOrigin": "REAL_API",
-      "sourceName": "The Odds API",
-      "category": "Futebol",
-      "region": "Itália",
-      "league": "Serie B",
-      "oddsSportKey": "soccer_italy_serie_b",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2026-12-27T18:30:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Agendado",
-      "venue": "",
-      "home": "Sampdoria",
-      "away": "Hellas Verona",
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "Betsson": {
-          "home": 2.75,
-          "draw": 3.05,
-          "away": 2.45
-        },
-        "Nordic Bet": {
-          "home": 2.75,
-          "draw": 3.05,
-          "away": 2.45
-        },
-        "Winamax (DE)": {
-          "home": 2.8,
-          "draw": 2.85,
-          "away": 2.45
-        },
-        "Winamax (FR)": {
-          "home": 2.7,
-          "draw": 2.75,
-          "away": 2.35
-        },
-        "Unibet (FR)": {
-          "home": 2.65,
-          "draw": 2.95,
-          "away": 2.25
-        },
-        "Betclic (FR)": {
-          "home": 2.8,
-          "draw": 2.78,
-          "away": 2.37
-        },
-        "1xBet": {
-          "home": 2.85,
-          "draw": 3.12,
-          "away": 2.48
-        },
-        "Pinnacle": {
-          "home": 3.01,
-          "draw": 3.01,
-          "away": 2.62
-        },
-        "Marathon Bet": {
-          "home": 2.85,
-          "draw": 3.12,
-          "away": 2.48
-        },
-        "Betfair": {
-          "home": 2.98,
-          "draw": 3.05,
-          "away": 2.66
-        },
-        "888sport": {
-          "home": 2.88,
-          "draw": 2.9,
-          "away": 2.5
-        },
-        "William Hill": {
-          "home": 2.88,
-          "draw": 2.9,
-          "away": 2.5
-        },
-        "LeoVegas (SE)": {
-          "home": 2.75,
-          "draw": 3.05,
-          "away": 2.33
-        },
-        "Unibet (NL)": {
-          "home": 2.88,
-          "draw": 3.2,
-          "away": 2.43
-        },
-        "Unibet (SE)": {
-          "home": 2.88,
-          "draw": 3.2,
-          "away": 2.43
-        },
-        "PMU (FR)": {
-          "home": 2.63,
-          "draw": 2.9,
-          "away": 2.25
-        },
-        "Tipico": {
-          "home": 2.9,
-          "draw": 2.65,
-          "away": 2.6
-        },
-        "Codere (IT)": {
-          "home": 2.85,
-          "draw": 3.1,
-          "away": 2.55
-        },
-        "Coolbet": {
-          "home": 2.95,
-          "draw": 3.1,
-          "away": 2.5
-        },
-        "BetOnline.ag": {
-          "home": 2.9,
-          "draw": 2.9,
-          "away": 2.56
-        },
-        "Matchbook": {
-          "home": 2.98,
-          "draw": 3.1,
-          "away": 2.66
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "A aguardar ClubElo / classificação",
-        "odds": "REAL",
-        "oddsNote": "The Odds API (21 corretoras reais)",
         "roster": "TESTE",
         "h2h": "TESTE",
         "news": "REAL"
@@ -11950,7 +10169,7 @@
         "Betfair": {
           "home": 2.1,
           "draw": 3.2,
-          "away": 3.75
+          "away": 3.8
         },
         "BetOnline.ag": {
           "home": 2.06,
@@ -12130,22 +10349,11 @@
       },
       "news": [
         {
-          "team": "FC Porto",
-          "title": "Walter, ex-FC Porto, chega ao 28º clube da carreira",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/walter-ex-fc-porto-chega-ao-28-clube-da-carreira/1294961",
-          "date": "2026-12-25T17:26:33.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "FC Porto",
-          "title": "O que andam a fazer os emprestados de FC Porto, Benfica e Sporting?",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/o-que-andam-a-fazer-os-emprestados-de-fc-porto-benfica-e-sporting/1294932",
-          "date": "2026-12-25T16:00:02.000Z",
+          "team": "Nacional",
+          "title": "Pedro Neto e Quenda admitem Ronaldo como ídolo: \"É a maior referência\"",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/selecao/cristiano-ronaldo/pedro-neto-e-quenda-admitem-ronaldo-como-idolo-e-a-maior-referencia",
+          "date": "2026-12-25T19:52:00.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -12153,21 +10361,43 @@
         },
         {
           "team": "Nacional",
-          "title": "Laporte submetido a tratamento no joelho direito",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/laporte-submetido-a-tratamento-no-joelho-direito/1294650",
-          "date": "2026-12-24T14:06:43.000Z",
-          "eventType": "lesao",
-          "severity": 4,
+          "title": "VÍDEO: Abel Ferreira troca o futebol pelas quatro rodas de um kart",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/abel-ferreira/kartcross/video-abel-ferreira-troca-o-futebol-pelas-quatro-rodas-de-um-kart",
+          "date": "2026-12-25T19:47:50.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Nacional",
+          "title": "Raphinha e o recorde de golos de Messi: \"Se continuar assim, não é uma loucura\"",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/espanha/barcelona/raphinha-e-o-recorde-de-golos-de-messi-se-continuar-assim-nao-e-uma-loucura",
+          "date": "2026-12-25T19:09:11.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Nacional",
+          "title": "Onze internacional do ano: domínio espanhol, magia francesa e poder goleador",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/internacional/futebol/onze-internacional-do-ano-dominio-espanhol-magia-francesa-e-poder-goleador",
+          "date": "2026-12-25T18:00:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
         },
         {
           "team": "FC Porto",
-          "title": "O que andam a fazer os emprestados do FC Porto?",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/o-que-andam-a-fazer-os-emprestados-do-fc-porto/1287111",
-          "date": "2026-12-24T14:00:02.000Z",
+          "title": "VÍDEO: FC Porto mostra evolução do novo Centro de Alto Rendimento",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/fc-porto/olival/video-fc-porto-mostra-evolucao-do-novo-centro-de-alto-rendimento",
+          "date": "2026-12-25T17:34:52.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -12175,10 +10405,10 @@
         },
         {
           "team": "Nacional",
-          "title": "Leão rumou à Turquia, mas ainda pensa no Médio Oriente: «Estão a contratar bons jogadores»",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/leao-rumou-a-turquia-mas-ainda-pensa-no-medio-oriente-estao-a-contratar-bons-jogadores/1294599",
-          "date": "2026-12-24T12:43:08.000Z",
+          "title": "FOTOS: o Natal dos craques de futebol",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/natal/consoada/fotos-o-natal-dos-craques-de-futebol",
+          "date": "2026-12-25T16:58:02.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -12186,10 +10416,10 @@
         },
         {
           "team": "FC Porto",
-          "title": "Anna Csiki aponta a mais conquistas no Benfica: «Quero colecionar troféus»",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/anna-csiki-aponta-a-mais-conquistas-no-benfica-quero-colecionar-trofeus/1294577",
-          "date": "2026-12-24T11:27:24.000Z",
+          "title": "OFICIAL: ex-FC Porto assina pelo 28.º clube na carreira",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/oficial/walter/oficial-ex-fc-porto-assina-pelo-28-clube-na-carreira",
+          "date": "2026-12-25T16:07:17.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -12197,21 +10427,10 @@
         },
         {
           "team": "Nacional",
-          "title": "Al-Nassr prepara renovação de João Félix: «Se Deus quiser, será resolvido muito em breve»",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/al-nassr-prepara-renovacao-de-joao-felix-se-deus-quiser-sera-resolvido-muito-em-breve/1294494",
-          "date": "2026-12-24T09:15:02.000Z",
-          "eventType": "positivo",
-          "severity": 1,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Nacional",
-          "title": "António Silva: «Sinto falta da exigência que havia no Benfica»",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/antonio-silva-sinto-falta-da-exigencia-que-havia-no-benfica/1294485",
-          "date": "2026-12-24T09:00:03.000Z",
+          "title": "Futsal: Diogo Santos nomeado para melhor jogador do mundo em 2026",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/futsal/sporting/futsal-diogo-santos-nomeado-para-melhor-jogador-do-mundo-em-2026",
+          "date": "2026-12-25T15:18:17.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -16343,17 +14562,6 @@
       "news": [
         {
           "team": "Sporting Lisbon",
-          "title": "Liverpool favour Fajardo as new technical director",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cmwyyxrj9g3wo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-24T12:01:03.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Sporting Lisbon",
           "title": "Who was 2026's biggest sporting superstar?",
           "source": "Sky Sports Football",
           "link": "https://www.skysports.com/football/story-telling/12040/13625408/luke-littler-rory-mcilroy-alexia-putellas-harry-kane-the-sporting-superstars-of-2026",
@@ -16371,6 +14579,39 @@
           "date": "2026-12-25T08:00:00.000Z",
           "eventType": "duvida",
           "severity": 3,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Sporting Lisbon",
+          "title": "Liverpool favour Fajardo as new technical director",
+          "source": "BBC Sport Football",
+          "link": "https://www.bbc.co.uk/sport/football/articles/cmwyyxrj9g3wo?at_medium=RSS&at_campaign=rss",
+          "date": "2026-12-24T12:01:03.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Benfica",
+          "title": "VÍDEO: Akturkoglu visita crianças palestinianas no Egito",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/internacional/kerem-akturkoglu/video-akturkoglu-visita-criancas-palestinianas-no-egito",
+          "date": "2026-12-25T18:36:02.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
+          "team": "Sporting Lisbon",
+          "title": "Paulinho puxa dos galões e dedica música natalícia aos sportinguistas",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/sporting/natal/paulinho-puxa-dos-galoes-e-dedica-musica-natalicia-aos-sportinguistas",
+          "date": "2026-12-25T15:35:10.000Z",
+          "eventType": "geral",
+          "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
         },
@@ -16402,28 +14643,6 @@
           "source": "ZeroZero (PT)",
           "link": "https://www.zerozero.pt/noticias/o-que-andam-a-fazer-os-emprestados-do-sporting/1274671",
           "date": "2026-12-24T19:00:03.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Sporting Lisbon",
-          "title": "Sabia que é mais provável o Santa Clara ficar em 3.º do que o Sporting ser campeão?",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/sabia-que-e-mais-provavel-o-santa-clara-ficar-em-3-do-que-o-sporting-ser-campeao/1294582",
-          "date": "2026-12-24T16:00:07.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Benfica",
-          "title": "Anna Csiki aponta a mais conquistas no Benfica: «Quero colecionar troféus»",
-          "source": "ZeroZero (PT)",
-          "link": "https://www.zerozero.pt/noticias/anna-csiki-aponta-a-mais-conquistas-no-benfica-quero-colecionar-trofeus/1294577",
-          "date": "2026-12-24T11:27:24.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -17552,7 +15771,7 @@
         "Betfair": {
           "home": 2.64,
           "draw": 3.5,
-          "away": 2.34
+          "away": 2.66
         },
         "Coolbet": {
           "home": 2.6,
@@ -17725,6 +15944,17 @@
       },
       "news": [
         {
+          "team": "Aston Villa",
+          "title": "Aston Villa latest: Buendia pens new Villa deal",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+          "date": "2026-12-25T10:03:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
           "team": "Liverpool",
           "title": "Liverpool favour Fajardo as new technical director",
           "source": "BBC Sport Football",
@@ -17765,17 +15995,6 @@
           "date": "2026-12-21T23:11:28.000Z",
           "eventType": "lesao",
           "severity": 4,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Aston Villa",
-          "title": "Aston Villa latest: Buendia pens new Villa deal",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
-          "date": "2026-12-25T10:03:00.000Z",
-          "eventType": "geral",
-          "severity": 2,
           "isReal": true,
           "origin": "REAL_RSS"
         },
@@ -17966,6 +16185,17 @@
       },
       "news": [
         {
+          "team": "Chelsea",
+          "title": "Chelsea latest: Penders signs contract extension",
+          "source": "Sky Sports Football",
+          "link": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+          "date": "2026-12-24T11:38:00.000Z",
+          "eventType": "geral",
+          "severity": 2,
+          "isReal": true,
+          "origin": "REAL_RSS"
+        },
+        {
           "team": "Ipswich Town",
           "title": "Barry to remain with England as Ipswich move off",
           "source": "BBC Sport Football",
@@ -18022,10 +16252,10 @@
         },
         {
           "team": "Chelsea",
-          "title": "Chelsea latest: Penders signs contract extension",
-          "source": "Sky Sports Football",
-          "link": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
-          "date": "2026-12-24T11:38:00.000Z",
+          "title": "Pedro Neto e Quenda admitem Ronaldo como ídolo: \"É a maior referência\"",
+          "source": "Maisfutebol (PT)",
+          "link": "https://maisfutebol.iol.pt/selecao/cristiano-ronaldo/pedro-neto-e-quenda-admitem-ronaldo-como-idolo-e-a-maior-referencia",
+          "date": "2026-12-25T19:52:00.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -18037,17 +16267,6 @@
           "source": "ZeroZero (PT)",
           "link": "https://www.zerozero.pt/noticias/morgan-rogers-segue-as-pisadas-de-bellingham-com-distincao-civica/1294513",
           "date": "2026-12-24T09:45:37.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Chelsea",
-          "title": "Pedro Neto e Quenda admitem Ronaldo como ídolo: \"É a maior referência\"",
-          "source": "Maisfutebol (PT)",
-          "link": "https://maisfutebol.iol.pt/selecao/cristiano-ronaldo/pedro-neto-e-quenda-admitem-ronaldo-como-idolo-e-a-maior-referencia",
-          "date": "2026-12-25T19:52:00.000Z",
           "eventType": "geral",
           "severity": 2,
           "isReal": true,
@@ -20199,485 +18418,6 @@
       }
     },
     {
-      "id": "espn_soccer_fra.2_401876663",
-      "matchKey": "Futebol|2027-01-02|clermont foot|pau",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "França",
-      "league": "Ligue 2",
-      "oddsSportKey": "soccer_france_ligue_two",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-01-02T18:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Stade Gabriel-Montpied",
-      "home": "Clermont Foot",
-      "away": "Pau",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "1-9-5",
-        "away": "6-3-6"
-      },
-      "stats": {
-        "xgHome": 1.05,
-        "xgaHome": 1.2,
-        "xgAway": 1.53,
-        "xgaAway": 1.29,
-        "playedHome": 15,
-        "playedAway": 15
-      },
-      "context": {
-        "formHome": "DDLWL",
-        "formAway": "DLLLW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 3.05,
-          "draw": 3.15,
-          "away": 2.3
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (1-9-5 vs 6-3-6)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_fra.2_401876662",
-      "matchKey": "Futebol|2027-01-02|dijon fco|fc nantes",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "França",
-      "league": "Ligue 2",
-      "oddsSportKey": "soccer_france_ligue_two",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-01-02T18:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Stade Gaston-Gérard",
-      "home": "Dijon FCO",
-      "away": "Nantes",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "6-4-5",
-        "away": "4-5-6"
-      },
-      "stats": {
-        "xgHome": 1.53,
-        "xgaHome": 1.2,
-        "xgAway": 1.34,
-        "xgaAway": 1.29,
-        "playedHome": 15,
-        "playedAway": 15
-      },
-      "context": {
-        "formHome": "WDLLW",
-        "formAway": "LDDWW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 2.7,
-          "draw": 3.4,
-          "away": 2.4
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (6-4-5 vs 4-5-6)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_fra.2_401876661",
-      "matchKey": "Futebol|2027-01-02|dunkerque|boulogne",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "França",
-      "league": "Ligue 2",
-      "oddsSportKey": "soccer_france_ligue_two",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-01-02T18:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Stade Marcel-Tribut",
-      "home": "Dunkerque",
-      "away": "Boulogne",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "7-3-5",
-        "away": "4-7-4"
-      },
-      "stats": {
-        "xgHome": 1.63,
-        "xgaHome": 1.2,
-        "xgAway": 1.34,
-        "xgaAway": 1.11,
-        "playedHome": 15,
-        "playedAway": 15
-      },
-      "context": {
-        "formHome": "DWWLW",
-        "formAway": "DWLLW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 2.35,
-          "draw": 3.35,
-          "away": 2.8
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (7-3-5 vs 4-7-4)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_fra.2_401876660",
-      "matchKey": "Futebol|2027-01-02|grenoble|sochaux",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "França",
-      "league": "Ligue 2",
-      "oddsSportKey": "soccer_france_ligue_two",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-01-02T18:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Stade des Alpes",
-      "home": "Grenoble",
-      "away": "Sochaux",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "3-2-10",
-        "away": "2-7-6"
-      },
-      "stats": {
-        "xgHome": 1.24,
-        "xgaHome": 1.65,
-        "xgAway": 1.14,
-        "xgaAway": 1.29,
-        "playedHome": 15,
-        "playedAway": 15
-      },
-      "context": {
-        "formHome": "DLLLW",
-        "formAway": "WDDWL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 2.45,
-          "draw": 3.05,
-          "away": 2.9
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (3-2-10 vs 2-7-6)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_fra.2_401876658",
-      "matchKey": "Futebol|2027-01-02|montpellier|guingamp",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "França",
-      "league": "Ligue 2",
-      "oddsSportKey": "soccer_france_ligue_two",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-01-02T18:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Stade de la Mosson",
-      "home": "Montpellier",
-      "away": "Guingamp",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "7-5-3",
-        "away": "5-2-8"
-      },
-      "stats": {
-        "xgHome": 1.63,
-        "xgaHome": 1.02,
-        "xgAway": 1.43,
-        "xgaAway": 1.47,
-        "playedHome": 15,
-        "playedAway": 15
-      },
-      "context": {
-        "formHome": "DDDWL",
-        "formAway": "LWLLL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 1.95,
-          "draw": 3.5,
-          "away": 3.6
-        }
-      },
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (7-5-3 vs 5-2-8)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_fra.2_401876656",
-      "matchKey": "Futebol|2027-01-02|rodez aveyron|red star 93",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "França",
-      "league": "Ligue 2",
-      "oddsSportKey": "soccer_france_ligue_two",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-01-02T18:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Stade Paul-Lignon",
-      "home": "Rodez Aveyron",
-      "away": "Red Star FC 93",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "5-1-9",
-        "away": "7-2-6"
-      },
-      "stats": {
-        "xgHome": 1.43,
-        "xgaHome": 1.56,
-        "xgAway": 1.63,
-        "xgaAway": 1.29,
-        "playedHome": 15,
-        "playedAway": 15
-      },
-      "context": {
-        "formHome": "DLWLL",
-        "formAway": "DWLWW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {
-        "DraftKings": {
-          "home": 2.5,
-          "draw": 3.55,
-          "away": 2.5
-        }
-      },
-      "news": [
-        {
-          "team": "Red Star FC 93",
-          "title": "West Brom 'great escape' hero Hoult dies aged 54",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/articles/cwm22zzy3yj8o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-23T21:14:42.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "Man Utd players need to acknowledge relegation battle - Rooney",
-          "source": "BBC Sport Football",
-          "link": "https://www.bbc.co.uk/sport/football/videos/cm4ggdll5g5do?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-20T23:17:20.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "Former NBA star Malik Beasley pleads guilty in sports betting case",
-          "source": "BBC Sport Basketball",
-          "link": "https://www.bbc.co.uk/news/articles/cr62p6v783nno?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-09T20:57:24.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "‘Showing off for Selena Gomez’ - Wembanyama hits 50 points in Spurs win",
-          "source": "BBC Sport Basketball",
-          "link": "https://www.bbc.co.uk/sport/basketball/articles/c6x20yeqg18vo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-22T07:42:24.000Z",
-          "eventType": "castigo",
-          "severity": 4,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "The season has just started - so how does the NBA work?",
-          "source": "BBC Sport Basketball",
-          "link": "https://www.bbc.co.uk/sport/basketball/articles/c051mpq4n6mo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-10-20T10:42:48.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "'Like Hogwarts' - why rising female tennis stars are off to US colleges",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/articles/cq2e8x9mlyrro?at_medium=RSS&at_campaign=rss",
-          "date": "2026-12-02T07:25:46.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "'Best in world' Alcaraz stars for Spain as GB miss out on Davis Cup final",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/articles/cr0jxq709ngxo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-28T14:43:43.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Red Star FC 93",
-          "title": "Norrie holds nerve to beat Struff in Davis Cup quarter-final",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/videos/cmly7j2lzelyo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-26T11:54:18.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        }
-      ],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "REAL",
-        "statsNote": "Registo época real (5-1-9 vs 7-2-6)",
-        "odds": "REAL",
-        "oddsNote": "Odds reais (ESPN)",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
       "id": "espn_soccer_fra.1_401876363",
       "matchKey": "Futebol|2027-01-02|as monaco|ogc nice",
       "dataOrigin": "REAL_API",
@@ -21278,65 +19018,6 @@
       }
     },
     {
-      "id": "espn_soccer_mex.2_401944789",
-      "matchKey": "Soccer|2027-01-15|alebrijes de oaxaca|venados",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Soccer",
-      "region": "México",
-      "league": "Liga de Expansión MX",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 3,
-      "date": "2027-01-15T01:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "Estadio Tecnólogico de Oaxaca",
-      "home": "Alebrijes de Oaxaca",
-      "away": "Venados FC",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DWWWL",
-        "formAway": "LLDWD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
       "id": "espn_soccer_esp.super_cup_401892163",
       "matchKey": "Futebol|2027-02-02|fc barcelona|atletico madrid",
       "dataOrigin": "REAL_API",
@@ -21400,948 +19081,6 @@
           "origin": "REAL_RSS"
         }
       ],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938885",
-      "matchKey": "Futebol|2027-03-26|azerbaijan|san marino",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T17:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Azerbaijan",
-      "away": "San Marino",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DWWDD",
-        "formAway": "LLLLL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938894",
-      "matchKey": "Futebol|2027-03-26|turkiye|slovakia",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T17:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Türkiye",
-      "away": "Slovakia",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DLLLL",
-        "formAway": "DDWDW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938890",
-      "matchKey": "Futebol|2027-03-26|albania|finland",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Albania",
-      "away": "Finland",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "WWWLW",
-        "formAway": "WLLWD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401939018",
-      "matchKey": "Futebol|2027-03-26|andorra|italy",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Andorra",
-      "away": "Italy",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DWLLD",
-        "formAway": "LWWDW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [
-        {
-          "team": "Italy",
-          "title": "'For my nation and my friends' - Musetti leads Italy to fourth straight Davis Cup",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-29T23:53:23.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Italy",
-          "title": "Italy beat Spain in doubles decider to lift Davis Cup",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/videos/cxyvd83gr2lpo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-29T23:31:33.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Italy",
-          "title": "'Too good' - Alcaraz beats Cobolli to set up Davis Cup doubles decider",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/videos/cq62p5dn6y22o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-29T19:58:46.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        },
-        {
-          "team": "Italy",
-          "title": "Brilliant Musetti beats Jodar in incredible Davis Cup encounter",
-          "source": "BBC Sport Tennis",
-          "link": "https://www.bbc.co.uk/sport/tennis/videos/c6kgrk2jv9z4o?at_medium=RSS&at_campaign=rss",
-          "date": "2026-11-29T18:01:57.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        }
-      ],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401939010",
-      "matchKey": "Futebol|2027-03-26|greece|kazakhstan",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Greece",
-      "away": "Kazakhstan",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "WLDDW",
-        "formAway": "DLDLL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938901",
-      "matchKey": "Futebol|2027-03-26|kosovo|austria",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Kosovo",
-      "away": "Austria",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "LDDDL",
-        "formAway": "DWDDW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401939011",
-      "matchKey": "Futebol|2027-03-26|liechtenstein|ukraine",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Liechtenstein",
-      "away": "Ukraine",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "LLLDL",
-        "formAway": "WLLLD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401939009",
-      "matchKey": "Futebol|2027-03-26|luxembourg|lithuania",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Luxembourg",
-      "away": "Lithuania",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "LLLLL",
-        "formAway": "WDLWD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938889",
-      "matchKey": "Futebol|2027-03-26|malta|scotland",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Malta",
-      "away": "Scotland",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DDWDW",
-        "formAway": "LWLWL",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [
-        {
-          "team": "Scotland",
-          "title": "The Briton who remains in demand in NBA at 74",
-          "source": "BBC Sport Basketball",
-          "link": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
-          "date": "2026-04-14T06:15:15.000Z",
-          "eventType": "geral",
-          "severity": 2,
-          "isReal": true,
-          "origin": "REAL_RSS"
-        }
-      ],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938897",
-      "matchKey": "Futebol|2027-03-26|moldova|gibraltar",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Moldova",
-      "away": "Gibraltar",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "LWLWD",
-        "formAway": "DLWDD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401938896",
-      "matchKey": "Futebol|2027-03-26|northern ireland|montenegro",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Northern Ireland",
-      "away": "Montenegro",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "DWDWD",
-        "formAway": "WWDWW",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_soccer_uefa.euroq_401939023",
-      "matchKey": "Futebol|2027-03-26|switzerland|latvia",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Futebol",
-      "region": "Europa (UEFA)",
-      "league": "Qualificação UEFA Euro",
-      "oddsSportKey": null,
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-03-26T19:45Z",
-      "status": "SCHEDULED",
-      "statusDetail": "Scheduled",
-      "venue": "",
-      "home": "Switzerland",
-      "away": "Latvia",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": "0-0-0",
-        "away": "0-0-0"
-      },
-      "stats": {
-        "xgHome": 1.4,
-        "xgaHome": 1.25,
-        "xgAway": 1.25,
-        "xgaAway": 1.35,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "WDWWW",
-        "formAway": "DLLLD",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_basketball_wnba_401942633",
-      "matchKey": "Basquetebol|2027-05-07|toronto tempo|washington mystics",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Basquetebol",
-      "region": "EUA",
-      "league": "WNBA",
-      "oddsSportKey": "basketball_wnba",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-05-07T23:30Z",
-      "status": "SCHEDULED",
-      "statusDetail": "5/7 - 7:30 PM EDT",
-      "venue": "Coca-Cola Coliseum",
-      "home": "Toronto Tempo",
-      "away": "Washington Mystics",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "eloHome": 1560,
-        "eloAway": 1550,
-        "surfaceBonusHome": 0,
-        "surfaceBonusAway": 0,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_basketball_wnba_401942634",
-      "matchKey": "Basquetebol|2027-05-07|houston comets|new york liberty",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Basquetebol",
-      "region": "EUA",
-      "league": "WNBA",
-      "oddsSportKey": "basketball_wnba",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-05-07T23:30Z",
-      "status": "SCHEDULED",
-      "statusDetail": "5/7 - 7:30 PM EDT",
-      "venue": "Toyota Center (Houston)",
-      "home": "Houston Comets",
-      "away": "New York Liberty",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "eloHome": 1560,
-        "eloAway": 1550,
-        "surfaceBonusHome": 0,
-        "surfaceBonusAway": 0,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
-      "h2h": [],
-      "rosters": {
-        "home": [],
-        "away": []
-      },
-      "resilienceHome": 3,
-      "resilienceAway": 3,
-      "provenance": {
-        "fixture": "REAL",
-        "stats": "TESTE",
-        "statsNote": "Base estimada (TESTE — a enriquecer)",
-        "odds": "TESTE",
-        "oddsNote": "Sem odds reais — adiciona ODDS_API_KEY ou insere manualmente",
-        "roster": "TESTE",
-        "h2h": "TESTE",
-        "news": "REAL"
-      }
-    },
-    {
-      "id": "espn_basketball_wnba_401942635",
-      "matchKey": "Basquetebol|2027-05-08|portland fire|phoenix mercury",
-      "dataOrigin": "REAL_API",
-      "sourceName": "ESPN API",
-      "category": "Basquetebol",
-      "region": "EUA",
-      "league": "WNBA",
-      "oddsSportKey": "basketball_wnba",
-      "fdCode": null,
-      "priority": 2,
-      "date": "2027-05-08T02:00Z",
-      "status": "SCHEDULED",
-      "statusDetail": "5/7 - 10:00 PM EDT",
-      "venue": "Moda Center",
-      "home": "Portland Fire",
-      "away": "Phoenix Mercury",
-      "surface": null,
-      "format": null,
-      "records": {
-        "home": null,
-        "away": null
-      },
-      "stats": {
-        "eloHome": 1560,
-        "eloAway": 1550,
-        "surfaceBonusHome": 0,
-        "surfaceBonusAway": 0,
-        "playedHome": 0,
-        "playedAway": 0
-      },
-      "context": {
-        "formHome": "",
-        "formAway": "",
-        "absencesHome": 0,
-        "absencesAway": 0,
-        "restDaysHome": 4,
-        "restDaysAway": 4
-      },
-      "odds": {},
-      "news": [],
       "h2h": [],
       "rosters": {
         "home": [],
