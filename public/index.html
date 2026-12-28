@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>ApexStats v5.3 — Motor Estatístico com APIs Reais</title>
+<title>ApexStats v5.4 — Motor Estatístico com APIs Reais</title>
 <meta name="theme-color" content="#0b0f17" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -430,7 +430,7 @@
   }
 
 
-  /* Aba Histórico & Backtest (v5.3) */
+  /* Aba Histórico & Backtest (v5.4) */
   .bt-panel {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
@@ -454,7 +454,7 @@
   }
 
 
-  /* Sub-abas dentro do Modo Desafio + Modo "Dos 10€ aos 1000€" (v5.3) */
+  /* Sub-abas dentro do Modo Desafio + Modo "Dos 10€ aos 1000€" (v5.4) */
   .subtabs-bar {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
     padding: 6px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
@@ -515,7 +515,7 @@
 
 
   /* =====================================================================
-     Otimização Mobile-First & Responsividade (v5.3 — iPhone & Android)
+     Otimização Mobile-First & Responsividade (v5.4 — iPhone & Android)
      ===================================================================== */
   body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
   .mobile-bottom-nav { display: none; }
@@ -689,7 +689,7 @@
   }
 
 
-  /* Bot 0 Semáforo, Modo Precisão & Mercados Seguros (v5.3) */
+  /* Bot 0 Semáforo, Modo Precisão & Mercados Seguros (v5.4) */
   .badge-go { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.6); }
   .badge-caution { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.5); }
   .badge-avoid { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
@@ -734,7 +734,7 @@
     <div class="brand">
       <div class="logo">AS</div>
       <div>
-        <h1>ApexStats v5.3</h1>
+        <h1>ApexStats v5.4</h1>
         <small>Motor 3 Bots · APIs Reais + Separação Estrita REAL vs TESTE/DEMO</small>
       </div>
     </div>
@@ -1970,6 +1970,7 @@ function updateHeaderAndSummary() {
   box.innerHTML = `
     <div>• Modo Atual: <strong>${state.nodeConnected ? '🟢 Servidor Node.js Local' : (state.cloudMode ? '☁ Modo Nuvem (GitHub JSON)' : '🟡 Offline / DEMO')}</strong></div>
     <div>• 1. ESPN (118 ligas + Smart Skip): <strong>${(state.nodeConnected || state.cloudMode) ? '🟢 Ativa (grátis/sem chave)' : '⚪ Offline'}</strong></div>
+    <div>• 1b. ESPN Standings Futebol (19 ligas): <strong>${state.apiStatus.espnFootballStandings ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 2. ClubElo (Elo Futebol Europa): <strong>${state.apiStatus.clubElo ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 3. OpenLigaDB (Alemanha BL1/BL2): <strong>${state.apiStatus.openLigaDb ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
     <div>• 4. Open Tennis ATP/WTA (Elo Piso): <strong>${state.apiStatus.openTennis ? '🟢 Ativa (grátis/sem chave)' : '⚪ Pendente'}</strong></div>
@@ -2461,7 +2462,7 @@ window.copyChallengeSlip = function() {
   const sol = generateChallengeSolution(list, state.challenge);
   if (!sol.ok) return;
   const lines = [
-    `ApexStats v5.3 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
+    `ApexStats v5.4 — Desafio (${state.challenge.mode === 'multi' ? `${sol.groups.length} Grupos de ${state.challenge.groupSize} equipas` : `${sol.groups.length} Individuais`})`,
     `Investimento Total: ${sol.totalStake.toFixed(2)} € · Lucro c/ 1 acerto: ${sol.minNetProfit >= 0 ? '+' : ''}${sol.minNetProfit.toFixed(2)} € a ${sol.maxNetProfit >= 0 ? '+' : ''}${sol.maxNetProfit.toFixed(2)} €`,
     ''
   ];
@@ -3161,7 +3162,7 @@ window.copyRoad1000WeeklySlip = function() {
   const stake = Number(document.getElementById('inpRoadStake')?.value) || plan.recommendedStake;
   const odd = Number(document.getElementById('inpRoadOdd')?.value) || s.combinedOdd;
   const lines = [
-    `ApexStats v5.3 — Desafio Dos ${state.road1000.startBankroll}€ aos ${state.road1000.targetBankroll}€ (${getISOWeekKey()})`,
+    `ApexStats v5.4 — Desafio Dos ${state.road1000.startBankroll}€ aos ${state.road1000.targetBankroll}€ (${getISOWeekKey()})`,
     `Banca Atual: ${state.road1000.currentBankroll.toFixed(2)} € · ${s.systemLabel}`,
     `Stake Sugerida: ${stake.toFixed(2)} € @ ${odd} → Retorno: ${(stake * odd).toFixed(2)} € (Prob. ${s.estProbPct}%)`,
     ''
@@ -3719,7 +3720,7 @@ function renderChallengeView(list) {
 
 
 // =========================================================================
-// Backtesting & Histórico Real (v5.3 — Local Node + Modo Nuvem GitHub Pages)
+// Backtesting & Histórico Real (v5.4 — Local Node + Modo Nuvem GitHub Pages)
 // =========================================================================
 async function fetchBacktestData() {
   try {

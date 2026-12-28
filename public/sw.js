@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apexstats-v5-3';
+const CACHE_NAME = 'apexstats-v5-4';
 const STATIC_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
