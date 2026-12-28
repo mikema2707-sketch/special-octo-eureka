@@ -1,5 +1,5 @@
 /**
- * collector.js (v5.4)
+ * collector.js (v5.4.1)
  * Correções críticas para GitHub Actions + 9 APIs gratuitas:
  * - Headers realistas de browser + concorrência controlada (5) + timeout 12s (evita bloqueio Akamai/403/429)
  * - ESPN com fallback automático para endpoint sem ?dates= caso o intervalo longo/viragem de ano dê erro 400
@@ -20,8 +20,20 @@ const {
   teamsMatch,
   classifyHeadline,
   stripAccents,
-  stripTeamPrefix
+  stripTeamPrefix: canonicalStripTeamPrefix
 } = require('./canonical');
+
+const stripTeamPrefix = typeof canonicalStripTeamPrefix === 'function'
+  ? canonicalStripTeamPrefix
+  : (rawName) => {
+      const norm = stripAccents(rawName);
+      if (!norm) return '';
+      const stripped = norm
+        .replace(/\b(fc|cf|sc|sl|ac|cd|ud|afc|gd|ad|cr|ca|se|ec|rcd|rc|ss|ssc|as|us|fk|sk|bk|kv|jk|sv|if|vfb|vfl|tsg|fsv|ogc|rsc|krc|kaa|bsc|gnk|hnk|sad|club|clube)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return stripped || norm;
+    };
 const { evaluateMatches } = require('./engine');
 const {
   recordPreMatchPredictions,
@@ -722,10 +734,11 @@ function enrichWithEspnFootballStandings(matches, standingsMap, logs) {
       ptsHome: rH.pts,
       ptsAway: rA.pts
     };
-    if (!m.records?.home) {
+    if (!m.records) m.records = { home: null, away: null };
+    if (!m.records.home) {
       m.records.home = `${rH.pos ? `${rH.pos}º · ` : ''}${rH.pts} pts (${rH.wins}V-${rH.ties}E-${rH.losses}D)`;
     }
-    if (!m.records?.away) {
+    if (!m.records.away) {
       m.records.away = `${rA.pos ? `${rA.pos}º · ` : ''}${rA.pts} pts (${rA.wins}V-${rA.ties}E-${rA.losses}D)`;
     }
     m.provenance.stats = 'REAL';
@@ -1283,8 +1296,9 @@ function enrichWithBasketballElo(matches, basketEloMap, logs) {
       }
     }
 
-    if (!m.records?.home && tH.played > 0) m.records.home = `${tH.wins}V-${tH.losses}D`;
-    if (!m.records?.away && tA.played > 0) m.records.away = `${tA.wins}V-${tA.losses}D`;
+    if (!m.records) m.records = { home: null, away: null };
+    if (!m.records.home && tH.played > 0) m.records.home = `${tH.wins}V-${tH.losses}D`;
+    if (!m.records.away && tA.played > 0) m.records.away = `${tA.wins}V-${tA.losses}D`;
 
     const netH = (tH.ppg && tH.oppg) ? `${(tH.ppg - tH.oppg) >= 0 ? '+' : ''}${(tH.ppg - tH.oppg).toFixed(1)}` : null;
     const netA = (tA.ppg && tA.oppg) ? `${(tA.ppg - tA.oppg) >= 0 ? '+' : ''}${(tA.ppg - tA.oppg).toFixed(1)}` : null;
@@ -2038,10 +2052,10 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
     collectFromApiSports(safeDays, logs),
     collectFromApiSportsBasketball(safeDays, logs),
     collectFromOpenLigaDB(safeDays, logs),
-    loadClubEloMap(logs),
-    loadEspnFootballStandings(logs, forceFull),
-    loadTennisEloRatings(logs),
-    loadBasketballEloRatings(logs, forceFull)
+    loadClubEloMap(logs).catch(e => { logs.push(`[ClubElo] Erro: ${e.message}`); return {}; }),
+    loadEspnFootballStandings(logs, forceFull).catch(e => { logs.push(`[ESPN Standings] Erro: ${e.message}`); return {}; }),
+    loadTennisEloRatings(logs).catch(e => { logs.push(`[Open Tennis] Erro: ${e.message}`); return {}; }),
+    loadBasketballEloRatings(logs, forceFull).catch(e => { logs.push(`[BasketElo] Erro: ${e.message}`); return {}; })
   ]);
 
   let phase1Matches = mergeMatchLists(mergeMatchLists([...apiSportsMatches], apiSportsBasketMatches), openLigaMatches);
