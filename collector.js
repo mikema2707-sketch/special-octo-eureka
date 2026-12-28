@@ -1,5 +1,5 @@
 /**
- * collector.js (v4.8.1)
+ * collector.js (v5.4)
  * Correções críticas para GitHub Actions + 9 APIs gratuitas:
  * - Headers realistas de browser + concorrência controlada (5) + timeout 12s (evita bloqueio Akamai/403/429)
  * - ESPN com fallback automático para endpoint sem ?dates= caso o intervalo longo/viragem de ano dê erro 400
@@ -19,8 +19,16 @@ const {
   makeMatchKey,
   teamsMatch,
   classifyHeadline,
-  stripAccents
+  stripAccents,
+  stripTeamPrefix
 } = require('./canonical');
+const { evaluateMatches } = require('./engine');
+const {
+  recordPreMatchPredictions,
+  settlePendingPredictions,
+  loadPredictionHistory,
+  computeBacktestStats
+} = require('./backtest');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const PUBLIC_DATA_DIR = path.join(__dirname, 'public', 'data');
@@ -32,6 +40,8 @@ const CLUBELO_CACHE_PATH = path.join(DATA_DIR, 'clubelo-cache.json');
 const STANDINGS_CACHE_PATH = path.join(DATA_DIR, 'standings-cache.json');
 const OPENLIGA_CACHE_PATH = path.join(DATA_DIR, 'openliga-cache.json');
 const TENNIS_ELO_CACHE_PATH = path.join(DATA_DIR, 'tennis-elo-cache.json');
+const BASKET_ELO_CACHE_PATH = path.join(DATA_DIR, 'basket-elo-cache.json');
+const ESPN_FOOTBALL_STANDINGS_CACHE_PATH = path.join(DATA_DIR, 'espn-football-standings-cache.json');
 const RSS_CACHE_PATH = path.join(DATA_DIR, 'rss-cache.json');
 
 const BROWSER_HEADERS = {
@@ -90,6 +100,10 @@ function writeJsonFile(p, obj) {
   const dir = path.dirname(p);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(p, JSON.stringify(obj, null, 2), 'utf8');
+}
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
 }
 
 function fmtYYYYMMDD(date) {
@@ -205,6 +219,10 @@ function mergeMatchLists(base, incoming) {
       }
       if (m.fdCode && !dup.fdCode) dup.fdCode = m.fdCode;
       if (m.oddsSportKey && !dup.oddsSportKey) dup.oddsSportKey = m.oddsSportKey;
+      if (m.apiSportsId && !dup.apiSportsId) dup.apiSportsId = m.apiSportsId;
+      if (typeof m.id === 'string' && m.id.startsWith('apisports_') && !dup.apiSportsId) {
+        dup.apiSportsId = m.id.replace('apisports_', '');
+      }
     }
   }
   return result;
@@ -427,64 +445,128 @@ function shouldSmartSkip(cfg, healthMap, forceFull, skipDays) {
   return false;
 }
 
-// 2. ClubElo (GRÁTIS, SEM CHAVE, cache 24h)
+// 2. ClubElo (GRÁTIS, SEM CHAVE, cache 24h · fallback automático -1d/-2d + matching por país)
+const REGION_TO_CLUBELO_COUNTRY = {
+  'Portugal': 'POR', 'Inglaterra': 'ENG', 'Espanha': 'ESP', 'Itália': 'ITA',
+  'Alemanha': 'GER', 'França': 'FRA', 'Países Baixos': 'NED', 'Bélgica': 'BEL',
+  'Escócia': 'SCO', 'Turquia': 'TUR', 'Grécia': 'GRE', 'Áustria': 'AUT',
+  'Suíça': 'SUI', 'Dinamarca': 'DEN', 'Noruega': 'NOR', 'Suécia': 'SWE',
+  'Finlândia': 'FIN', 'Irlanda': 'IRL', 'Polónia': 'POL', 'Chéquia': 'CZE',
+  'Roménia': 'ROU', 'Croácia': 'CRO', 'Sérvia': 'SRB', 'Ucrânia': 'UKR',
+  'Hungria': 'HUN', 'Bulgária': 'BUL', 'Israel': 'ISR', 'Chipre': 'CYP',
+  'País de Gales': 'WAL', 'Rússia': 'RUS'
+};
+
 async function loadClubEloMap(logs) {
-  const todayStr = fmtISODate(new Date());
+  const now = new Date();
+  const todayStr = fmtISODate(now);
   const cached = readJsonFile(CLUBELO_CACHE_PATH, null);
-  if (cached && cached.date === todayStr && cached.ratings && Object.keys(cached.ratings).length > 50) {
+  if (cached && cached.date === todayStr && cached.ratings && Object.keys(cached.ratings).length > 50 && cached.v === 2) {
     logs.push(`[ClubElo] Cache 24h ativa (${Object.keys(cached.ratings).length} clubes europeus reais · 0 pedidos).`);
     return cached.ratings;
   }
 
-  const url = `http://api.clubelo.com/${todayStr}`;
-  const res = await fetchTextSafe(url, {}, 10000);
-  if (!res.ok || !res.text || !res.text.includes('Club,Country')) {
-    if (cached && cached.ratings) {
-      logs.push(`[ClubElo] Indisponível agora (${res.error}); a usar cache anterior (${cached.date}).`);
+  // Tenta hoje, ontem e anteontem (caso o CSV de hoje ainda não tenha sido publicado no fuso do servidor)
+  const candidateDates = [
+    todayStr,
+    fmtISODate(new Date(now.getTime() - 86400000)),
+    fmtISODate(new Date(now.getTime() - 2 * 86400000))
+  ];
+
+  let csvText = null;
+  let usedDate = todayStr;
+  let lastErr = '';
+
+  for (const dStr of candidateDates) {
+    const res = await fetchTextSafe(`http://api.clubelo.com/${dStr}`, {}, 10000);
+    if (res.ok && res.text && res.text.includes('Club,Country')) {
+      csvText = res.text;
+      usedDate = dStr;
+      break;
+    }
+    lastErr = res.error || 'CSV inválido';
+  }
+
+  if (!csvText) {
+    if (cached && cached.ratings && Object.keys(cached.ratings).length > 50) {
+      logs.push(`[ClubElo] Indisponível agora (${lastErr}); a usar cache anterior (${cached.date}).`);
       return cached.ratings;
     }
-    logs.push(`[ClubElo] Indisponível (${res.error}).`);
+    logs.push(`[ClubElo] Indisponível (${lastErr}).`);
     return {};
   }
 
   const ratings = {};
-  const lines = res.text.split(/\r?\n/);
+  const lines = csvText.split(/\r?\n/);
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split(',');
     if (cols.length < 5) continue;
     const clubName = cols[1]?.trim();
+    const countryCode = (cols[2]?.trim() || '').toUpperCase();
     const eloVal = Number(cols[4]);
     if (clubName && Number.isFinite(eloVal)) {
       const canon = canonicalizeName(clubName);
-      if (canon) ratings[canon] = Math.round(eloVal);
+      const stripped = stripTeamPrefix(clubName);
+      const entry = { elo: Math.round(eloVal), country: countryCode };
+      if (canon) ratings[canon] = entry;
+      if (stripped && !ratings[stripped]) ratings[stripped] = entry;
+      if (countryCode && stripped) ratings[`${countryCode}|${stripped}`] = entry;
     }
   }
 
-  writeJsonFile(CLUBELO_CACHE_PATH, { date: todayStr, count: Object.keys(ratings).length, ratings });
-  logs.push(`[ClubElo] Descarregado hoje (grátis/sem chave): ${Object.keys(ratings).length} clubes com Elo real.`);
+  writeJsonFile(CLUBELO_CACHE_PATH, { v: 2, date: todayStr, sourceDate: usedDate, count: Object.keys(ratings).length, ratings });
+  logs.push(`[ClubElo] Descarregado (${usedDate} · grátis/sem chave): ${Object.keys(ratings).length} entradas de Elo real.`);
   return ratings;
 }
 
 function enrichWithClubElo(matches, clubEloMap, logs) {
-  const keys = Object.keys(clubEloMap);
+  const keys = Object.keys(clubEloMap || {});
   if (!keys.length) return matches;
   let enriched = 0;
 
-  const findElo = (teamName) => {
+  const readEloVal = (v) => (typeof v === 'number' ? v : (v && Number.isFinite(v.elo) ? v.elo : null));
+  const readCountry = (v) => (v && typeof v === 'object' ? (v.country || '') : '');
+
+  const findElo = (teamName, region) => {
     const c = canonicalizeName(teamName);
-    if (!c) return null;
-    if (clubEloMap[c]) return clubEloMap[c];
-    if (c.length >= 5) {
-      const hit = keys.find(k => k.length >= 5 && (k.includes(c) || c.includes(k)));
-      if (hit) return clubEloMap[hit];
+    const s = stripTeamPrefix(teamName);
+    const expectedCountry = REGION_TO_CLUBELO_COUNTRY[region] || '';
+
+    // 1) Correspondência exata com país (evita colisões como Nacional POR vs Nacional URU)
+    if (expectedCountry && s && clubEloMap[`${expectedCountry}|${s}`]) {
+      return readEloVal(clubEloMap[`${expectedCountry}|${s}`]);
+    }
+    if (expectedCountry && c && clubEloMap[`${expectedCountry}|${stripTeamPrefix(c)}`]) {
+      return readEloVal(clubEloMap[`${expectedCountry}|${stripTeamPrefix(c)}`]);
+    }
+    // 2) Correspondência exata por nome canónico ou sem prefixo
+    if (c && clubEloMap[c]) {
+      const v = clubEloMap[c];
+      if (!expectedCountry || !readCountry(v) || readCountry(v) === expectedCountry) return readEloVal(v);
+    }
+    if (s && clubEloMap[s]) {
+      const v = clubEloMap[s];
+      if (!expectedCountry || !readCountry(v) || readCountry(v) === expectedCountry) return readEloVal(v);
+    }
+    // 3) Correspondência parcial sem prefixos (ex.: "nacional" <-> "nacional funchal") filtrada pelo país!
+    const query = (s && s.length >= 4) ? s : c;
+    if (query && query.length >= 4) {
+      const hit = keys.find(k => {
+        if (k.includes('|')) return false;
+        const v = clubEloMap[k];
+        if (expectedCountry && readCountry(v) && readCountry(v) !== expectedCountry) return false;
+        const ks = stripTeamPrefix(k);
+        return ks.length >= 4 && (ks === query || ks.includes(query) || query.includes(ks));
+      });
+      if (hit) return readEloVal(clubEloMap[hit]);
     }
     return null;
   };
 
   for (const m of matches) {
     if (m.category !== 'Futebol' && m.category !== 'Soccer') continue;
-    const eH = findElo(m.home);
-    const eA = findElo(m.away);
+    const eH = findElo(m.home, m.region);
+    const eA = findElo(m.away, m.region);
     if (eH && eA) {
       m.stats = { ...(m.stats || {}), clubEloHome: eH, clubEloAway: eA };
       if (m.provenance.stats !== 'REAL') {
@@ -498,6 +580,162 @@ function enrichWithClubElo(matches, clubEloMap, logs) {
   }
 
   if (logs) logs.push(`[ClubElo] Elo real aplicado a ${enriched} jogo(s) de Futebol.`);
+  return matches;
+}
+
+// 2b. ESPN Standings Futebol (GRÁTIS, SEM CHAVE, cache 12h — 19 principais ligas mundiais incl. Liga Portugal!)
+async function loadEspnFootballStandings(logs, forceFull = false) {
+  const cached = readJsonFile(ESPN_FOOTBALL_STANDINGS_CACHE_PATH, null);
+  if (!forceFull && cached && (Date.now() - Date.parse(cached.savedAt || 0)) < 12 * 3600 * 1000 && cached.teams && Object.keys(cached.teams).length > 30) {
+    logs.push(`[ESPN Standings Futebol] Cache 12h ativa (${Object.keys(cached.teams).length} equipas reais em 19 ligas · 0 pedidos).`);
+    return cached.teams;
+  }
+
+  const leagues = [
+    { path: 'soccer/por.1', region: 'Portugal', league: 'Liga Portugal Betclic' },
+    { path: 'soccer/eng.1', region: 'Inglaterra', league: 'Premier League' },
+    { path: 'soccer/eng.2', region: 'Inglaterra', league: 'EFL Championship' },
+    { path: 'soccer/esp.1', region: 'Espanha', league: 'LaLiga' },
+    { path: 'soccer/ita.1', region: 'Itália', league: 'Serie A' },
+    { path: 'soccer/ger.1', region: 'Alemanha', league: 'Bundesliga' },
+    { path: 'soccer/fra.1', region: 'França', league: 'Ligue 1' },
+    { path: 'soccer/ned.1', region: 'Países Baixos', league: 'Eredivisie' },
+    { path: 'soccer/bel.1', region: 'Bélgica', league: 'Belgian Pro League' },
+    { path: 'soccer/sco.1', region: 'Escócia', league: 'Scottish Premiership' },
+    { path: 'soccer/tur.1', region: 'Turquia', league: 'Süper Lig' },
+    { path: 'soccer/gre.1', region: 'Grécia', league: 'Super League Greece' },
+    { path: 'soccer/bra.1', region: 'Brasil', league: 'Brasileirão Série A' },
+    { path: 'soccer/arg.1', region: 'Argentina', league: 'Liga Profesional Argentina' },
+    { path: 'soccer/mex.1', region: 'México', league: 'Liga MX' },
+    { path: 'soccer/usa.1', region: 'EUA / Canadá', league: 'MLS' },
+    { path: 'soccer/ksa.1', region: 'Arábia Saudita', league: 'Saudi Pro League' },
+    { path: 'soccer/uefa.champions', region: 'Europa (UEFA)', league: 'UEFA Champions League' },
+    { path: 'soccer/uefa.europa', region: 'Europa (UEFA)', league: 'UEFA Europa League' }
+  ];
+
+  const teams = {};
+  let okLeagues = 0;
+
+  await mapPool(leagues, 5, async (lg) => {
+    const url = `https://site.api.espn.com/apis/v2/sports/${lg.path}/standings`;
+    const res = await fetchJsonSafe(url, {}, 9500);
+    if (!res.ok || !res.data) return;
+    const entries = parseEspnStandingsEntries(res.data, []);
+    if (!entries.length) return;
+    okLeagues++;
+
+    for (const ent of entries) {
+      const name = ent?.team?.displayName || ent?.team?.name || '';
+      if (!name) continue;
+      const statsArr = Array.isArray(ent.stats) ? ent.stats : [];
+      const getStat = (names) => {
+        for (const nm of names) {
+          const hit = statsArr.find(x => x.name === nm || x.abbreviation === nm);
+          if (hit && Number.isFinite(Number(hit.value))) return Number(hit.value);
+        }
+        return null;
+      };
+      const played = getStat(['gamesPlayed', 'GP']);
+      const wins = getStat(['wins', 'W']) || 0;
+      const ties = getStat(['ties', 'D', 'T']) || 0;
+      const losses = getStat(['losses', 'L']) || 0;
+      const gf = getStat(['pointsFor', 'GF', 'F']);
+      const ga = getStat(['pointsAgainst', 'GA', 'A']);
+      const pts = getStat(['points', 'P', 'PTS']);
+      const rank = getStat(['rank', 'RK']);
+      const effPlayed = played || (wins + ties + losses);
+      if (!effPlayed || effPlayed <= 0 || gf === null || ga === null) continue;
+
+      const rec = {
+        name,
+        region: lg.region,
+        league: lg.league,
+        played: effPlayed,
+        wins,
+        ties,
+        losses,
+        gf,
+        ga,
+        xg: +(gf / effPlayed).toFixed(2),
+        xga: +(ga / effPlayed).toFixed(2),
+        pts: pts !== null ? pts : (wins * 3 + ties),
+        pos: rank !== null ? rank : null
+      };
+
+      const c = canonicalizeName(name);
+      const s = stripTeamPrefix(name);
+      if (c) teams[`${lg.region}|${c}`] = rec;
+      if (s) teams[`${lg.region}|${s}`] = rec;
+      // Também guarda chave global para competições europeias (UEFA)
+      if (c && !teams[c]) teams[c] = rec;
+    }
+  });
+
+  const count = Object.keys(teams).length;
+  if (count > 0) {
+    writeJsonFile(ESPN_FOOTBALL_STANDINGS_CACHE_PATH, { savedAt: new Date().toISOString(), count, teams });
+    logs.push(`[ESPN Standings Futebol] Grátis/sem chave: ${okLeagues}/${leagues.length} ligas → ${count} entradas de classificação e golos reais.`);
+  } else {
+    logs.push('[ESPN Standings Futebol] Sem tabelas devolvidas nesta tentativa.');
+  }
+  return teams;
+}
+
+function enrichWithEspnFootballStandings(matches, standingsMap, logs) {
+  const keys = Object.keys(standingsMap || {});
+  if (!keys.length) return matches;
+  let enriched = 0;
+
+  const findRow = (teamName, region) => {
+    const c = canonicalizeName(teamName);
+    const s = stripTeamPrefix(teamName);
+    if (region && c && standingsMap[`${region}|${c}`]) return standingsMap[`${region}|${c}`];
+    if (region && s && standingsMap[`${region}|${s}`]) return standingsMap[`${region}|${s}`];
+    if (c && standingsMap[c]) return standingsMap[c];
+    if (region && s && s.length >= 4) {
+      const prefix = `${region}|`;
+      const hit = keys.find(k => k.startsWith(prefix) && (k.slice(prefix.length).includes(s) || s.includes(k.slice(prefix.length))));
+      if (hit) return standingsMap[hit];
+    }
+    return null;
+  };
+
+  for (const m of matches) {
+    if (m.category !== 'Futebol' && m.category !== 'Soccer') continue;
+    // Se já tem golos reais da época (ex.: football-data.org ou OpenLigaDB com >= 4 jogos), não sobrescreve
+    if (m.provenance?.stats === 'REAL' && Number(m.stats?.playedHome) >= 4 && Number(m.stats?.playedAway) >= 4) continue;
+
+    const rH = findRow(m.home, m.region);
+    const rA = findRow(m.away, m.region);
+    if (!rH || !rA || rH.played < 2 || rA.played < 2) continue;
+
+    m.stats = {
+      ...(m.stats || {}),
+      xgHome: rH.xg,
+      xgaHome: rH.xga,
+      xgAway: rA.xg,
+      xgaAway: rA.xga,
+      playedHome: rH.played,
+      playedAway: rA.played,
+      posHome: rH.pos,
+      posAway: rA.pos,
+      ptsHome: rH.pts,
+      ptsAway: rA.pts
+    };
+    if (!m.records?.home) {
+      m.records.home = `${rH.pos ? `${rH.pos}º · ` : ''}${rH.pts} pts (${rH.wins}V-${rH.ties}E-${rH.losses}D)`;
+    }
+    if (!m.records?.away) {
+      m.records.away = `${rA.pos ? `${rA.pos}º · ` : ''}${rA.pts} pts (${rA.wins}V-${rA.ties}E-${rA.losses}D)`;
+    }
+    m.provenance.stats = 'REAL';
+    m.provenance.statsNote = `Tabela época real ESPN (${rH.xg} vs ${rA.xg} golos/j)`;
+    enriched++;
+  }
+
+  if (logs && enriched > 0) {
+    logs.push(`[ESPN Standings Futebol] Classificações e médias de golos reais aplicadas a ${enriched} jogo(s).`);
+  }
   return matches;
 }
 
@@ -756,6 +994,310 @@ function enrichWithTennisElo(matches, playersMap, logs) {
   }
 
   if (logs && enriched > 0) logs.push(`[Open Tennis ATP/WTA] Elo por piso e forma real aplicados a ${enriched} encontro(s).`);
+  return matches;
+}
+
+
+// =========================================================================
+// 4b. BasketElo Real (GRÁTIS, SEM CHAVE, cache 12h)
+// Calcula Elo real com Margem de Vitória (MOV estilo FiveThirtyEight),
+// médias reais PPG/OPPG, forma recente (últimos 5 jogos) e dias de descanso (Back-to-Back!)
+// a partir de:
+//   - ESPN Standings + últimos 28 dias de resultados (NBA, NCAA, WNBA, NBL)
+//   - TheSportsDB últimos resultados concluídos (EuroLeague, EuroCup, Liga ACB, Turquia BSL, BBL, NBA)
+// =========================================================================
+function parseEspnStandingsEntries(node, outList = []) {
+  if (!node || typeof node !== 'object') return outList;
+  if (Array.isArray(node.entries)) {
+    for (const entry of node.entries) outList.push(entry);
+  }
+  if (Array.isArray(node.children)) {
+    for (const ch of node.children) parseEspnStandingsEntries(ch, outList);
+  }
+  if (node.standings) parseEspnStandingsEntries(node.standings, outList);
+  return outList;
+}
+
+async function loadBasketballEloRatings(logs, forceFull = false) {
+  const cached = readJsonFile(BASKET_ELO_CACHE_PATH, null);
+  if (!forceFull && cached && (Date.now() - Date.parse(cached.savedAt || 0)) < 12 * 3600 * 1000 && cached.teams && Object.keys(cached.teams).length > 15) {
+    logs.push(`[BasketElo Real] Cache 12h ativa (${Object.keys(cached.teams).length} equipas NBA/EuroLeague/ACB/NCAA · 0 pedidos).`);
+    return cached.teams;
+  }
+
+  const teams = {};
+  const ensureTeam = (rawName, leagueTag = '') => {
+    const k = canonicalizeName(rawName);
+    if (!k) return null;
+    if (!teams[k]) {
+      teams[k] = {
+        name: rawName,
+        league: leagueTag,
+        elo: 1500,
+        wins: 0,
+        losses: 0,
+        played: 0,
+        ptsFor: 0,
+        ptsAgainst: 0,
+        ppg: null,
+        oppg: null,
+        form: '',
+        lastPlayedIso: null,
+        hasStandings: false
+      };
+    }
+    return teams[k];
+  };
+
+  // A) Recolher classificações oficiais da época via ESPN Standings (grátis, sem chave)
+  const espnStandingsLeagues = [
+    { path: 'basketball/nba', label: 'NBA' },
+    { path: 'basketball/wnba', label: 'WNBA' },
+    { path: 'basketball/nbl', label: 'NBL' }
+  ];
+
+  let standingsTeams = 0;
+  await Promise.all(espnStandingsLeagues.map(async (lg) => {
+    const url = `https://site.api.espn.com/apis/v2/sports/${lg.path}/standings`;
+    const res = await fetchJsonSafe(url, {}, 9000);
+    if (!res.ok || !res.data) return;
+    const entries = parseEspnStandingsEntries(res.data, []);
+    for (const ent of entries) {
+      const name = ent?.team?.displayName || ent?.team?.name || '';
+      if (!name) continue;
+      const statsArr = Array.isArray(ent.stats) ? ent.stats : [];
+      const getStat = (names) => {
+        for (const nm of names) {
+          const hit = statsArr.find(x => x.name === nm || x.abbreviation === nm);
+          if (hit && Number.isFinite(Number(hit.value))) return Number(hit.value);
+        }
+        return null;
+      };
+      const w = getStat(['wins', 'W']);
+      const l = getStat(['losses', 'L']);
+      const ppg = getStat(['avgPointsFor', 'PPG']);
+      const oppg = getStat(['avgPointsAgainst', 'OPPG']);
+      const diff = getStat(['differential', 'pointDifferential', 'DIFF']);
+      const played = (w || 0) + (l || 0);
+      if (played <= 0) continue;
+
+      const t = ensureTeam(name, lg.label);
+      if (!t) continue;
+      const winPct = w / played;
+      // Elo âncora da época baseado em % vitórias + diferencial médio por jogo
+      const netAvg = (ppg !== null && oppg !== null) ? (ppg - oppg) : (diff !== null ? (Math.abs(diff) > 25 ? diff / played : diff) : (winPct - 0.5) * 14);
+      const seasonElo = 1500 + (winPct - 0.5) * 320 + clamp(netAvg * 11, -180, 180);
+
+      t.elo = Math.round(clamp(seasonElo, 1220, 1860));
+      t.wins = w || 0;
+      t.losses = l || 0;
+      t.played = played;
+      if (ppg !== null && ppg > 40) t.ppg = +ppg.toFixed(1);
+      if (oppg !== null && oppg > 40) t.oppg = +oppg.toFixed(1);
+      t.hasStandings = true;
+      standingsTeams++;
+    }
+  }));
+
+  // B) Recolher resultados concluídos reais (últimos 28 dias ESPN NBA + TheSportsDB EuroLeague/EuroCup/ACB/BSL/BBL)
+  const completedGames = [];
+  const now = new Date();
+  const pastStart = new Date(now.getTime() - 28 * 86400000);
+  const pastEnd = new Date(now.getTime() - 86400000);
+  const pastChunks = buildEspnDateChunks(pastStart, 27);
+
+  // ESPN NBA resultados recentes (blocos de 7 dias, sem cruzar ano)
+  await mapPool(pastChunks, 3, async (rng) => {
+    const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${rng}&limit=200`;
+    const res = await fetchJsonSafe(url, {}, 10000);
+    if (!res.ok || !Array.isArray(res.data?.events)) return;
+    for (const ev of res.data.events) {
+      const comp = ev?.competitions?.[0];
+      if (!comp || comp?.status?.type?.state !== 'post') continue;
+      const comps = Array.isArray(comp.competitors) ? comp.competitors : [];
+      const h = comps.find(c => c.homeAway === 'home');
+      const a = comps.find(c => c.homeAway === 'away');
+      const sH = Number(h?.score), sA = Number(a?.score);
+      if (!h?.team?.displayName || !a?.team?.displayName || !Number.isFinite(sH) || !Number.isFinite(sA) || sH === sA) continue;
+      completedGames.push({
+        league: 'NBA',
+        date: comp.date || ev.date || pastEnd.toISOString(),
+        home: h.team.displayName,
+        away: a.team.displayName,
+        scoreHome: sH,
+        scoreAway: sA
+      });
+    }
+  });
+
+  // TheSportsDB resultados concluídos recentes (EuroLeague, EuroCup, Liga ACB, Turquia BSL, BBL, NBA fallback)
+  const tsdbBasketIds = [
+    { id: '4546', label: 'EuroLeague' },
+    { id: '4547', label: 'EuroCup' },
+    { id: '4408', label: 'Liga ACB' },
+    { id: '4475', label: 'Turquia BSL' },
+    { id: '4431', label: 'BBL' },
+    { id: '4387', label: 'NBA' }
+  ];
+
+  await mapPool(tsdbBasketIds, 3, async (lg) => {
+    const url = `https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id=${lg.id}`;
+    const res = await fetchJsonSafe(url, {}, 9000);
+    if (!res.ok || !Array.isArray(res.data?.events)) return;
+    for (const ev of res.data.events) {
+      const sH = Number(ev.intHomeScore), sA = Number(ev.intAwayScore);
+      if (!ev.strHomeTeam || !ev.strAwayTeam || !Number.isFinite(sH) || !Number.isFinite(sA) || sH === sA) continue;
+      const iso = ev.strTimestamp || `${ev.dateEvent}T19:00:00Z`;
+      if (!Number.isFinite(Date.parse(iso))) continue;
+      completedGames.push({
+        league: lg.label,
+        date: new Date(Date.parse(iso)).toISOString(),
+        home: ev.strHomeTeam,
+        away: ev.strAwayTeam,
+        scoreHome: sH,
+        scoreAway: sA
+      });
+    }
+  });
+
+  // Deduplicar e ordenar cronologicamente do mais antigo para o mais recente
+  completedGames.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const seenGames = new Set();
+  let processedGames = 0;
+
+  for (const g of completedGames) {
+    const gKey = `${String(g.date).slice(0, 10)}|${canonicalizeName(g.home)}|${canonicalizeName(g.away)}`;
+    if (seenGames.has(gKey)) continue;
+    seenGames.add(gKey);
+
+    const tH = ensureTeam(g.home, g.league);
+    const tA = ensureTeam(g.away, g.league);
+    if (!tH || !tA) continue;
+
+    // Fórmula Elo Basquetebol com Margem de Vitória (FiveThirtyEight MOV)
+    const homeWon = g.scoreHome > g.scoreAway;
+    const eloDiffH = (tH.elo + 65) - tA.elo;
+    const expH = 1 / (1 + Math.pow(10, -eloDiffH / 400));
+    const margin = Math.abs(g.scoreHome - g.scoreAway);
+    const winnerEloDiff = homeWon ? eloDiffH : -eloDiffH;
+    const movMult = Math.pow(margin + 3, 0.8) / (7.5 + 0.006 * Math.abs(winnerEloDiff));
+    // K ligeiramente menor quando já temos âncora da classificação da época inteira (evita oscilações excessivas)
+    const K = (tH.hasStandings && tA.hasStandings) ? 14 : 24;
+    const delta = K * movMult * ((homeWon ? 1 : 0) - expH);
+
+    tH.elo += delta;
+    tA.elo -= delta;
+
+    tH.form = (tH.form + (homeWon ? 'W' : 'L')).slice(-5);
+    tA.form = (tA.form + (homeWon ? 'L' : 'W')).slice(-5);
+
+    if (!tH.hasStandings) {
+      tH.played++;
+      if (homeWon) tH.wins++; else tH.losses++;
+      tH.ptsFor += g.scoreHome;
+      tH.ptsAgainst += g.scoreAway;
+    }
+    if (!tA.hasStandings) {
+      tA.played++;
+      if (!homeWon) tA.wins++; else tA.losses++;
+      tA.ptsFor += g.scoreAway;
+      tA.ptsAgainst += g.scoreHome;
+    }
+
+    if (!tH.lastPlayedIso || Date.parse(g.date) > Date.parse(tH.lastPlayedIso)) tH.lastPlayedIso = g.date;
+    if (!tA.lastPlayedIso || Date.parse(g.date) > Date.parse(tA.lastPlayedIso)) tA.lastPlayedIso = g.date;
+    processedGames++;
+  }
+
+  // Finalizar médias e arredondamentos
+  for (const t of Object.values(teams)) {
+    t.elo = Math.round(clamp(t.elo, 1200, 1900));
+    if (!t.hasStandings && t.played > 0) {
+      t.ppg = +(t.ptsFor / t.played).toFixed(1);
+      t.oppg = +(t.ptsAgainst / t.played).toFixed(1);
+    }
+    delete t.ptsFor;
+    delete t.ptsAgainst;
+  }
+
+  const totalTeams = Object.keys(teams).length;
+  if (totalTeams > 0) {
+    writeJsonFile(BASKET_ELO_CACHE_PATH, { savedAt: new Date().toISOString(), count: totalTeams, teams });
+    logs.push(`[BasketElo Real] Grátis/sem chave: ${standingsTeams} equipas via Standings + ${processedGames} jogos recentes (MOV) → ${totalTeams} equipas com Elo/PPG/descanso real.`);
+  } else {
+    logs.push('[BasketElo Real] Sem histórico recente disponível nesta tentativa.');
+  }
+  return teams;
+}
+
+function enrichWithBasketballElo(matches, basketEloMap, logs) {
+  const keys = Object.keys(basketEloMap || {});
+  if (!keys.length) return matches;
+  let enriched = 0;
+
+  const findTeam = (rawName) => {
+    const c = canonicalizeName(rawName);
+    if (!c) return null;
+    if (basketEloMap[c]) return basketEloMap[c];
+    if (c.length >= 5) {
+      const hit = keys.find(k => k.length >= 5 && (k.includes(c) || c.includes(k)));
+      if (hit) return basketEloMap[hit];
+    }
+    return null;
+  };
+
+  for (const m of matches) {
+    if (m.category !== 'Basquetebol') continue;
+    const tH = findTeam(m.home);
+    const tA = findTeam(m.away);
+    if (!tH || !tA) continue;
+    // Só marca como REAL se ambas tiverem pelo menos 2 jogos no histórico/classificação
+    const hasEnoughData = (tH.played >= 2 && tA.played >= 2);
+    if (!hasEnoughData) continue;
+
+    m.stats = {
+      ...(m.stats || {}),
+      eloHome: tH.elo,
+      eloAway: tA.elo,
+      ppgHome: tH.ppg,
+      oppgHome: tH.oppg,
+      ppgAway: tA.ppg,
+      oppgAway: tA.oppg,
+      playedHome: tH.played,
+      playedAway: tA.played
+    };
+
+    if (tH.form && !m.context.formHome) m.context.formHome = tH.form;
+    if (tA.form && !m.context.formAway) m.context.formAway = tA.form;
+
+    // Calcular dias de descanso reais até à data do jogo (deteta Back-to-Back!)
+    const matchTs = Date.parse(m.date);
+    if (Number.isFinite(matchTs)) {
+      if (tH.lastPlayedIso && Number.isFinite(Date.parse(tH.lastPlayedIso))) {
+        const diffH = Math.round((matchTs - Date.parse(tH.lastPlayedIso)) / 86400000);
+        if (diffH >= 0 && diffH <= 14) m.context.restDaysHome = Math.max(1, diffH);
+      }
+      if (tA.lastPlayedIso && Number.isFinite(Date.parse(tA.lastPlayedIso))) {
+        const diffA = Math.round((matchTs - Date.parse(tA.lastPlayedIso)) / 86400000);
+        if (diffA >= 0 && diffA <= 14) m.context.restDaysAway = Math.max(1, diffA);
+      }
+    }
+
+    if (!m.records?.home && tH.played > 0) m.records.home = `${tH.wins}V-${tH.losses}D`;
+    if (!m.records?.away && tA.played > 0) m.records.away = `${tA.wins}V-${tA.losses}D`;
+
+    const netH = (tH.ppg && tH.oppg) ? `${(tH.ppg - tH.oppg) >= 0 ? '+' : ''}${(tH.ppg - tH.oppg).toFixed(1)}` : null;
+    const netA = (tA.ppg && tA.oppg) ? `${(tA.ppg - tA.oppg) >= 0 ? '+' : ''}${(tA.ppg - tA.oppg).toFixed(1)}` : null;
+    const netNote = (netH && netA) ? ` · Diff ${netH} vs ${netA} pts/j` : '';
+
+    m.provenance.stats = 'REAL';
+    m.provenance.statsNote = `BasketElo MOV real (${tH.elo} vs ${tA.elo}${netNote})`;
+    enriched++;
+  }
+
+  if (logs && enriched > 0) {
+    logs.push(`[BasketElo Real] Elo MOV, médias PPG e descanso real aplicados a ${enriched} jogo(s) de Basquetebol.`);
+  }
   return matches;
 }
 
@@ -1314,7 +1856,7 @@ async function enrichWithApiSportsOdds(matches, logs) {
     for (const row of res.data.response) {
       const fixId = row?.fixture?.id;
       if (!fixId) continue;
-      const target = matches.find(m => m.id === `apisports_${fixId}`);
+      const target = matches.find(m => m.id === `apisports_${fixId}` || String(m.apiSportsId || '') === String(fixId));
       if (!target) continue;
 
       const parsed = {};
@@ -1472,7 +2014,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   const skipDays = Math.max(1, Number(process.env.SMART_SKIP_DAYS || 7));
   const healthMap = readJsonFile(HEALTH_PATH, {});
   const tStart = Date.now();
-  const logs = [`[${new Date().toISOString()}] ApexStats v4.8.1 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
+  const logs = [`[${new Date().toISOString()}] ApexStats v5.4 Sync (${forceFull ? 'COMPLETO' : 'SMART SKIP'} · Hoje + ${safeDays}d · 9 APIs)...`];
 
   const now = new Date();
   const chunks48h = buildEspnDateChunks(now, Math.min(safeDays, 2));
@@ -1491,21 +2033,25 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
 
   onProgress({ phase: 1, pct: 15, text: `Fase 1 rápida: ${phase1Leagues.length} ligas principais + ClubElo + OpenLigaDB...` });
 
-  const [p1EspnResults, apiSportsMatches, apiSportsBasketMatches, openLigaMatches, clubEloMap, tennisEloMap] = await Promise.all([
+  const [p1EspnResults, apiSportsMatches, apiSportsBasketMatches, openLigaMatches, clubEloMap, espnFootStandingsMap, tennisEloMap, basketEloMap] = await Promise.all([
     mapPool(phase1Leagues, 5, (cfg) => fetchEspnLeagueMultiRange(cfg, chunks48h)),
     collectFromApiSports(safeDays, logs),
     collectFromApiSportsBasketball(safeDays, logs),
     collectFromOpenLigaDB(safeDays, logs),
     loadClubEloMap(logs),
-    loadTennisEloRatings(logs)
+    loadEspnFootballStandings(logs, forceFull),
+    loadTennisEloRatings(logs),
+    loadBasketballEloRatings(logs, forceFull)
   ]);
 
   let phase1Matches = mergeMatchLists(mergeMatchLists([...apiSportsMatches], apiSportsBasketMatches), openLigaMatches);
   for (const r of p1EspnResults) {
     if (r.matches.length) phase1Matches = mergeMatchLists(phase1Matches, r.matches);
   }
+  enrichWithEspnFootballStandings(phase1Matches, espnFootStandingsMap, null);
   enrichWithClubElo(phase1Matches, clubEloMap, null);
   enrichWithTennisElo(phase1Matches, tennisEloMap, null);
+  enrichWithBasketballElo(phase1Matches, basketEloMap, null);
   phase1Matches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
   const p1Elapsed = ((Date.now() - tStart) / 1000).toFixed(1);
@@ -1584,15 +2130,19 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   writeJsonFile(HEALTH_PATH, healthMap);
   logs.push(`[ESPN] ${espnOkCount} ligas OK · ${espnErrCount} erros · ${skippedLeagues.length} Smart Skip.${sampleErrors.size ? ` Exemplos erro: ${[...sampleErrors].join(' | ')}` : ''}`);
 
-  onProgress({ phase: 2, pct: 80, text: 'A cruzar ClubElo, OpenLigaDB, Open Tennis, football-data, Odds (48h) e RSS...' });
-  allMatches = await enrichWithFootballData(allMatches, safeDays, logs);
+  onProgress({ phase: 2, pct: 80, text: 'A cruzar Odds reais, Tabelas ESPN/football-data, ClubElo, BasketElo, Open Tennis e RSS...' });
+  // 1) Recolher Odds primeiro (pode criar jogos como Liga Portugal se a ESPN estiver em atraso)
   const oddsRes = await enrichWithTheOddsApi(allMatches, logs);
   allMatches = oddsRes.matches;
   allMatches = await enrichWithApiSportsOdds(allMatches, logs);
+  // 2) Agora enriquecer TODOS os jogos (incluindo os criados pela The Odds API!) com tabelas reais e Elo real
+  allMatches = await enrichWithFootballData(allMatches, safeDays, logs);
+  allMatches = enrichWithEspnFootballStandings(allMatches, espnFootStandingsMap, logs);
   allMatches = enrichWithClubElo(allMatches, clubEloMap, logs);
-  allMatches = enrichWithTennisElo(allMatches, tennisEloMap, logs);
   const olRes = await enrichWithOpenLigaDB(allMatches, logs);
   allMatches = olRes.matches;
+  allMatches = enrichWithTennisElo(allMatches, tennisEloMap, logs);
+  allMatches = enrichWithBasketballElo(allMatches, basketEloMap, logs);
   allMatches = await enrichWithRealNewsRSS(allMatches, logs, forceFull);
 
   allMatches.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -1607,7 +2157,7 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
   logs.push(`[Concluído em ${totalSec}s] ${allMatches.length} jogos REAIS · Stats reais: ${withRealStats} · Odds reais: ${withRealOdds}.`);
 
   const payload = {
-    schemaVersion: 4.81,
+    schemaVersion: 5.4,
     syncedAt: new Date().toISOString(),
     durationSec: Number(totalSec),
     daysAhead: safeDays,
@@ -1626,8 +2176,10 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
     apiStatus: {
       espn: espnOkCount > 0,
       clubElo: Object.keys(clubEloMap).length > 0,
+      espnFootballStandings: Object.keys(espnFootStandingsMap).length > 0,
       openLigaDb: true,
       openTennis: Object.keys(tennisEloMap).length > 0,
+      basketElo: Object.keys(basketEloMap).length > 0,
       theSportsDb: true,
       rss: true,
       apiSportsKeyConfigured: Boolean(process.env.API_SPORTS_KEY),
@@ -1637,6 +2189,18 @@ async function syncRealMatches(daysAhead = 14, options = {}) {
     logs,
     matches: allMatches
   };
+
+  // Backtesting Automático (v5.1): congela previsões pré-jogo reais + liquida jogos terminados!
+  try {
+    onProgress({ phase: 2, pct: 92, text: 'A atualizar histórico de Backtesting e verificar resultados finais...' });
+    const evaluatedForHistory = evaluateMatches(allMatches, { w1: 0.50, w2: 0.30, w3: 0.20, halfLifeDays: 4 });
+    recordPreMatchPredictions(evaluatedForHistory, logs);
+    await settlePendingPredictions(fetchJsonSafe, mapPool, logs);
+    const hist = loadPredictionHistory();
+    payload.backtestSummary = computeBacktestStats(hist.records);
+  } catch (btErr) {
+    logs.push(`[Backtest] Aviso: ${btErr.message}`);
+  }
 
   writeJsonFile(REAL_CACHE_PATH, payload);
   writeJsonFile(PUBLIC_REAL_CACHE_PATH, payload);
@@ -1670,9 +2234,17 @@ if (require.main === module) {
   });
 }
 
+async function settleBacktestOnly() {
+  loadEnv();
+  const logs = [];
+  const res = await settlePendingPredictions(fetchJsonSafe, mapPool, logs);
+  return { ...res, logs };
+}
+
 module.exports = {
   loadEnv,
   syncRealMatches,
+  settleBacktestOnly,
   loadCachedRealMatches,
   loadManualMatches,
   saveManualMatches

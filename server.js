@@ -1,6 +1,6 @@
 /**
- * server.js (v4.8)
- * Servidor local ApexStats v4.8 (Node.js 18+, ZERO dependências externas).
+ * server.js (v5.4.0)
+ * Servidor local ApexStats v5.4.0 (Node.js 18+, ZERO dependências externas).
  * - GET  /api/status        -> estado do servidor, APIs e chaves
  * - GET  /api/matches       -> jogos reais em cache + manuais + cálculos dos 3 Bots
  * - GET  /api/sync-stream   -> Sincronização em 2 tempos via SSE (Fase 1 Hoje+48h imediata -> Fase 2 completa)
@@ -18,10 +18,18 @@ const { URL } = require('url');
 const {
   loadEnv,
   syncRealMatches,
+  settleBacktestOnly,
   loadCachedRealMatches,
   loadManualMatches,
   saveManualMatches
 } = require('./collector');
+const {
+  loadPredictionHistory,
+  recordPreMatchPredictions,
+  manualSettlePrediction,
+  clearPredictionHistory,
+  computeBacktestStats
+} = require('./backtest');
 const { evaluateMatches } = require('./engine');
 const { ESPN_LEAGUES, MANUAL_LEAGUE_PRESETS } = require('./canonical');
 
@@ -32,6 +40,30 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const AUTO_SYNC_MINUTES = Number(process.env.AUTO_SYNC_MINUTES || 0);
 
 let isSyncing = false;
+
+const ROAD1000_PATH = path.join(__dirname, 'data', 'road1000-state.json');
+const PUBLIC_ROAD1000_PATH = path.join(__dirname, 'public', 'data', 'road1000-state.json');
+
+function loadRoad1000State() {
+  for (const p of [ROAD1000_PATH, PUBLIC_ROAD1000_PATH]) {
+    if (fs.existsSync(p)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
+        if (parsed && typeof parsed === 'object') return parsed;
+      } catch {}
+    }
+  }
+  return null;
+}
+
+function saveRoad1000State(obj) {
+  for (const p of [ROAD1000_PATH, PUBLIC_ROAD1000_PATH]) {
+    const dir = path.dirname(p);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(p, JSON.stringify(obj, null, 2), 'utf8');
+  }
+}
+
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -119,7 +151,7 @@ function buildCombinedPayload(queryParams, overrideMatches = null) {
 
   return {
     nodeConnected: true,
-    version: '4.8.0',
+    version: '5.4.0',
     isSyncing,
     syncedAt: cached?.syncedAt || null,
     durationSec: cached?.durationSec || null,
@@ -138,8 +170,10 @@ function buildCombinedPayload(queryParams, overrideMatches = null) {
     apiStatus: {
       espn: true,
       clubElo: cached?.apiStatus?.clubElo ?? true,
+      espnFootballStandings: cached?.apiStatus?.espnFootballStandings ?? true,
       openLigaDb: true,
       openTennis: cached?.apiStatus?.openTennis ?? true,
+      basketElo: cached?.apiStatus?.basketElo ?? true,
       theSportsDb: true,
       rss: true,
       apiSportsKeyConfigured: Boolean(process.env.API_SPORTS_KEY),
@@ -242,13 +276,14 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, {
       ok: true,
       nodeConnected: true,
-      version: '4.8.0',
+      version: '5.4.0',
       isSyncing,
       syncedAt: cached?.syncedAt || null,
       cachedCount: cached?.matches?.length || 0,
       apiStatus: {
         espn: true,
         clubElo: cached?.apiStatus?.clubElo ?? true,
+      espnFootballStandings: cached?.apiStatus?.espnFootballStandings ?? true,
         rss: true,
         apiSportsKeyConfigured: Boolean(process.env.API_SPORTS_KEY),
         footballDataKeyConfigured: Boolean(process.env.FOOTBALL_DATA_API_KEY),
@@ -330,6 +365,7 @@ const server = http.createServer(async (req, res) => {
       const newMatch = createManualMatchObject(body, 0);
       list.push(newMatch);
       saveManualMatches(list);
+      try { recordPreMatchPredictions(evaluateMatches([newMatch])); } catch {}
       return sendJson(res, 201, { ok: true, match: newMatch });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
@@ -352,6 +388,7 @@ const server = http.createServer(async (req, res) => {
         imported++;
       });
       saveManualMatches(list);
+      try { recordPreMatchPredictions(evaluateMatches(list.slice(-imported))); } catch {}
       return sendJson(res, 201, { ok: true, imported });
     } catch (err) {
       return sendJson(res, 400, { ok: false, error: err.message });
@@ -364,15 +401,33 @@ const server = http.createServer(async (req, res) => {
       if (!body.matchId || !body.bookmaker) {
         return sendJson(res, 400, { ok: false, error: 'Falta matchId ou corretora.' });
       }
+      const oH = Number(body.oddHome);
+      const oD = Number(body.oddDraw);
+      const oA = Number(body.oddAway);
+      const validTwo = body.isTwoWay && Number.isFinite(oH) && oH > 1.01 && Number.isFinite(oA) && oA > 1.01;
+      const validThree = !body.isTwoWay && Number.isFinite(oH) && oH > 1.01 && Number.isFinite(oD) && oD > 1.01 && Number.isFinite(oA) && oA > 1.01;
+      if (!validTwo && !validThree) {
+        return sendJson(res, 400, { ok: false, error: 'Odds inválidas (devem ser superiores a 1.01).' });
+      }
       const list = loadManualMatches();
-      const idx = list.findIndex(m => m.overrideTargetId === body.matchId);
       const bk = String(body.bookmaker).trim();
-      const oddObj = body.isTwoWay
-        ? { home: Number(body.oddHome), away: Number(body.oddAway) }
-        : { home: Number(body.oddHome), draw: Number(body.oddDraw), away: Number(body.oddAway) };
+      const oddObj = body.isTwoWay ? { home: +oH.toFixed(2), away: +oA.toFixed(2) } : { home: +oH.toFixed(2), draw: +oD.toFixed(2), away: +oA.toFixed(2) };
 
-      if (idx >= 0) list[idx].odds[bk] = oddObj;
-      else list.push({ overrideTargetId: body.matchId, odds: { [bk]: oddObj } });
+      // 1) Se for um jogo manual existente (ex.: Futsal), atualiza diretamente o próprio registo!
+      const directIdx = list.findIndex(m => m.id === body.matchId);
+      if (directIdx >= 0) {
+        list[directIdx].odds = { ...(list[directIdx].odds || {}), [bk]: oddObj };
+        list[directIdx].provenance = {
+          ...(list[directIdx].provenance || {}),
+          odds: 'REAL',
+          oddsNote: `Odds reais inseridas (${bk})`
+        };
+      } else {
+        // 2) Se for jogo vindo de API, guarda override associado ao matchId
+        const ovIdx = list.findIndex(m => m.overrideTargetId === body.matchId);
+        if (ovIdx >= 0) list[ovIdx].odds[bk] = oddObj;
+        else list.push({ overrideTargetId: body.matchId, odds: { [bk]: oddObj } });
+      }
       saveManualMatches(list);
       return sendJson(res, 200, { ok: true });
     } catch (err) {
@@ -381,10 +436,94 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname.startsWith('/api/manual-match/') && req.method === 'DELETE') {
-    const id = pathname.replace('/api/manual-match/', '');
-    const list = loadManualMatches().filter(m => m.id !== id);
+    const id = decodeURIComponent(pathname.replace('/api/manual-match/', ''));
+    const list = loadManualMatches().filter(m => m.id !== id && m.overrideTargetId !== id);
     saveManualMatches(list);
     return sendJson(res, 200, { ok: true });
+  }
+
+
+  // Endpoints de Backtesting & Histórico Real (v5.4)
+  if (pathname === '/api/backtest' && req.method === 'GET') {
+    const store = loadPredictionHistory();
+    return sendJson(res, 200, {
+      ok: true,
+      ...store,
+      stats: computeBacktestStats(store.records)
+    });
+  }
+
+  if (pathname === '/api/backtest/settle-auto' && (req.method === 'POST' || req.method === 'GET')) {
+    try {
+      const out = await settleBacktestOnly();
+      const store = loadPredictionHistory();
+      return sendJson(res, 200, {
+        ok: true,
+        settledNow: out.settled,
+        logs: out.logs,
+        ...store,
+        stats: computeBacktestStats(store.records)
+      });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
+  if (pathname === '/api/backtest/settle-manual' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const out = manualSettlePrediction(body.recordKey, body.winnerSide, body.scoreHome, body.scoreAway);
+      if (!out.ok) return sendJson(res, 400, out);
+      const store = loadPredictionHistory();
+      return sendJson(res, 200, {
+        ok: true,
+        ...store,
+        stats: computeBacktestStats(store.records)
+      });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  if (pathname === '/api/backtest/clear' && req.method === 'POST') {
+    const store = clearPredictionHistory();
+    return sendJson(res, 200, { ok: true, ...store, stats: computeBacktestStats(store.records) });
+  }
+
+
+  // Endpoints Desafio "Dos 10€ aos 1000€" (v5.4)
+  if (pathname === '/api/road1000' && req.method === 'GET') {
+    const saved = loadRoad1000State();
+    return sendJson(res, 200, { ok: true, state: saved });
+  }
+
+  if (pathname === '/api/road1000/save' && req.method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      if (!body || typeof body !== 'object') {
+        return sendJson(res, 400, { ok: false, error: 'Estado inválido.' });
+      }
+      body.updatedAt = new Date().toISOString();
+      saveRoad1000State(body);
+      return sendJson(res, 200, { ok: true, updatedAt: body.updatedAt });
+    } catch (err) {
+      return sendJson(res, 400, { ok: false, error: err.message });
+    }
+  }
+
+  if (pathname === '/data/road1000-state.json') {
+    if (fs.existsSync(ROAD1000_PATH)) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+      return fs.createReadStream(ROAD1000_PATH).pipe(res);
+    }
+  }
+
+  if (pathname === '/data/prediction-history.json') {
+    const p = path.join(__dirname, 'data', 'prediction-history.json');
+    if (fs.existsSync(p)) {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+      return fs.createReadStream(p).pipe(res);
+    }
   }
 
   // Servir ficheiros estáticos em public/ (e também /data/real-matches.json para testes de modo nuvem)
@@ -410,7 +549,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log('=======================================================');
-  console.log(`  ApexStats v4.8 (Smart Skip + SSE + ClubElo) ativo em:`);
+  console.log(`  ApexStats v5.4.0 (Smart Skip + SSE + ClubElo) ativo em:`);
   console.log(`  --> http://localhost:${PORT}`);
   console.log('=======================================================');
   if (AUTO_SYNC_MINUTES > 0) {

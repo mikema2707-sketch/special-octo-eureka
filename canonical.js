@@ -1,5 +1,5 @@
 /**
- * canonical.js (v4.6)
+ * canonical.js (v5.4)
  * - Normalização de nomes de equipas/jogadores (IDs canónicos)
  * - Classificação geográfica oficial:
  *     * TOP7: Portugal, Inglaterra, Espanha, Itália, Alemanha, França, Países Baixos
@@ -68,28 +68,28 @@ function getRegionZone(region) {
 
 const TEAM_ALIASES = {
   // Portugal — 1.ª e 2.ª Liga + Futsal + Basquetebol
-  'sporting cp': ['sporting', 'sporting lisbon', 'sporting clube de portugal', 'scp', 'leoes', 'sporting cp basket'],
-  'sl benfica': ['benfica', 'sport lisboa e benfica', 'slb', 'aguias', 'sl benfica basket'],
-  'fc porto': ['porto', 'futebol clube do porto', 'fcp', 'dragoes', 'fc porto basket'],
+  'sporting cp': ['sporting', 'sporting lisbon', 'sporting lisboa', 'sporting clube de portugal', 'scp', 'leoes', 'sporting cp basket'],
+  'sl benfica': ['benfica', 'sport lisboa e benfica', 'slb', 'aguias', 'sl benfica basket', 'benfica lisbon'],
+  'fc porto': ['porto', 'futebol clube do porto', 'fcp', 'dragoes', 'fc porto basket', 'porto fc'],
   'sc braga': ['braga', 'sporting braga', 'sporting clube de braga'],
-  'vitoria sc': ['vitoria guimaraes', 'vitoria de guimaraes', 'guimaraes'],
+  'vitoria sc': ['vitoria guimaraes', 'vitoria de guimaraes', 'guimaraes', 'vitoria sport clube'],
   'fc famalicao': ['famalicao'],
   'casa pia ac': ['casa pia'],
   'gil vicente fc': ['gil vicente'],
   'rio ave fc': ['rio ave'],
   'moreirense fc': ['moreirense'],
-  'santa clara': ['cd santa clara'],
-  'estoril praia': ['estoril', 'gd estoril praia'],
+  'santa clara': ['cd santa clara', 'santa clara azores'],
+  'estoril praia': ['estoril', 'gd estoril praia', 'estoril-praia'],
   'boavista fc': ['boavista'],
   'fc arouca': ['arouca'],
-  'cf estrela amadora': ['estrela amadora', 'estrela da amadora'],
-  'cd nacional': ['nacional', 'nacional madeira'],
+  'cf estrela amadora': ['estrela amadora', 'estrela da amadora', 'cf estrela da amadora', 'estrela'],
+  'cd nacional': ['nacional', 'nacional madeira', 'nacional da madeira', 'nacional funchal', 'cd nacional madeira', 'clube desportivo nacional'],
   'sc farense': ['farense'],
-  'avs futebol sad': ['avs', 'avs sad'],
+  'avs futebol sad': ['avs', 'avs sad', 'afs', 'afs vila das aves', 'aves'],
   'cd tondela': ['tondela'],
   'fc vizela': ['vizela'],
   'gd chaves': ['chaves'],
-  'fc alverca': ['alverca'],
+  'fc alverca': ['alverca', 'fc alverca sad'],
   'scu torreense': ['torreense'],
   'ud leiria': ['uniao de leiria', 'leiria'],
   'academico viseu': ['academico de viseu'],
@@ -425,14 +425,21 @@ for (const [canon, aliases] of Object.entries(TEAM_ALIASES)) {
   }
 }
 
+function stripTeamPrefix(rawName) {
+  const norm = stripAccents(rawName);
+  if (!norm) return '';
+  const stripped = norm
+    .replace(/\b(fc|cf|sc|sl|ac|cd|ud|afc|gd|ad|cr|ca|se|ec|rcd|rc|ss|ssc|as|us|fk|sk|bk|kv|jk|sv|if|vfb|vfl|tsg|fsv|ogc|rsc|krc|kaa|bsc|gnk|hnk|sad|club|clube)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return stripped || norm;
+}
+
 function canonicalizeName(rawName) {
   const norm = stripAccents(rawName);
   if (!norm) return '';
   if (ALIAS_INDEX.has(norm)) return ALIAS_INDEX.get(norm);
-  const stripped = norm
-    .replace(/\b(fc|cf|sc|ac|cd|ud|afc|gd|ad|cr|ca|se|ec|rcd|rc|ss|as|us|fk|sk|bk|kv|jk|sv|if)\b/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const stripped = stripTeamPrefix(norm);
   if (ALIAS_INDEX.has(stripped)) return ALIAS_INDEX.get(stripped);
   return stripped || norm;
 }
@@ -662,6 +669,7 @@ module.exports = {
   isTop7Region,
   getRegionZone,
   stripAccents,
+  stripTeamPrefix,
   canonicalizeName,
   makeMatchKey,
   teamsMatch,
