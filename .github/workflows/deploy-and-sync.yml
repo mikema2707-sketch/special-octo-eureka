@@ -1,4 +1,4 @@
-name: ApexStats v5.3 — Sync APIs, BasketElo, Backtest & Deploy GitHub Pages
+name: ApexStats v5.4 — Sync APIs, Standings, ClubElo, Backtest & Deploy GitHub Pages
 
 on:
   schedule:
@@ -10,6 +10,7 @@ on:
       - 'data/real-matches.json'
       - 'data/league-health.json'
       - 'data/basket-elo-cache.json'
+      - 'data/espn-football-standings-cache.json'
       - 'data/prediction-history.json'
       - 'data/road1000-state.json'
       - 'public/data/real-matches.json'
@@ -40,7 +41,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Recolher jogos reais + BasketElo MOV + Odds + Backtest Automático
+      - name: Recolher jogos reais + Standings + ClubElo + BasketElo + Odds + Backtest
         env:
           API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
           API_SPORTS_DAYS: '5'
@@ -63,7 +64,7 @@ jobs:
             fi
           done
           if ! git diff --staged --quiet; then
-            git commit -m "chore: sync matches & backtest v5.3"
+            git commit -m "chore: sync matches & backtest v5.4"
             git pull --rebase --autostash origin main || true
             git push origin HEAD:main
           fi
