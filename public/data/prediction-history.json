@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5.4,
-  "updatedAt": "2026-12-29T16:57:10.940Z",
-  "lastSettledAt": "2026-12-29T16:57:10.940Z",
+  "updatedAt": "2026-12-30T01:46:37.489Z",
+  "lastSettledAt": "2026-12-30T01:46:37.489Z",
   "records": [
     {
       "recordKey": "Basquetebol|2027-05-08|portland fire|phoenix mercury",
@@ -40,7 +40,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Basquetebol|2027-05-07|toronto tempo|washington mystics",
@@ -79,7 +79,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Basquetebol|2027-05-07|houston comets|new york liberty",
@@ -118,7 +118,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|aik|falkenbergs ff",
@@ -158,7 +158,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|djurgardens if|vasteras",
@@ -198,7 +198,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|brommapojkarna|kalmar ff",
@@ -238,7 +238,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|elfsborg|gais",
@@ -278,7 +278,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|ifk goteborg|ifk norrkoping",
@@ -318,7 +318,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|malmo ff|ik sirius",
@@ -358,7 +358,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|mjallby aif|hacken",
@@ -398,7 +398,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|orgryte is|hammarby",
@@ -416,13 +416,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        39.3,
+        40.6,
         28.3,
-        32.3
+        31.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Örgryte IS (1)",
-      "successRate": 39.3,
+      "successRate": 40.6,
       "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -438,7 +438,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|albania|finland",
@@ -478,7 +478,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|andorra|italy",
@@ -518,7 +518,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|greece|kazakhstan",
@@ -558,7 +558,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|kosovo|austria",
@@ -598,7 +598,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|liechtenstein|ukraine",
@@ -638,7 +638,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|luxembourg|lithuania",
@@ -678,7 +678,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|malta|scotland",
@@ -718,7 +718,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|moldova|gibraltar",
@@ -758,7 +758,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|northern ireland|montenegro",
@@ -798,7 +798,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|switzerland|latvia",
@@ -838,7 +838,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|azerbaijan|san marino",
@@ -878,7 +878,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|turkiye|slovakia",
@@ -918,7 +918,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-02-03|deportivo saprissa|chivas guadalajara",
@@ -958,7 +958,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-02-03|cavalry|tigres uanl",
@@ -998,7 +998,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-02-02|fc barcelona|atletico madrid",
@@ -1016,14 +1016,14 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        72.1,
-        15.6,
-        12.3
+        70.5,
+        16.1,
+        13.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Barcelona (1)",
-      "successRate": 72.1,
-      "stars": 5,
+      "successRate": 70.5,
+      "stars": 4,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -1038,7 +1038,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|aldosivi|almirante brown",
@@ -1078,7 +1078,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|argentinos juniors|sportivo italiano",
@@ -1096,13 +1096,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        49.7,
-        27,
-        23.3
+        50.9,
+        26.8,
+        22.3
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Argentinos Juniors (1)",
-      "successRate": 49.7,
+      "successRate": 50.9,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1118,7 +1118,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|atletico tucuman|ciudad de bolivar",
@@ -1158,7 +1158,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|banfield|talleres de remedios",
@@ -1198,7 +1198,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|barracas central|atlanta",
@@ -1238,7 +1238,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|belgrano cordoba|sacachispas",
@@ -1278,7 +1278,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|boca juniors|sportivo atenas",
@@ -1318,7 +1318,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|central cordoba santiago del estero|camioneros",
@@ -1358,7 +1358,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|defensa y justicia|colon santa fe",
@@ -1398,7 +1398,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|deportivo madryn|gimnasia y tiro salta",
@@ -1438,7 +1438,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|deportivo riestra|gimnasia y esgrima jujuy",
@@ -1478,7 +1478,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|estudiantes de la plata|arsenal sarandi",
@@ -1518,7 +1518,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|estudiantes de rio cuarto|ferro carril oeste",
@@ -1558,7 +1558,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|gimnasia mendoza|midland",
@@ -1598,7 +1598,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|gimnasia la plata|excursionistas",
@@ -1638,7 +1638,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|godoy cruz antonio tomba|colegiales",
@@ -1678,7 +1678,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|huracan|gimnasia chivilcoy",
@@ -1718,7 +1718,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|independiente|defensores de belgrano villa ramallo",
@@ -1758,7 +1758,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|independiente rivadavia|tristan suarez",
@@ -1798,7 +1798,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|instituto cordoba|deportivo moron",
@@ -1838,7 +1838,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|lanus|olimpo",
@@ -1878,7 +1878,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|newells old boys|canuelas",
@@ -1918,7 +1918,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|platense|berazategui",
@@ -1958,7 +1958,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|racing club|cipolletti",
@@ -1998,7 +1998,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|river plate|sol de america",
@@ -2016,13 +2016,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        59.5,
-        24.5,
-        16
+        60.7,
+        24.1,
+        15.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória River Plate (1)",
-      "successRate": 59.5,
+      "successRate": 60.7,
       "stars": 3,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -2038,7 +2038,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|rosario central|douglas haig",
@@ -2078,7 +2078,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|san lorenzo|kimberley de mar del plata",
@@ -2096,14 +2096,14 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        53.2,
-        26.3,
-        20.5
+        51.9,
+        26.6,
+        21.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória San Lorenzo (1)",
-      "successRate": 53.2,
-      "stars": 3,
+      "successRate": 51.9,
+      "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -2118,7 +2118,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|sarmiento junin|deportivo maipu",
@@ -2158,7 +2158,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|talleres cordoba|lujan",
@@ -2198,7 +2198,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|tigre|alvarado mar del plata",
@@ -2238,7 +2238,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|union santa fe|temperley",
@@ -2278,7 +2278,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|velez sarsfield|san martin de formosa",
@@ -2318,7 +2318,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.880Z"
     },
     {
       "recordKey": "Futebol|2027-01-15|brechin city|dundee",
@@ -2358,7 +2358,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-15|alebrijes de oaxaca|venados",
@@ -2398,7 +2398,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-09|atlas|leon",
@@ -2424,9 +2424,9 @@
       "pickLabel": "Vitória Atlas (1)",
       "successRate": 40.1,
       "stars": 1,
-      "bestOdd": 2.2,
+      "bestOdd": 2.15,
       "bestBookmaker": "DraftKings",
-      "evPct": -11.87,
+      "evPct": -13.87,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2438,7 +2438,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-09|juarez|cruz azul",
@@ -2478,7 +2478,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Soccer|2027-01-09|atlante|queretaro",
@@ -2518,7 +2518,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|bradford city|arsenal",
@@ -2536,17 +2536,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        53.5,
-        26.2,
-        20.3
+        47.3,
+        27.5,
+        25.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Bradford City (1)",
-      "successRate": 53.5,
-      "stars": 3,
+      "successRate": 47.3,
+      "stars": 2,
       "bestOdd": 14,
       "bestBookmaker": "DraftKings",
-      "evPct": 648.87,
+      "evPct": 562.05,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2558,7 +2558,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|leicester city|wigan athletic",
@@ -2576,17 +2576,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        46.6,
-        27.6,
-        25.9
+        49.9,
+        27,
+        23.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Leicester City (1)",
-      "successRate": 46.6,
+      "successRate": 49.9,
       "stars": 2,
       "bestOdd": 1.54,
       "bestBookmaker": "DraftKings",
-      "evPct": -28.29,
+      "evPct": -23.13,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2598,7 +2598,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|southampton|millwall",
@@ -2616,17 +2616,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45.6,
-        25.7,
-        28.6
+        44,
+        25.6,
+        30.3
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Southampton (1)",
-      "successRate": 45.6,
+      "successRate": 44,
       "stars": 2,
-      "bestOdd": 1.8,
+      "bestOdd": 1.77,
       "bestBookmaker": "DraftKings",
-      "evPct": -17.88,
+      "evPct": -22.1,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2638,7 +2638,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|wolverhampton wanderers|everton",
@@ -2656,17 +2656,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        66.6,
-        21.6,
-        11.8
+        56.1,
+        25.7,
+        18.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Wolverhampton Wanderers (1)",
-      "successRate": 66.6,
-      "stars": 4,
+      "successRate": 56.1,
+      "stars": 3,
       "bestOdd": 2.85,
       "bestBookmaker": "DraftKings",
-      "evPct": 89.91,
+      "evPct": 59.96,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2678,7 +2678,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|den bosch|de graafschap",
@@ -2717,7 +2717,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|eindhoven|jong az",
@@ -2756,7 +2757,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|volendam|helmond sport",
@@ -2795,7 +2797,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|jong psv|almere city",
@@ -2834,7 +2837,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|roda jc kerkrade|vvv venlo",
@@ -2873,7 +2877,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|rayo majadahonda|atletico madrid",
@@ -2891,13 +2896,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45.8,
-        27.7,
-        26.5
+        44.5,
+        27.9,
+        27.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Rayo Majadahonda (1)",
-      "successRate": 45.8,
+      "successRate": 44.5,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -2913,7 +2918,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-04|estoril praia|maritimo",
@@ -2953,7 +2958,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|vitoria sc|rio ave fc",
@@ -2993,7 +2998,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|manchester city|tottenham hotspur",
@@ -3051,17 +3056,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        34.9,
+        36.2,
         26.9,
-        38.2
+        36.9
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Académico de Viseu (2)",
-      "successRate": 38.2,
+      "successRate": 36.9,
       "stars": 1,
-      "bestOdd": 2.82,
-      "bestBookmaker": "Betfair",
-      "evPct": 7.66,
+      "bestOdd": 2.81,
+      "bestBookmaker": "Marathon Bet",
+      "evPct": 3.64,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3073,7 +3078,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|st mirren|aberdeen",
@@ -3091,17 +3096,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        36.4,
+        37.7,
         25.9,
-        37.7
+        36.4
       ],
-      "bestIdx": 2,
-      "pickLabel": "Vitória Aberdeen (2)",
+      "bestIdx": 0,
+      "pickLabel": "Vitória St Mirren (1)",
       "successRate": 37.7,
       "stars": 1,
-      "bestOdd": 2.75,
-      "bestBookmaker": "William Hill",
-      "evPct": 3.79,
+      "bestOdd": 2.4,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": -9.5,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3113,7 +3118,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|chelsea|newcastle united",
@@ -3156,6 +3161,45 @@
       "updatedAt": "2026-12-29T16:57:10.809Z"
     },
     {
+      "recordKey": "Futebol|2027-01-03|bengaluru|kerala blasters",
+      "matchId": "espn_soccer_ind.1_401925376",
+      "espnPath": "soccer/ind.1",
+      "dataOrigin": "REAL_API",
+      "category": "Futebol",
+      "region": "Índia",
+      "league": "Indian Super League (ISL)",
+      "date": "2027-01-03T14:00Z",
+      "home": "Bengaluru FC",
+      "away": "Kerala Blasters FC",
+      "isTwoWay": false,
+      "statsReal": true,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        50,
+        27.6,
+        22.4
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Bengaluru FC (1)",
+      "successRate": 50,
+      "stars": 2,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
       "recordKey": "Futebol|2027-01-03|rangers|celtic",
       "matchId": "oddsapi_9c02cfb2ee8b4e935da3fabc7c1d733e",
       "espnPath": "soccer/sco.1",
@@ -3171,17 +3215,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        47.9,
-        24.9,
-        27.2
+        39.2,
+        25.6,
+        35.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Rangers (1)",
-      "successRate": 47.9,
-      "stars": 2,
-      "bestOdd": 1.92,
-      "bestBookmaker": "1xBet",
-      "evPct": -8.09,
+      "successRate": 39.2,
+      "stars": 1,
+      "bestOdd": 1.93,
+      "bestBookmaker": "BetOnline.ag",
+      "evPct": -24.4,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3193,7 +3237,46 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
+    },
+    {
+      "recordKey": "Futebol|2027-01-03|east bengal|odisha",
+      "matchId": "espn_soccer_ind.1_401925377",
+      "espnPath": "soccer/ind.1",
+      "dataOrigin": "REAL_API",
+      "category": "Futebol",
+      "region": "Índia",
+      "league": "Indian Super League (ISL)",
+      "date": "2027-01-03T11:30Z",
+      "home": "East Bengal FC",
+      "away": "Odisha FC",
+      "isTwoWay": false,
+      "statsReal": true,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        53.7,
+        26,
+        20.3
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória East Bengal FC (1)",
+      "successRate": 53.7,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Basquetebol|2027-01-02|texas longhorns|florida gators",
@@ -3231,7 +3314,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|sporting cp|santa clara",
@@ -3249,17 +3333,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45.6,
-        26.4,
-        27.9
+        43,
+        26.6,
+        30.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Sporting Lisbon (1)",
-      "successRate": 45.6,
-      "stars": 2,
-      "bestOdd": 1.28,
-      "bestBookmaker": "BetOnline.ag",
-      "evPct": -41.58,
+      "successRate": 43,
+      "stars": 1,
+      "bestOdd": 1.35,
+      "bestBookmaker": "Pinnacle",
+      "evPct": -41.95,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3271,7 +3355,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|espanyol|fc barcelona",
@@ -3289,17 +3373,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        20.5,
-        25.1,
-        54.4
+        21,
+        25.2,
+        53.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Barcelona (2)",
-      "successRate": 54.4,
+      "successRate": 53.8,
       "stars": 3,
       "bestOdd": 1.17,
       "bestBookmaker": "DraftKings",
-      "evPct": -36.32,
+      "evPct": -37.06,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3311,7 +3395,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|granada cf|almeria",
@@ -3351,7 +3435,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|as monaco|ogc nice",
@@ -3391,7 +3475,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|fc lorient|aj auxerre",
@@ -3417,9 +3501,9 @@
       "pickLabel": "Vitória Lorient (1)",
       "successRate": 51.6,
       "stars": 2,
-      "bestOdd": 1.74,
+      "bestOdd": 1.71,
       "bestBookmaker": "DraftKings",
-      "evPct": -10.2,
+      "evPct": -11.75,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3431,7 +3515,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|toulouse fc|angers",
@@ -3449,17 +3533,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        51.3,
-        26.3,
-        22.4
+        52.6,
+        26,
+        21.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Toulouse (1)",
-      "successRate": 51.3,
-      "stars": 2,
+      "successRate": 52.6,
+      "stars": 3,
       "bestOdd": 1.5,
       "bestBookmaker": "DraftKings",
-      "evPct": -23,
+      "evPct": -21.08,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3471,7 +3555,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|troyes|stade rennais",
@@ -3511,7 +3595,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|monza|ac milan",
@@ -3529,17 +3613,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        22.6,
-        25.8,
-        51.6
+        29.6,
+        27,
+        43.4
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória AC Milan (2)",
-      "successRate": 51.6,
-      "stars": 2,
+      "successRate": 43.4,
+      "stars": 1,
       "bestOdd": 1.69,
       "bestBookmaker": "DraftKings",
-      "evPct": -12.84,
+      "evPct": -26.67,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3551,7 +3635,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|clermont foot|pau",
@@ -3591,7 +3675,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|dijon fco|fc nantes",
@@ -3631,7 +3715,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|dunkerque|boulogne",
@@ -3671,7 +3755,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|grenoble|sochaux",
@@ -3711,7 +3795,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|montpellier|guingamp",
@@ -3751,7 +3835,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|rodez aveyron|red star 93",
@@ -3791,7 +3875,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|real sociedad|osasuna",
@@ -3809,17 +3893,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        42.7,
-        26.6,
-        30.8
+        44,
+        26.5,
+        29.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Real Sociedad (1)",
-      "successRate": 42.7,
-      "stars": 1,
+      "successRate": 44,
+      "stars": 2,
       "bestOdd": 1.65,
       "bestBookmaker": "DraftKings",
-      "evPct": -29.62,
+      "evPct": -27.44,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3831,7 +3915,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|real valladolid|burgos",
@@ -3871,7 +3955,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|afc bournemouth|aston villa",
@@ -3929,17 +4013,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        42.7,
-        26.8,
-        30.6
+        45.3,
+        26.5,
+        28.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória AS Roma (1)",
-      "successRate": 42.7,
-      "stars": 1,
+      "successRate": 45.3,
+      "stars": 2,
       "bestOdd": 1.43,
       "bestBookmaker": "DraftKings",
-      "evPct": -39.01,
+      "evPct": -35.23,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3951,7 +4035,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|stade brestois|olympique marseille",
@@ -3991,7 +4075,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|levante ud|valencia",
@@ -4009,17 +4093,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        29.2,
-        28.4,
-        42.5
+        28,
+        28.2,
+        43.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Valencia (2)",
-      "successRate": 42.5,
+      "successRate": 43.8,
       "stars": 1,
       "bestOdd": 2.8,
       "bestBookmaker": "DraftKings",
-      "evPct": 18.91,
+      "evPct": 22.54,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4031,7 +4115,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|girona|sabadell",
@@ -4071,7 +4155,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|stockport county|burton albion",
@@ -4209,17 +4293,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        49.9,
-        27.1,
-        23
+        48.6,
+        27.3,
+        24.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Falkirk F.C. (1)",
-      "successRate": 49.9,
+      "successRate": 48.6,
       "stars": 2,
       "bestOdd": 2.9,
       "bestBookmaker": "1xBet",
-      "evPct": 44.63,
+      "evPct": 40.89,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4231,7 +4315,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|heart of midlothian|kilmarnock",
@@ -4271,7 +4355,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|motherwell|st johnstone",
@@ -4289,17 +4373,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        41.7,
+        43,
         25.5,
-        32.8
+        31.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Motherwell (1)",
-      "successRate": 41.7,
+      "successRate": 43,
       "stars": 1,
       "bestOdd": 1.87,
       "bestBookmaker": "1xBet",
-      "evPct": -22.03,
+      "evPct": -19.52,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4311,7 +4395,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|arsenal|ipswich town",
@@ -4609,17 +4693,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        18.2,
-        24.5,
-        57.3
+        17.3,
+        24.2,
+        58.5
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Lazio (2)",
-      "successRate": 57.3,
+      "successRate": 58.5,
       "stars": 3,
       "bestOdd": 1.95,
       "bestBookmaker": "DraftKings",
-      "evPct": 11.75,
+      "evPct": 14.12,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4631,7 +4715,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|torino|venezia",
@@ -4649,17 +4733,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        44.5,
-        26.7,
-        28.8
+        45.8,
+        26.6,
+        27.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Torino (1)",
-      "successRate": 44.5,
+      "successRate": 45.8,
       "stars": 2,
       "bestOdd": 2.2,
       "bestBookmaker": "DraftKings",
-      "evPct": -2.15,
+      "evPct": 0.76,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4671,7 +4755,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|rayo vallecano|atletico madrid",
@@ -4689,17 +4773,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        32.7,
+        31.4,
         26.8,
-        40.5
+        41.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Atlético Madrid (2)",
-      "successRate": 40.5,
+      "successRate": 41.8,
       "stars": 1,
       "bestOdd": 1.71,
       "bestBookmaker": "DraftKings",
-      "evPct": -30.77,
+      "evPct": -28.51,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4711,7 +4795,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|eibar|real sociedad ii",
@@ -4729,17 +4813,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        51.5,
-        26,
-        22.5
+        50.2,
+        26.3,
+        23.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Eibar (1)",
-      "successRate": 51.5,
+      "successRate": 50.2,
       "stars": 2,
       "bestOdd": 1.65,
       "bestBookmaker": "DraftKings",
-      "evPct": -15.04,
+      "evPct": -17.17,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4751,7 +4835,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|dundee|dundee united",
@@ -4791,7 +4875,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|brighton hove albion|manchester united",
@@ -4849,17 +4933,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        40.2,
-        26.7,
-        33.1
+        42.8,
+        26.5,
+        30.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Cagliari (1)",
-      "successRate": 40.2,
+      "successRate": 42.8,
       "stars": 1,
-      "bestOdd": 2.65,
+      "bestOdd": 2.6,
       "bestBookmaker": "DraftKings",
-      "evPct": 6.52,
+      "evPct": 11.37,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4871,7 +4955,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2027-01-01|leeds united|everton",
@@ -6191,7 +6275,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-31|al kholood|al hazem",
@@ -6231,7 +6315,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-31|al ettifaq|al fayha",
@@ -6271,7 +6355,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-31|felgueiras 1932|cf estrela amadora",
@@ -6289,13 +6373,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45,
-        27.8,
-        27.2
+        46.3,
+        27.6,
+        26.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Felgueiras 1932 (1)",
-      "successRate": 45,
+      "successRate": 46.3,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -6311,7 +6395,83 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|memphis tigers|east carolina pirates",
+      "matchId": "oddsapi_4ef7ef261aba132dfaba7102a485ae99",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T02:30:00Z",
+      "home": "Memphis Tigers",
+      "away": "East Carolina Pirates",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Memphis Tigers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.04,
+      "bestBookmaker": "GTbets",
+      "evPct": -35.53,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|utah jazz|new york knicks",
+      "matchId": "oddsapi_3a1916abebfd93832e2e4509c09135a8",
+      "espnPath": "basketball/nba",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "date": "2026-12-31T02:10:00Z",
+      "home": "Utah Jazz",
+      "away": "New York Knicks",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        37.2,
+        62.8
+      ],
+      "bestIdx": 1,
+      "pickLabel": "Vitória New York Knicks",
+      "successRate": 62.8,
+      "stars": 4,
+      "bestOdd": 1.57,
+      "bestBookmaker": "1xBet",
+      "evPct": -1.4,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Soccer|2026-12-31|cartagines|deportivo saprissa",
@@ -6351,7 +6511,1375 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|siu edwardsville cougars|lindenwood lions",
+      "matchId": "oddsapi_05fba81f657a7476a1c21368034063a0",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T02:00:00Z",
+      "home": "SIU-Edwardsville Cougars",
+      "away": "Lindenwood Lions",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória SIU-Edwardsville Cougars",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.4,
+      "bestBookmaker": "GTbets",
+      "evPct": -13.21,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|tenn martin skyhawks|morehead st eagles",
+      "matchId": "oddsapi_fdb88538dbdb99b3b20d4597662d98dc",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T02:00:00Z",
+      "home": "Tenn-Martin Skyhawks",
+      "away": "Morehead St Eagles",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Tenn-Martin Skyhawks",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.12,
+      "bestBookmaker": "888sport",
+      "evPct": -30.57,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|arkansas little rock trojans|stetson hatters",
+      "matchId": "oddsapi_24bb824262934fb60ea4fce713f4be38",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "Arkansas-Little Rock Trojans",
+      "away": "Stetson Hatters",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Arkansas-Little Rock Trojans",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.34,
+      "bestBookmaker": "1xBet",
+      "evPct": -16.93,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|wisconsin badgers|colorado st rams",
+      "matchId": "oddsapi_b6f65630e4960c711e5b181abe56a337",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "Wisconsin Badgers",
+      "away": "Colorado St Rams",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Wisconsin Badgers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.22,
+      "bestBookmaker": "GTbets",
+      "evPct": -24.37,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|loyola chi ramblers|gw revolutionaries",
+      "matchId": "oddsapi_05df6f0820408b5569146323c81e0bbf",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "Loyola (Chi) Ramblers",
+      "away": "GW Revolutionaries",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Loyola (Chi) Ramblers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.4,
+      "bestBookmaker": "GTbets",
+      "evPct": 48.79,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|georgetown hoyas|xavier musketeers",
+      "matchId": "oddsapi_7597e7ce31ae87b2bdb91812e87cfaf6",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "Georgetown Hoyas",
+      "away": "Xavier Musketeers",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Georgetown Hoyas",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.2,
+      "bestBookmaker": "888sport",
+      "evPct": 36.39,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|virginia tech hokies|louisville cardinals",
+      "matchId": "oddsapi_d97bd6e3adb2652a3e83ae69b18e92bb",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "Virginia Tech Hokies",
+      "away": "Louisville Cardinals",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Virginia Tech Hokies",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2,
+      "bestBookmaker": "888sport",
+      "evPct": 23.99,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|tulsa golden hurricane|south florida bulls",
+      "matchId": "oddsapi_a84c7be9c69125bf8407245768bb0ea5",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "Tulsa Golden Hurricane",
+      "away": "South Florida Bulls",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Tulsa Golden Hurricane",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.59,
+      "bestBookmaker": "GTbets",
+      "evPct": -1.43,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|st bonaventure bonnies|vcu rams",
+      "matchId": "oddsapi_21e3ee7b8471f99224a410b92d4d22c8",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T01:00:00Z",
+      "home": "St. Bonaventure Bonnies",
+      "away": "VCU Rams",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        63.6,
+        36.4
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória St. Bonaventure Bonnies",
+      "successRate": 63.6,
+      "stars": 4,
+      "bestOdd": 3.3,
+      "bestBookmaker": "GTbets",
+      "evPct": 110.01,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|georgia tech yellow jackets|duke blue devils",
+      "matchId": "oddsapi_b03bb31a8f8c5b7a9caa90957425dc63",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:30:00Z",
+      "home": "Georgia Tech Yellow Jackets",
+      "away": "Duke Blue Devils",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Georgia Tech Yellow Jackets",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 15,
+      "bestBookmaker": "1xBet",
+      "evPct": 829.91,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|uab blazers|tulane green wave",
+      "matchId": "oddsapi_ee61d6b96d1d5e521c6beed90d57b651",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:30:00Z",
+      "home": "UAB Blazers",
+      "away": "Tulane Green Wave",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória UAB Blazers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.45,
+      "bestBookmaker": "GTbets",
+      "evPct": -10.11,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|detroit pistons|new orleans pelicans",
+      "matchId": "oddsapi_9a72878e17a23550f37b45ef493181a6",
+      "espnPath": "basketball/nba",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "date": "2026-12-31T00:10:00Z",
+      "home": "Detroit Pistons",
+      "away": "New Orleans Pelicans",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        83.8,
+        16.2
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Detroit Pistons",
+      "successRate": 83.8,
+      "stars": 5,
+      "bestOdd": 1.27,
+      "bestBookmaker": "Coolbet",
+      "evPct": 6.48,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|bucknell bison|colgate raiders",
+      "matchId": "oddsapi_3e00f8daf5646955b7505f170fcb7e1a",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Bucknell Bison",
+      "away": "Colgate Raiders",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Bucknell Bison",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.38,
+      "bestBookmaker": "888sport",
+      "evPct": 47.55,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|cleveland st vikings|wright st raiders",
+      "matchId": "oddsapi_ae9b64d0b616bb0978ab3a2382e9d788",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Cleveland St Vikings",
+      "away": "Wright St Raiders",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Cleveland St Vikings",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 5.15,
+      "bestBookmaker": "GTbets",
+      "evPct": 219.27,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|duquesne dukes|davidson wildcats",
+      "matchId": "oddsapi_ce7908bac7412801597cebd56c3202ef",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Duquesne Dukes",
+      "away": "Davidson Wildcats",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Duquesne Dukes",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.25,
+      "bestBookmaker": "888sport",
+      "evPct": 39.49,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|dayton flyers|la salle explorers",
+      "matchId": "oddsapi_c530b1b65a99ac9c576bb470de3571bd",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Dayton Flyers",
+      "away": "La Salle Explorers",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Dayton Flyers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.16,
+      "bestBookmaker": "GTbets",
+      "evPct": -28.09,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|detroit mercy titans|milwaukee panthers",
+      "matchId": "oddsapi_c2c9b60cd7575501352c9509eb74c523",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Detroit Mercy Titans",
+      "away": "Milwaukee Panthers",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Detroit Mercy Titans",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.75,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 70.48,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|fordham rams|saint louis billikens",
+      "matchId": "oddsapi_b3c8f58056fd5598d4112165c6e6546b",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Fordham Rams",
+      "away": "Saint Louis Billikens",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Fordham Rams",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 3,
+      "bestBookmaker": "GTbets",
+      "evPct": 85.98,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|fort wayne mastodons|robert morris colonials",
+      "matchId": "oddsapi_b6665af14fcd25831e00dfcdaa318476",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Fort Wayne Mastodons",
+      "away": "Robert Morris Colonials",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Fort Wayne Mastodons",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.77,
+      "bestBookmaker": "GTbets",
+      "evPct": 9.73,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|george mason patriots|richmond spiders",
+      "matchId": "oddsapi_84b6cccc3ed513496d9f898f63022dbd",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "George Mason Patriots",
+      "away": "Richmond Spiders",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória George Mason Patriots",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.29,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": -20.03,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|oakland golden grizzlies|green bay phoenix",
+      "matchId": "oddsapi_0edf66e5f69462706f2305a040983eba",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Oakland Golden Grizzlies",
+      "away": "Green Bay Phoenix",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Oakland Golden Grizzlies",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.78,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 10.35,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|northern kentucky norse|iupui jaguars",
+      "matchId": "oddsapi_0678f1aa2dd861b3b69bf765dbbe6d00",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Northern Kentucky Norse",
+      "away": "IUPUI Jaguars",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Northern Kentucky Norse",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.77,
+      "bestBookmaker": "GTbets",
+      "evPct": 9.73,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|saint josephs hawks|rhode island rams",
+      "matchId": "oddsapi_9ff8549dec644c513535e258297155bc",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "Saint Joseph's Hawks",
+      "away": "Rhode Island Rams",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Saint Joseph's Hawks",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.37,
+      "bestBookmaker": "1xBet",
+      "evPct": -15.07,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-31|unc greensboro spartans|the citadel bulldogs",
+      "matchId": "oddsapi_66b2e5d222ec90e82c91cf4d4666afd8",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-31T00:00:00Z",
+      "home": "UNC Greensboro Spartans",
+      "away": "The Citadel Bulldogs",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória UNC Greensboro Spartans",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.38,
+      "bestBookmaker": "GTbets",
+      "evPct": -14.45,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|massachusetts minutemen|akron zips",
+      "matchId": "oddsapi_c12c5da2115b0e271701aaddfc8defad",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "Massachusetts Minutemen",
+      "away": "Akron Zips",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Massachusetts Minutemen",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.5,
+      "bestBookmaker": "888sport",
+      "evPct": 54.99,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|mercer bears|east tennessee st buccaneers",
+      "matchId": "oddsapi_91c1c3f8692bfac9d560925201843624",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "Mercer Bears",
+      "away": "East Tennessee St Buccaneers",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Mercer Bears",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.88,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 16.55,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|vmi keydets|furman paladins",
+      "matchId": "oddsapi_deccfbce2c7a184ec3803890ef7b91da",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "VMI Keydets",
+      "away": "Furman Paladins",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória VMI Keydets",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 3.5,
+      "bestBookmaker": "888sport",
+      "evPct": 116.98,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|youngstown st penguins|northern illinois huskies",
+      "matchId": "oddsapi_db76d2746786b92418b27ebb1d7d988c",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "Youngstown St Penguins",
+      "away": "Northern Illinois Huskies",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Youngstown St Penguins",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2,
+      "bestBookmaker": "888sport",
+      "evPct": 23.99,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|providence friars|st johns red storm",
+      "matchId": "oddsapi_2764240820c0c005cef65215754e7a2a",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "Providence Friars",
+      "away": "St. John's Red Storm",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Providence Friars",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.45,
+      "bestBookmaker": "GTbets",
+      "evPct": 51.89,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|purdue boilermakers|usc trojans",
+      "matchId": "oddsapi_780d50eeefb940e559a74ad29d46f04c",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "Purdue Boilermakers",
+      "away": "USC Trojans",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Purdue Boilermakers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.74,
+      "bestBookmaker": "GTbets",
+      "evPct": 7.87,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|wofford terriers|tennessee tech golden eagles",
+      "matchId": "oddsapi_836f799712f830b9b358c7b5be9b69ef",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T23:00:00Z",
+      "home": "Wofford Terriers",
+      "away": "Tennessee Tech Golden Eagles",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Wofford Terriers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 4.3,
+      "bestBookmaker": "GTbets",
+      "evPct": 166.57,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|lehigh mountain hawks|american eagles",
+      "matchId": "oddsapi_f397a9535619951b45220373042e8089",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T21:30:00Z",
+      "home": "Lehigh Mountain Hawks",
+      "away": "American Eagles",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Lehigh Mountain Hawks",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.33,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 44.45,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|north carolina tar heels|california golden bears",
+      "matchId": "oddsapi_0cff87c57d74df82fc0789de3999da67",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T21:00:00Z",
+      "home": "North Carolina Tar Heels",
+      "away": "California Golden Bears",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória North Carolina Tar Heels",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.45,
+      "bestBookmaker": "1xBet",
+      "evPct": -10.11,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|depaul blue demons|seton hall pirates",
+      "matchId": "oddsapi_86b43b2b0e29d05060cbbaba86e76dea",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T21:00:00Z",
+      "home": "DePaul Blue Demons",
+      "away": "Seton Hall Pirates",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória DePaul Blue Demons",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.51,
+      "bestBookmaker": "GTbets",
+      "evPct": -6.39,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|navy midshipmen|lafayette leopards",
+      "matchId": "oddsapi_750558bd4fb2b6fa722fcf86d413fd64",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T21:00:00Z",
+      "home": "Navy Midshipmen",
+      "away": "Lafayette Leopards",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Navy Midshipmen",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.91,
+      "bestBookmaker": "GTbets",
+      "evPct": 18.41,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|ohio state buckeyes|oregon ducks",
+      "matchId": "oddsapi_4b988155bd3c386c683efb2ccea42783",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T21:00:00Z",
+      "home": "Ohio State Buckeyes",
+      "away": "Oregon Ducks",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Ohio State Buckeyes",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.21,
+      "bestBookmaker": "GTbets",
+      "evPct": -24.99,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Futebol|2026-12-30|estoril praia|fc alverca",
@@ -6377,9 +7905,9 @@
       "pickLabel": "Vitória Alverca (2)",
       "successRate": 45.8,
       "stars": 2,
-      "bestOdd": 2.9,
+      "bestOdd": 2.82,
       "bestBookmaker": "Betfair",
-      "evPct": 32.72,
+      "evPct": 29.06,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6391,7 +7919,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|aston villa|liverpool",
@@ -6489,17 +8017,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        38.6,
-        27.5,
-        33.9
+        37.3,
+        27.6,
+        35.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Aberdeen (1)",
-      "successRate": 38.6,
+      "successRate": 37.3,
       "stars": 1,
-      "bestOdd": 2.28,
+      "bestOdd": 2.3,
       "bestBookmaker": "Betfair",
-      "evPct": -11.99,
+      "evPct": -14.18,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6511,7 +8039,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|dundee united|celtic",
@@ -6529,17 +8057,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        32.9,
-        27.1,
-        40
+        27.5,
+        26.6,
+        45.9
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Celtic (2)",
-      "successRate": 40,
-      "stars": 1,
-      "bestOdd": 1.53,
-      "bestBookmaker": "Betfair",
-      "evPct": -38.87,
+      "successRate": 45.9,
+      "stars": 2,
+      "bestOdd": 1.55,
+      "bestBookmaker": "Matchbook",
+      "evPct": -28.89,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6551,7 +8079,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|hibernian|st mirren",
@@ -6569,17 +8097,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        35.3,
+        36.6,
         27,
-        37.7
+        36.4
       ],
-      "bestIdx": 2,
-      "pickLabel": "Vitória St Mirren (2)",
-      "successRate": 37.7,
+      "bestIdx": 0,
+      "pickLabel": "Vitória Hibernian (1)",
+      "successRate": 36.6,
       "stars": 1,
-      "bestOdd": 4.8,
+      "bestOdd": 1.81,
       "bestBookmaker": "Betfair",
-      "evPct": 80.84,
+      "evPct": -33.8,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6591,7 +8119,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|kilmarnock|falkirk",
@@ -6631,7 +8159,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|rangers|dundee",
@@ -6649,17 +8177,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        65.7,
-        21.1,
-        13.2
+        64.6,
+        21.5,
+        13.9
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Rangers (1)",
-      "successRate": 65.7,
+      "successRate": 64.6,
       "stars": 4,
-      "bestOdd": 1.16,
-      "bestBookmaker": "Matchbook",
-      "evPct": -23.77,
+      "bestOdd": 1.15,
+      "bestBookmaker": "Betfair",
+      "evPct": -25.7,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6671,7 +8199,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|st johnstone|heart of midlothian",
@@ -6697,9 +8225,9 @@
       "pickLabel": "Vitória Heart of Midlothian (2)",
       "successRate": 47.4,
       "stars": 2,
-      "bestOdd": 1.63,
+      "bestOdd": 1.65,
       "bestBookmaker": "Betfair",
-      "evPct": -22.67,
+      "evPct": -21.72,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6711,7 +8239,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Futebol|2026-12-30|fulham|arsenal",
@@ -6914,6 +8442,272 @@
       "updatedAt": "2026-12-29T16:57:10.809Z"
     },
     {
+      "recordKey": "Basquetebol|2026-12-30|holy cross crusaders|army knights",
+      "matchId": "oddsapi_08e77b553fb4b5de101f719cc9f75643",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T19:00:00Z",
+      "home": "Holy Cross Crusaders",
+      "away": "Army Knights",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Holy Cross Crusaders",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.6,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 61.18,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|loyola md greyhounds|boston univ terriers",
+      "matchId": "oddsapi_690daf178d311ddb8c22afa08abb374d",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T19:00:00Z",
+      "home": "Loyola (MD) Greyhounds",
+      "away": "Boston Univ. Terriers",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Loyola (MD) Greyhounds",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 5.5,
+      "bestBookmaker": "888sport",
+      "evPct": 240.97,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|nebraska cornhuskers|new haven chargers",
+      "matchId": "oddsapi_566d7d86ba42b5b95fb279546ff39e19",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T19:00:00Z",
+      "home": "Nebraska Cornhuskers",
+      "away": "New Haven Chargers",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Nebraska Cornhuskers",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|notre dame fighting irish|stanford cardinal",
+      "matchId": "oddsapi_3bf5567076eaaa5d77a8cb018669847b",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T19:00:00Z",
+      "home": "Notre Dame Fighting Irish",
+      "away": "Stanford Cardinal",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Notre Dame Fighting Irish",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.44,
+      "bestBookmaker": "GTbets",
+      "evPct": -10.73,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|rice owls|temple owls",
+      "matchId": "oddsapi_6e6b797aac4d4e0fee358396a090cf80",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T19:00:00Z",
+      "home": "Rice Owls",
+      "away": "Temple Owls",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Rice Owls",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 2.14,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 32.67,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|western carolina catamounts|chattanooga mocs",
+      "matchId": "oddsapi_b5684e4149607193eb33e9e7e5197796",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T18:00:00Z",
+      "home": "Western Carolina Catamounts",
+      "away": "Chattanooga Mocs",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Western Carolina Catamounts",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": 1.69,
+      "bestBookmaker": "1xBet",
+      "evPct": 4.77,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2026-12-30|michigan wolverines|toledo rockets",
+      "matchId": "oddsapi_b0732a47646e91d377edad67fded109c",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2026-12-30T17:00:00Z",
+      "home": "Michigan Wolverines",
+      "away": "Toledo Rockets",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        62,
+        38
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Michigan Wolverines",
+      "successRate": 62,
+      "stars": 4,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2026-12-30T01:46:36.879Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
       "recordKey": "Basquetebol|2026-12-30|los angeles lakers|houston rockets",
       "matchId": "oddsapi_d71e6cdb6fb61191229763c7fbf314cb",
       "espnPath": "basketball/nba",
@@ -6936,9 +8730,9 @@
       "pickLabel": "Vitória Los Angeles Lakers",
       "successRate": 54.4,
       "stars": 3,
-      "bestOdd": 2.36,
-      "bestBookmaker": "Matchbook",
-      "evPct": 28.5,
+      "bestOdd": 2.34,
+      "bestBookmaker": "Betfair",
+      "evPct": 27.41,
       "recordedAt": "2026-12-29T03:29:33.051Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6950,7 +8744,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|portland trail blazers|brooklyn nets",
@@ -6975,9 +8769,9 @@
       "pickLabel": "Vitória Portland Trail Blazers",
       "successRate": 74,
       "stars": 5,
-      "bestOdd": 1.34,
+      "bestOdd": 1.3,
       "bestBookmaker": "Betfair",
-      "evPct": -0.8,
+      "evPct": -3.76,
       "recordedAt": "2026-12-29T03:29:33.051Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6989,7 +8783,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-29T16:57:10.809Z"
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|sacramento kings|philadelphia 76ers",
@@ -7014,9 +8808,9 @@
       "pickLabel": "Vitória Philadelphia 76ers",
       "successRate": 77.8,
       "stars": 5,
-      "bestOdd": 1.29,
-      "bestBookmaker": "Matchbook",
-      "evPct": 0.38,
+      "bestOdd": 1.32,
+      "bestBookmaker": "Betfair",
+      "evPct": 2.72,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7027,7 +8821,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|ucla bruins|san diego state aztecs",
@@ -7052,9 +8847,9 @@
       "pickLabel": "Vitória UCLA Bruins",
       "successRate": 65.6,
       "stars": 4,
-      "bestOdd": 1.22,
-      "bestBookmaker": "DraftKings",
-      "evPct": -19.99,
+      "bestOdd": 1.23,
+      "bestBookmaker": "Draft Kings",
+      "evPct": -19.33,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7065,7 +8860,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|utah utes|air force falcons",
@@ -7091,7 +8887,7 @@
       "successRate": 62,
       "stars": 4,
       "bestOdd": 1.14,
-      "bestBookmaker": "Pinnacle",
+      "bestBookmaker": "BetOnline.ag",
       "evPct": -29.33,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
@@ -7103,7 +8899,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|alabama crimson tide|samford bulldogs",
@@ -7141,7 +8938,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|loyola marymount lions|pepperdine waves",
@@ -7166,9 +8964,9 @@
       "pickLabel": "Vitória Loyola Marymount Lions",
       "successRate": 62,
       "stars": 4,
-      "bestOdd": 2.3,
-      "bestBookmaker": "Unibet (NL)",
-      "evPct": 42.59,
+      "bestOdd": 2.25,
+      "bestBookmaker": "BetOnline.ag",
+      "evPct": 39.49,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7179,7 +8977,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|nevada wolf pack|south dakota st jackrabbits",
@@ -7217,7 +9016,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|saint marys gaels|princeton tigers",
@@ -7255,7 +9055,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|ucla bruins|san diego st aztecs",
@@ -7280,9 +9081,9 @@
       "pickLabel": "Vitória UCLA Bruins",
       "successRate": 62,
       "stars": 4,
-      "bestOdd": 1.23,
+      "bestOdd": 1.24,
       "bestBookmaker": "Betfair",
-      "evPct": -23.75,
+      "evPct": -23.13,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7293,7 +9094,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|san francisco dons|yale bulldogs",
@@ -7318,9 +9120,9 @@
       "pickLabel": "Vitória San Francisco Dons",
       "successRate": 62,
       "stars": 4,
-      "bestOdd": 1.42,
-      "bestBookmaker": "BetOnline.ag",
-      "evPct": -11.97,
+      "bestOdd": 1.37,
+      "bestBookmaker": "1xBet",
+      "evPct": -15.07,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7331,7 +9133,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|utah state aggies|pacific tigers",
@@ -7357,7 +9160,7 @@
       "successRate": 71.3,
       "stars": 4,
       "bestOdd": 1.02,
-      "bestBookmaker": "DraftKings",
+      "bestBookmaker": "Draft Kings",
       "evPct": -27.28,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
@@ -7369,7 +9172,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|arizona st sun devils|southern illinois salukis",
@@ -7407,7 +9211,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|boise state broncos|lamar cardinals",
@@ -7432,9 +9237,9 @@
       "pickLabel": "Vitória Boise State Broncos",
       "successRate": 62,
       "stars": 4,
-      "bestOdd": 1.04,
+      "bestOdd": 1.02,
       "bestBookmaker": "GTbets",
-      "evPct": -35.53,
+      "evPct": -36.77,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7445,7 +9250,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|bradley braves|valparaiso beacons",
@@ -7483,7 +9289,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|uc irvine anteaters|fresno st bulldogs",
@@ -7508,9 +9315,9 @@
       "pickLabel": "Vitória UC Irvine Anteaters",
       "successRate": 62,
       "stars": 4,
-      "bestOdd": 1.14,
+      "bestOdd": 1.13,
       "bestBookmaker": "Pinnacle",
-      "evPct": -29.33,
+      "evPct": -29.95,
       "recordedAt": "2026-12-29T16:57:10.809Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7521,7 +9328,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2026-12-30T01:46:36.879Z"
     },
     {
       "recordKey": "Basquetebol|2026-12-30|auburn tigers|morgan st bears",
