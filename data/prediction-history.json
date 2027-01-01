@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5.4,
-  "updatedAt": "2027-01-01T01:48:14.864Z",
-  "lastSettledAt": "2027-01-01T01:48:14.864Z",
+  "updatedAt": "2027-01-01T17:06:22.385Z",
+  "lastSettledAt": "2027-01-01T17:06:22.385Z",
   "records": [
     {
       "recordKey": "Basquetebol|2027-05-08|portland fire|phoenix mercury",
@@ -40,7 +40,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Basquetebol|2027-05-07|toronto tempo|washington mystics",
@@ -79,7 +79,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Basquetebol|2027-05-07|houston comets|new york liberty",
@@ -118,7 +118,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|aik|falkenbergs ff",
@@ -158,7 +158,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|djurgardens if|vasteras",
@@ -198,7 +198,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|brommapojkarna|kalmar ff",
@@ -238,7 +238,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|elfsborg|gais",
@@ -278,7 +278,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|ifk goteborg|ifk norrkoping",
@@ -318,7 +318,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|malmo ff|ik sirius",
@@ -358,7 +358,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|mjallby aif|hacken",
@@ -398,7 +398,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-04-04|orgryte is|hammarby",
@@ -438,7 +438,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|albania|finland",
@@ -478,7 +478,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|andorra|italy",
@@ -496,13 +496,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        36.8,
+        38.1,
         28.4,
-        34.8
+        33.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Andorra (1)",
-      "successRate": 36.8,
+      "successRate": 38.1,
       "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -518,7 +518,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|greece|kazakhstan",
@@ -558,7 +558,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|kosovo|austria",
@@ -598,7 +598,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|liechtenstein|ukraine",
@@ -638,7 +638,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|luxembourg|lithuania",
@@ -678,7 +678,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|malta|scotland",
@@ -718,7 +718,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|moldova|gibraltar",
@@ -758,7 +758,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|northern ireland|montenegro",
@@ -798,7 +798,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|switzerland|latvia",
@@ -838,7 +838,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|azerbaijan|san marino",
@@ -878,7 +878,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-03-26|turkiye|slovakia",
@@ -918,7 +918,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-02-20|inter miami|fc cincinnati",
@@ -932,18 +932,18 @@
       "home": "Inter Miami CF",
       "away": "FC Cincinnati",
       "isTwoWay": false,
-      "statsReal": true,
+      "statsReal": false,
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        50.3,
-        20.7,
-        29.1
+        41.7,
+        28.2,
+        30.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Inter Miami CF (1)",
-      "successRate": 50.3,
-      "stars": 2,
+      "successRate": 41.7,
+      "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -958,7 +958,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-02-03|deportivo saprissa|chivas guadalajara",
@@ -998,7 +998,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-02-03|real potosi|melgar",
@@ -1038,7 +1038,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-02-03|cavalry|tigres uanl",
@@ -1078,7 +1078,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Futebol|2027-02-02|fc barcelona|atletico madrid",
@@ -1096,13 +1096,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        67.5,
-        17,
-        15.5
+        67.2,
+        17.1,
+        15.8
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Barcelona (1)",
-      "successRate": 67.5,
+      "successRate": 67.2,
       "stars": 4,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1118,7 +1118,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|athletico pr|santos",
@@ -1136,13 +1136,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        38.8,
-        28.4,
-        32.8
+        40.1,
+        28.3,
+        31.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Athletico-PR (1)",
-      "successRate": 38.8,
+      "successRate": 40.1,
       "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1158,7 +1158,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|atletico mineiro|juventude",
@@ -1198,7 +1198,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|fluminense|mirassol",
@@ -1212,17 +1212,17 @@
       "home": "Fluminense",
       "away": "Mirassol",
       "isTwoWay": false,
-      "statsReal": true,
+      "statsReal": false,
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        51.5,
-        26.9,
-        21.6
+        47.9,
+        27.4,
+        24.8
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Fluminense (1)",
-      "successRate": 51.5,
+      "successRate": 47.9,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1238,7 +1238,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|gremio|red bull bragantino",
@@ -1252,17 +1252,17 @@
       "home": "Grêmio",
       "away": "Red Bull Bragantino",
       "isTwoWay": false,
-      "statsReal": true,
+      "statsReal": false,
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        33.7,
-        30,
-        36.3
+        41.9,
+        28.2,
+        29.9
       ],
-      "bestIdx": 2,
-      "pickLabel": "Vitória Red Bull Bragantino (2)",
-      "successRate": 36.3,
+      "bestIdx": 0,
+      "pickLabel": "Vitória Grêmio (1)",
+      "successRate": 41.9,
       "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1278,7 +1278,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|novorizontino|coritiba",
@@ -1318,7 +1318,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|palmeiras|fortaleza",
@@ -1336,13 +1336,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        46.8,
-        27.5,
-        25.6
+        48.1,
+        27.3,
+        24.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Palmeiras (1)",
-      "successRate": 46.8,
+      "successRate": 48.1,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1358,7 +1358,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|sao paulo|bahia",
@@ -1372,17 +1372,17 @@
       "home": "São Paulo",
       "away": "Bahia",
       "isTwoWay": false,
-      "statsReal": true,
+      "statsReal": false,
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        36.9,
-        29.4,
-        33.7
+        42.2,
+        28.1,
+        29.7
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória São Paulo (1)",
-      "successRate": 36.9,
+      "successRate": 42.2,
       "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -1398,7 +1398,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|vasco da gama|corinthians",
@@ -1412,18 +1412,18 @@
       "home": "Vasco da Gama",
       "away": "Corinthians",
       "isTwoWay": false,
-      "statsReal": true,
+      "statsReal": false,
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        40.7,
-        28.7,
-        30.6
+        45,
+        27.8,
+        27.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Vasco da Gama (1)",
-      "successRate": 40.7,
-      "stars": 1,
+      "successRate": 45,
+      "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -1438,7 +1438,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|vila nova|flamengo",
@@ -1478,7 +1478,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
     },
     {
       "recordKey": "Soccer|2027-01-27|vitoria|cruzeiro",
@@ -1492,18 +1492,18 @@
       "home": "Vitória",
       "away": "Cruzeiro",
       "isTwoWay": false,
-      "statsReal": true,
+      "statsReal": false,
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        26.2,
-        26.2,
-        47.6
+        28.2,
+        28,
+        43.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Cruzeiro (2)",
-      "successRate": 47.6,
-      "stars": 2,
+      "successRate": 43.8,
+      "stars": 1,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -1518,7 +1518,592 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.690Z"
+      "updatedAt": "2027-01-01T17:06:21.664Z"
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|argentinos juniors|gimnasia mendoza",
+      "matchId": "espn_soccer_arg.1_401949766",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Argentinos Juniors",
+      "away": "Gimnasia (Mendoza)",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        52.7,
+        26.4,
+        20.9
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Argentinos Juniors (1)",
+      "successRate": 52.7,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|central cordoba santiago del estero|defensa y justicia",
+      "matchId": "espn_soccer_arg.1_401949782",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Central Córdoba (Santiago del Estero)",
+      "away": "Defensa y Justicia",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        40.9,
+        28.2,
+        30.9
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Central Córdoba (Santiago del Estero) (1)",
+      "successRate": 40.9,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|deportivo madryn|independiente",
+      "matchId": "espn_soccer_arg.1_401950048",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Deportivo Madryn",
+      "away": "Independiente",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        44.5,
+        27.9,
+        27.6
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Deportivo Madryn (1)",
+      "successRate": 44.5,
+      "stars": 2,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|deportivo riestra|rosario central",
+      "matchId": "espn_soccer_arg.1_401949750",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Deportivo Riestra",
+      "away": "Rosario Central",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        31.4,
+        28.3,
+        40.3
+      ],
+      "bestIdx": 2,
+      "pickLabel": "Vitória Rosario Central (2)",
+      "successRate": 40.3,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|estudiantes de la plata|boca juniors",
+      "matchId": "espn_soccer_arg.1_401949773",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Estudiantes de La Plata",
+      "away": "Boca Juniors",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        34.3,
+        28.4,
+        37.3
+      ],
+      "bestIdx": 2,
+      "pickLabel": "Vitória Boca Juniors (2)",
+      "successRate": 37.3,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|huracan|banfield",
+      "matchId": "espn_soccer_arg.1_401949756",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Huracán",
+      "away": "Banfield",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        43.5,
+        28,
+        28.5
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Huracán (1)",
+      "successRate": 43.5,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|independiente rivadavia|platense",
+      "matchId": "espn_soccer_arg.1_401949768",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Independiente Rivadavia",
+      "away": "Platense",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        33.8,
+        28.4,
+        37.8
+      ],
+      "bestIdx": 2,
+      "pickLabel": "Vitória Platense (2)",
+      "successRate": 37.8,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|lanus|san lorenzo",
+      "matchId": "espn_soccer_arg.1_401949753",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Lanús",
+      "away": "San Lorenzo",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        42.4,
+        28.1,
+        29.5
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Lanús (1)",
+      "successRate": 42.4,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|newells old boys|barracas central",
+      "matchId": "espn_soccer_arg.1_401949774",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Newell's Old Boys",
+      "away": "Barracas Central",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        39.8,
+        28.3,
+        31.8
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Newell's Old Boys (1)",
+      "successRate": 39.8,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|racing club|godoy cruz antonio tomba",
+      "matchId": "espn_soccer_arg.1_401949767",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Racing Club",
+      "away": "Godoy Cruz Antonio Tomba",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        35.3,
+        28.4,
+        36.3
+      ],
+      "bestIdx": 2,
+      "pickLabel": "Vitória Godoy Cruz Antonio Tomba (2)",
+      "successRate": 36.3,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|river plate|gimnasia la plata",
+      "matchId": "espn_soccer_arg.1_401949769",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "River Plate",
+      "away": "Gimnasia La Plata",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        43.7,
+        28,
+        28.3
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória River Plate (1)",
+      "successRate": 43.7,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|sarmiento junin|atletico tucuman",
+      "matchId": "espn_soccer_arg.1_401949787",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Sarmiento (Junín)",
+      "away": "Atlético Tucumán",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        41.4,
+        28.2,
+        30.4
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Sarmiento (Junín) (1)",
+      "successRate": 41.4,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|talleres cordoba|instituto cordoba",
+      "matchId": "espn_soccer_arg.1_401949755",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Talleres (Córdoba)",
+      "away": "Instituto (Córdoba)",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        38.8,
+        28.4,
+        32.8
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Talleres (Córdoba) (1)",
+      "successRate": 38.8,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.664Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|tigre|velez sarsfield",
+      "matchId": "espn_soccer_arg.1_401949771",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Tigre",
+      "away": "Vélez Sarsfield",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        40.9,
+        28.2,
+        30.9
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Tigre (1)",
+      "successRate": 40.9,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.664Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Soccer|2027-01-24|union santa fe|belgrano cordoba",
+      "matchId": "espn_soccer_arg.1_401949752",
+      "espnPath": "soccer/arg.1",
+      "dataOrigin": "REAL_API",
+      "category": "Soccer",
+      "region": "Argentina",
+      "league": "Liga Profesional Argentina",
+      "date": "2027-01-24T20:00Z",
+      "home": "Unión (Santa Fe)",
+      "away": "Belgrano (Córdoba)",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        49.1,
+        27.1,
+        23.7
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Unión (Santa Fe) (1)",
+      "successRate": 49.1,
+      "stars": 2,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.664Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Futebol|2027-01-21|rsc anderlecht|sunderland",
@@ -1536,17 +2121,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        52.1,
-        25.4,
-        22.5
+        51.5,
+        25.5,
+        23
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Anderlecht (1)",
-      "successRate": 52.1,
-      "stars": 3,
+      "successRate": 51.5,
+      "stars": 2,
       "bestOdd": 2.9,
       "bestBookmaker": "DraftKings",
-      "evPct": 51.21,
+      "evPct": 49.33,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -1558,7 +2143,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|az alkmaar|dinamo zagreb",
@@ -1598,7 +2183,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|bayer leverkusen|red bull salzburg",
@@ -1616,17 +2201,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        49.7,
-        25.1,
-        25.3
+        48.3,
+        25.3,
+        26.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Bayer Leverkusen (1)",
-      "successRate": 49.7,
+      "successRate": 48.3,
       "stars": 2,
       "bestOdd": 1.26,
       "bestBookmaker": "DraftKings",
-      "evPct": -37.43,
+      "evPct": -39.1,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -1638,7 +2223,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|celtic|olympique marseille",
@@ -1656,17 +2241,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        42.7,
-        26.1,
-        31.2
+        44,
+        26,
+        30
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Celtic (1)",
-      "successRate": 42.7,
-      "stars": 1,
+      "successRate": 44,
+      "stars": 2,
       "bestOdd": 2.25,
       "bestBookmaker": "DraftKings",
-      "evPct": -3.96,
+      "evPct": -0.96,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -1678,7 +2263,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|crystal palace|sparta prague",
@@ -1696,17 +2281,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        58.7,
-        24.7,
-        16.6
+        59,
+        24.6,
+        16.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Crystal Palace (1)",
-      "successRate": 58.7,
+      "successRate": 59,
       "stars": 3,
       "bestOdd": 1.57,
       "bestBookmaker": "DraftKings",
-      "evPct": -7.82,
+      "evPct": -7.35,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -1718,7 +2303,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|hapoel beer|celta vigo",
@@ -1758,7 +2343,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|lech poznan|scu torreense",
@@ -1798,7 +2383,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|levski sofia|ac milan",
@@ -1816,17 +2401,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        38.4,
-        27,
-        34.6
+        45.3,
+        26.5,
+        28.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Levski Sofia (1)",
-      "successRate": 38.4,
-      "stars": 1,
+      "successRate": 45.3,
+      "stars": 2,
       "bestOdd": 5.25,
       "bestBookmaker": "DraftKings",
-      "evPct": 101.46,
+      "evPct": 137.72,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -1838,7 +2423,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|stade rennais|omonia nicosia",
@@ -1878,7 +2463,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|ararat armenia|nk celje",
@@ -1918,7 +2503,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|besiktas|union st gilloise",
@@ -1958,7 +2543,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|ferencvaros|juventus",
@@ -1998,7 +2583,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|jagiellonia bialystok|olympique lyon",
@@ -2038,7 +2623,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|lillestrom|afc bournemouth",
@@ -2056,17 +2641,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        25.9,
-        27.2,
-        46.8
+        24.8,
+        27,
+        48.1
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória AFC Bournemouth (2)",
-      "successRate": 46.8,
+      "successRate": 48.1,
       "stars": 2,
       "bestOdd": 1.2,
       "bestBookmaker": "DraftKings",
-      "evPct": -43.8,
+      "evPct": -42.23,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2078,7 +2663,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|nec nijmegen|sl benfica",
@@ -2118,7 +2703,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|olympiacos|tsg hoffenheim",
@@ -2136,17 +2721,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        48.1,
-        26.6,
-        25.2
+        46.8,
+        26.8,
+        26.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Olympiacos (1)",
-      "successRate": 48.1,
+      "successRate": 46.8,
       "stars": 2,
       "bestOdd": 2.15,
       "bestBookmaker": "DraftKings",
-      "evPct": 3.46,
+      "evPct": 0.65,
       "recordedAt": "2026-12-31T16:58:40.250Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -2158,7 +2743,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|real sociedad|viktoria plzen",
@@ -2198,7 +2783,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-21|sturm graz|ofi crete",
@@ -2238,7 +2823,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|aldosivi|almirante brown",
@@ -2278,7 +2863,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|argentinos juniors|sportivo italiano",
@@ -2318,7 +2903,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|atletico tucuman|ciudad de bolivar",
@@ -2358,7 +2943,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|banfield|talleres de remedios",
@@ -2398,7 +2983,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|barracas central|atlanta",
@@ -2438,7 +3023,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|belgrano cordoba|sacachispas",
@@ -2478,7 +3063,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|boca juniors|sportivo atenas",
@@ -2518,7 +3103,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|central cordoba santiago del estero|camioneros",
@@ -2558,7 +3143,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|defensa y justicia|colon santa fe",
@@ -2598,7 +3183,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|deportivo madryn|gimnasia y tiro salta",
@@ -2638,7 +3223,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|deportivo riestra|gimnasia y esgrima jujuy",
@@ -2678,7 +3263,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|estudiantes de la plata|arsenal sarandi",
@@ -2718,7 +3303,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|estudiantes de rio cuarto|ferro carril oeste",
@@ -2758,7 +3343,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|gimnasia mendoza|midland",
@@ -2798,7 +3383,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|gimnasia la plata|excursionistas",
@@ -2838,7 +3423,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|godoy cruz antonio tomba|colegiales",
@@ -2878,7 +3463,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|huracan|gimnasia chivilcoy",
@@ -2918,7 +3503,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|independiente|defensores de belgrano villa ramallo",
@@ -2958,7 +3543,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|independiente rivadavia|tristan suarez",
@@ -2998,7 +3583,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|instituto cordoba|deportivo moron",
@@ -3038,7 +3623,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|lanus|olimpo",
@@ -3078,7 +3663,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|newells old boys|canuelas",
@@ -3118,7 +3703,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|platense|berazategui",
@@ -3158,7 +3743,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|racing club|cipolletti",
@@ -3198,7 +3783,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|river plate|sol de america",
@@ -3238,7 +3823,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|rosario central|douglas haig",
@@ -3278,7 +3863,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|san lorenzo|kimberley de mar del plata",
@@ -3296,14 +3881,14 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        51.9,
-        26.6,
-        21.5
+        52.3,
+        26.5,
+        21.3
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória San Lorenzo (1)",
-      "successRate": 51.9,
-      "stars": 2,
+      "successRate": 52.3,
+      "stars": 3,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -3318,7 +3903,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|sarmiento junin|deportivo maipu",
@@ -3358,7 +3943,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|talleres cordoba|lujan",
@@ -3398,7 +3983,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|tigre|alvarado mar del plata",
@@ -3438,7 +4023,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|union santa fe|temperley",
@@ -3478,7 +4063,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-20|velez sarsfield|san martin de formosa",
@@ -3518,7 +4103,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.250Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|aek athens|as roma",
@@ -3558,7 +4143,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|aston villa|borussia dortmund",
@@ -3576,17 +4161,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        30.5,
-        26.8,
-        42.7
+        31.4,
+        26.9,
+        41.7
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Borussia Dortmund (2)",
-      "successRate": 42.7,
+      "successRate": 41.7,
       "stars": 1,
       "bestOdd": 3.35,
       "bestBookmaker": "DraftKings",
-      "evPct": 43.11,
+      "evPct": 39.8,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3598,7 +4183,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|fc porto|slavia prague",
@@ -3638,7 +4223,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|inter milan|liverpool",
@@ -3656,17 +4241,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        41.7,
-        25.7,
-        32.7
+        37.7,
+        25.8,
+        36.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Internazionale (1)",
-      "successRate": 41.7,
+      "successRate": 37.7,
       "stars": 1,
       "bestOdd": 2.3,
       "bestBookmaker": "DraftKings",
-      "evPct": -4.19,
+      "evPct": -13.33,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3678,7 +4263,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|lille osc|slovan bratislava",
@@ -3718,7 +4303,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|real madrid|lask linz",
@@ -3758,7 +4343,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|vfb stuttgart|club brugge",
@@ -3798,7 +4383,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|bodo glimt|atletico madrid",
@@ -3838,7 +4423,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-19|galatasaray|feyenoord",
@@ -3878,7 +4463,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-15|brechin city|dundee",
@@ -3896,13 +4481,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        50.9,
-        26.8,
-        22.3
+        48.7,
+        27.2,
+        24.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Brechin City (1)",
-      "successRate": 50.9,
+      "successRate": 48.7,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -3918,7 +4503,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-15|alebrijes de oaxaca|venados",
@@ -3958,7 +4543,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-12|everton|manchester city",
@@ -3976,17 +4561,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        22,
-        26.2,
-        51.8
+        22.2,
+        26.3,
+        51.5
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Manchester City (2)",
-      "successRate": 51.8,
+      "successRate": 51.5,
       "stars": 2,
       "bestOdd": 1.74,
       "bestBookmaker": "DraftKings",
-      "evPct": -9.85,
+      "evPct": -10.41,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -3998,7 +4583,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-12|as roma|hellas verona",
@@ -4013,7 +4598,7 @@
       "away": "Hellas Verona",
       "isTwoWay": false,
       "statsReal": false,
-      "oddsReal": false,
+      "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
         41.1,
@@ -4024,9 +4609,9 @@
       "pickLabel": "Vitória AS Roma (1)",
       "successRate": 41.1,
       "stars": 1,
-      "bestOdd": null,
-      "bestBookmaker": null,
-      "evPct": null,
+      "bestOdd": 1.17,
+      "bestBookmaker": "DraftKings",
+      "evPct": -51.88,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4038,7 +4623,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-11|sevilla|celta vigo",
@@ -4056,17 +4641,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        46,
-        27.4,
-        26.5
+        50.9,
+        26.6,
+        22.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Sevilla (1)",
-      "successRate": 46,
+      "successRate": 50.9,
       "stars": 2,
       "bestOdd": 1.99,
       "bestBookmaker": "1xBet",
-      "evPct": -8.38,
+      "evPct": 1.29,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4078,7 +4663,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|osasuna|fc barcelona",
@@ -4096,17 +4681,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        15.7,
-        18.5,
-        65.8
+        15.3,
+        18.3,
+        66.4
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Barcelona (2)",
-      "successRate": 65.8,
+      "successRate": 66.4,
       "stars": 4,
       "bestOdd": 1.27,
       "bestBookmaker": "1xBet",
-      "evPct": -16.39,
+      "evPct": -15.66,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4118,7 +4703,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|athletic bilbao|villarreal",
@@ -4158,7 +4743,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|hamburger sv|bayer leverkusen",
@@ -4176,13 +4761,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        21.8,
-        22.1,
-        56.1
+        22.9,
+        22.4,
+        54.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Bayer 04 Leverkusen (2)",
-      "successRate": 56.1,
+      "successRate": 54.8,
       "stars": 3,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -4198,7 +4783,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|espanyol|real betis",
@@ -4238,7 +4823,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|valencia|malaga",
@@ -4264,9 +4849,9 @@
       "pickLabel": "Vitória Valencia (1)",
       "successRate": 52.6,
       "stars": 3,
-      "bestOdd": 1.68,
-      "bestBookmaker": "Betfair",
-      "evPct": -11.56,
+      "bestOdd": 1.67,
+      "bestBookmaker": "Unibet (SE)",
+      "evPct": -12.08,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4278,7 +4863,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|werder bremen|union berlin",
@@ -4318,7 +4903,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-10|deportivo alaves|real sociedad",
@@ -4344,9 +4929,9 @@
       "pickLabel": "Vitória Alavés (1)",
       "successRate": 50.4,
       "stars": 2,
-      "bestOdd": 2.47,
+      "bestOdd": 2.42,
       "bestBookmaker": "1xBet",
-      "evPct": 24.48,
+      "evPct": 21.96,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4358,7 +4943,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|real madrid|levante ud",
@@ -4398,7 +4983,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|borussia monchengladbach|bayern munich",
@@ -4438,7 +5023,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|deportivo la coruna|rayo vallecano",
@@ -4478,7 +5063,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|vfb stuttgart|fc augsburg",
@@ -4518,7 +5103,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|tsg hoffenheim|07 elversberg",
@@ -4536,14 +5121,14 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        43.5,
-        22.7,
-        33.8
+        44.9,
+        22.6,
+        32.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória TSG Hoffenheim (1)",
-      "successRate": 43.5,
-      "stars": 1,
+      "successRate": 44.9,
+      "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
       "evPct": null,
@@ -4558,7 +5143,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|eintracht frankfurt|schalke 04",
@@ -4598,7 +5183,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|fc koln|sc freiburg",
@@ -4638,7 +5223,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|paderborn 07|rb leipzig",
@@ -4678,7 +5263,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|atletico madrid|real racing de santander",
@@ -4718,7 +5303,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-09|london city lionesses|west ham united",
@@ -4736,13 +5321,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        47.3,
-        25.7,
-        27
+        48.6,
+        25.5,
+        25.9
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória London City Lionesses (1)",
-      "successRate": 47.3,
+      "successRate": 48.6,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -4758,7 +5343,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-09|atlas|leon",
@@ -4798,7 +5383,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-09|juarez|cruz azul",
@@ -4838,7 +5423,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Soccer|2027-01-09|atlante|queretaro",
@@ -4878,7 +5463,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|marseille endoume|olympique lyon",
@@ -4918,7 +5503,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|elche cf|getafe",
@@ -4958,7 +5543,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|bradford city|arsenal",
@@ -4976,17 +5561,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        47.8,
-        27.4,
-        24.8
+        42.3,
+        28.1,
+        29.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Bradford City (1)",
-      "successRate": 47.8,
-      "stars": 2,
+      "successRate": 42.3,
+      "stars": 1,
       "bestOdd": 14,
       "bestBookmaker": "DraftKings",
-      "evPct": 569.48,
+      "evPct": 492.31,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -4998,7 +5583,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|nimes|montpellier",
@@ -5038,7 +5623,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|leicester city|wigan athletic",
@@ -5056,17 +5641,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        48.6,
-        27.2,
-        24.1
+        46,
+        27.7,
+        26.3
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Leicester City (1)",
-      "successRate": 48.6,
+      "successRate": 46,
       "stars": 2,
       "bestOdd": 1.54,
       "bestBookmaker": "DraftKings",
-      "evPct": -25.11,
+      "evPct": -29.08,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5078,7 +5663,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|southampton|millwall",
@@ -5096,17 +5681,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        44,
-        25.6,
-        30.3
+        42.5,
+        25.9,
+        31.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Southampton (1)",
-      "successRate": 44,
-      "stars": 2,
+      "successRate": 42.5,
+      "stars": 1,
       "bestOdd": 1.8,
       "bestBookmaker": "DraftKings",
-      "evPct": -20.78,
+      "evPct": -23.54,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5118,7 +5703,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|wolverhampton wanderers|everton",
@@ -5136,17 +5721,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        56.1,
-        25.7,
-        18.2
+        52.2,
+        26.8,
+        21
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Wolverhampton Wanderers (1)",
-      "successRate": 56.1,
+      "successRate": 52.2,
       "stars": 3,
       "bestOdd": 2.85,
       "bestBookmaker": "DraftKings",
-      "evPct": 59.96,
+      "evPct": 48.78,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5158,7 +5743,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|borussia dortmund|1 mainz 05",
@@ -5198,7 +5783,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|borussia dortmund|fsv mainz 05",
@@ -5238,7 +5823,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|den bosch|de graafschap",
@@ -5278,7 +5863,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|eindhoven|jong az",
@@ -5318,7 +5903,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|volendam|helmond sport",
@@ -5358,7 +5943,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|jong psv|almere city",
@@ -5398,7 +5983,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|roda jc kerkrade|vvv venlo",
@@ -5438,7 +6023,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-08|fc twente|fortuna sittard",
@@ -5478,7 +6063,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-07|manchester united|newcastle united",
@@ -5496,17 +6081,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        31.2,
-        25.5,
-        43.3
+        30.9,
+        25.4,
+        43.6
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Newcastle United (2)",
-      "successRate": 43.3,
+      "successRate": 43.6,
       "stars": 1,
       "bestOdd": 3.5,
       "bestBookmaker": "Tipico",
-      "evPct": 51.55,
+      "evPct": 52.72,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5518,7 +6103,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-07|ssc napoli|cagliari",
@@ -5558,7 +6143,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-07|sassuolo|udinese",
@@ -5598,7 +6183,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|leeds united|manchester city",
@@ -5616,17 +6201,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        40,
-        27.9,
-        32.1
+        42.6,
+        27.7,
+        29.7
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Leeds United (1)",
-      "successRate": 40,
+      "successRate": 42.6,
       "stars": 1,
-      "bestOdd": 3.7,
-      "bestBookmaker": "Tipico",
-      "evPct": 47.94,
+      "bestOdd": 3.44,
+      "bestBookmaker": "1xBet",
+      "evPct": 46.5,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5638,7 +6223,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|ss lazio|inter milan",
@@ -5656,17 +6241,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        46.1,
-        21.6,
-        32.3
+        44.7,
+        21.7,
+        33.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Lazio (1)",
-      "successRate": 46.1,
+      "successRate": 44.7,
       "stars": 2,
-      "bestOdd": 2.88,
-      "bestBookmaker": "1xBet",
-      "evPct": 32.65,
+      "bestOdd": 2.85,
+      "bestBookmaker": "Unibet (SE)",
+      "evPct": 27.28,
       "recordedAt": "2026-12-30T16:49:12.656Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5678,7 +6263,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|crystal palace|chelsea",
@@ -5696,17 +6281,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        30.2,
+        30.5,
         23.1,
-        46.8
+        46.4
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Chelsea (2)",
-      "successRate": 46.8,
+      "successRate": 46.4,
       "stars": 2,
       "bestOdd": 1.89,
       "bestBookmaker": "GTbets",
-      "evPct": -11.57,
+      "evPct": -12.22,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5718,7 +6303,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|ipswich town|coventry city",
@@ -5736,17 +6321,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        42.8,
-        25,
-        32.2
+        43.5,
+        24.9,
+        31.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Ipswich Town (1)",
-      "successRate": 42.8,
+      "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 2.21,
-      "bestBookmaker": "1xBet",
-      "evPct": -5.32,
+      "bestOdd": 2.24,
+      "bestBookmaker": "Matchbook",
+      "evPct": -2.53,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5758,7 +6343,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|fulham|tottenham hotspur",
@@ -5776,17 +6361,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        27.9,
-        30.7,
-        41.4
+        28.2,
+        30.8,
+        41.1
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Tottenham Hotspur (2)",
-      "successRate": 41.4,
+      "successRate": 41.1,
       "stars": 1,
       "bestOdd": 2.14,
       "bestBookmaker": "1xBet",
-      "evPct": -11.46,
+      "evPct": -12.13,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5798,7 +6383,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|atalanta|como",
@@ -5824,9 +6409,9 @@
       "pickLabel": "Vitória Como (2)",
       "successRate": 38.2,
       "stars": 1,
-      "bestOdd": 2.17,
-      "bestBookmaker": "1xBet",
-      "evPct": -17.15,
+      "bestOdd": 2.2,
+      "bestBookmaker": "Betfair",
+      "evPct": -16,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5838,7 +6423,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|frosinone|bologna",
@@ -5856,17 +6441,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        43.9,
-        24.1,
-        32.1
+        45.2,
+        23.9,
+        30.8
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Frosinone (1)",
-      "successRate": 43.9,
-      "stars": 1,
+      "successRate": 45.2,
+      "stars": 2,
       "bestOdd": 2.5,
       "bestBookmaker": "1xBet",
-      "evPct": 9.63,
+      "evPct": 13.04,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5878,7 +6463,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|lecce|parma",
@@ -5918,7 +6503,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-06|juventus|torino",
@@ -5958,7 +6543,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|sunderland|liverpool",
@@ -5976,17 +6561,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        28.5,
+        28.2,
         29,
-        42.5
+        42.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Liverpool (2)",
-      "successRate": 42.5,
+      "successRate": 42.8,
       "stars": 1,
       "bestOdd": 1.74,
       "bestBookmaker": "1xBet",
-      "evPct": -26.08,
+      "evPct": -25.53,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -5998,7 +6583,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|rayo majadahonda|atletico madrid",
@@ -6016,13 +6601,13 @@
       "oddsReal": false,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45.8,
-        27.7,
-        26.5
+        44.5,
+        27.9,
+        27.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Rayo Majadahonda (1)",
-      "successRate": 45.8,
+      "successRate": 44.5,
       "stars": 2,
       "bestOdd": null,
       "bestBookmaker": null,
@@ -6038,7 +6623,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|ac milan|acf fiorentina",
@@ -6056,17 +6641,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        61.6,
-        21.3,
-        17.1
+        55,
+        22.9,
+        22.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória AC Milan (1)",
-      "successRate": 61.6,
+      "successRate": 55,
       "stars": 3,
       "bestOdd": 1.83,
       "bestBookmaker": "1xBet",
-      "evPct": 12.68,
+      "evPct": 0.63,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6078,7 +6663,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|arsenal|brentford",
@@ -6096,17 +6681,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        37.4,
-        28,
-        34.6
+        40.3,
+        27.9,
+        31.8
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Arsenal (1)",
-      "successRate": 37.4,
+      "successRate": 40.3,
       "stars": 1,
       "bestOdd": 1.58,
       "bestBookmaker": "1xBet",
-      "evPct": -40.9,
+      "evPct": -36.31,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6118,7 +6703,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|everton|aston villa",
@@ -6136,17 +6721,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        39.7,
+        37.7,
         27,
-        33.4
+        35.3
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Everton (1)",
-      "successRate": 39.7,
+      "successRate": 37.7,
       "stars": 1,
       "bestOdd": 2.94,
       "bestBookmaker": "Matchbook",
-      "evPct": 16.58,
+      "evPct": 10.84,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6158,7 +6743,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|brighton hove albion|afc bournemouth",
@@ -6176,17 +6761,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        58.2,
-        24.6,
-        17.2
+        57,
+        24.9,
+        18.1
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Brighton and Hove Albion (1)",
-      "successRate": 58.2,
+      "successRate": 57,
       "stars": 3,
       "bestOdd": 1.76,
       "bestBookmaker": "1xBet",
-      "evPct": 2.46,
+      "evPct": 0.31,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6198,7 +6783,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|nottingham forest|hull city",
@@ -6216,17 +6801,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        33.7,
+        34.6,
         29.6,
-        36.7
+        35.8
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Hull City (2)",
-      "successRate": 36.7,
+      "successRate": 35.8,
       "stars": 1,
-      "bestOdd": 6.25,
+      "bestOdd": 6.5,
       "bestBookmaker": "Unibet (NL)",
-      "evPct": 129.68,
+      "evPct": 132.77,
       "recordedAt": "2026-12-31T16:58:40.249Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6238,7 +6823,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|venezia|as roma",
@@ -6278,7 +6863,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-05|genoa|monza",
@@ -6304,9 +6889,9 @@
       "pickLabel": "Vitória Genoa (1)",
       "successRate": 38.6,
       "stars": 1,
-      "bestOdd": 2.46,
-      "bestBookmaker": "Matchbook",
-      "evPct": -5.1,
+      "bestOdd": 2.44,
+      "bestBookmaker": "1xBet",
+      "evPct": -5.87,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6318,7 +6903,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-04|estoril praia|maritimo",
@@ -6358,7 +6943,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-04|real betis|deportivo alaves",
@@ -6384,9 +6969,9 @@
       "pickLabel": "Vitória Real Betis (1)",
       "successRate": 42.8,
       "stars": 1,
-      "bestOdd": 1.73,
-      "bestBookmaker": "Unibet (NL)",
-      "evPct": -25.89,
+      "bestOdd": 1.74,
+      "bestBookmaker": "Unibet (SE)",
+      "evPct": -25.46,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6398,7 +6983,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-04|eldense|ceuta",
@@ -6424,9 +7009,9 @@
       "pickLabel": "Vitória CD Eldense (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 1.77,
-      "bestBookmaker": "1xBet",
-      "evPct": -23.07,
+      "bestOdd": 1.76,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": -23.51,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6437,7 +7022,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-04|cd leganes|celta fortuna",
@@ -6467,6 +7053,615 @@
       "bestBookmaker": "1xBet",
       "evPct": -22.64,
       "recordedAt": "2026-12-31T01:30:15.682Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|zeynep sonmez|peyton stearns",
+      "matchId": "espn_tennis_atp_187953",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Zeynep Sonmez",
+      "away": "Peyton Stearns",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Zeynep Sonmez",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|katie boulter|tatjana maria",
+      "matchId": "espn_tennis_atp_187954",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Katie Boulter",
+      "away": "Tatjana Maria",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Katie Boulter",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|liudmila samsonova|ann li",
+      "matchId": "espn_tennis_atp_187958",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Liudmila Samsonova",
+      "away": "Ann Li",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Liudmila Samsonova",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|anhelina kalinina|jasmine paolini",
+      "matchId": "espn_tennis_atp_187965",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Anhelina Kalinina",
+      "away": "Jasmine Paolini",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Anhelina Kalinina",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|sara bejlek|ekaterina alexandrova",
+      "matchId": "espn_tennis_atp_187973",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Sara Bejlek",
+      "away": "Ekaterina Alexandrova",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Sara Bejlek",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|adolfo daniel vallejo|alexander zverev",
+      "matchId": "espn_tennis_atp_187769",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Adolfo Daniel Vallejo",
+      "away": "Alexander Zverev",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        54.6,
+        45.4
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Adolfo Daniel Vallejo",
+      "successRate": 54.6,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|sebastian baez|nuno borges",
+      "matchId": "espn_tennis_atp_187770",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Sebastian Baez",
+      "away": "Nuno Borges",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Sebastian Baez",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|alexei popyrin|taylor fritz",
+      "matchId": "espn_tennis_atp_187772",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Alexei Popyrin",
+      "away": "Taylor Fritz",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Alexei Popyrin",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|daniil medvedev|denis shapovalov",
+      "matchId": "espn_tennis_atp_187773",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Daniil Medvedev",
+      "away": "Denis Shapovalov",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Daniil Medvedev",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|ignacio buse|ugo humbert",
+      "matchId": "espn_tennis_atp_187774",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Ignacio Buse",
+      "away": "Ugo Humbert",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Ignacio Buse",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|arthur rinderknech|quentin halys",
+      "matchId": "espn_tennis_atp_187776",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Arthur Rinderknech",
+      "away": "Quentin Halys",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Arthur Rinderknech",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|jaime faria|diego dedura",
+      "matchId": "espn_tennis_atp_187778",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Jaime Faria",
+      "away": "Diego Dedura",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Jaime Faria",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|learner tien|tomas machac",
+      "matchId": "espn_tennis_atp_187782",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Learner Tien",
+      "away": "Tomas Machac",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Learner Tien",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|adrian mannarino|facundo diaz acosta",
+      "matchId": "espn_tennis_atp_187784",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Adrian Mannarino",
+      "away": "Facundo Diaz Acosta",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Adrian Mannarino",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|james duckworth|brandon nakashima",
+      "matchId": "espn_tennis_atp_187789",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "James Duckworth",
+      "away": "Brandon Nakashima",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória James Duckworth",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-04|alex de minaur|thiago agustin tirante",
+      "matchId": "espn_tennis_atp_187790",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-04T05:00Z",
+      "home": "Alex de Minaur",
+      "away": "Thiago Agustin Tirante",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Alex de Minaur",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
       "status": "PENDING",
       "scoreHome": null,
       "scoreAway": null,
@@ -6515,7 +7710,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|vitoria sc|rio ave fc",
@@ -6533,17 +7729,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        53,
-        26.5,
-        20.5
+        46.3,
+        27.9,
+        25.9
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Vitória SC (1)",
-      "successRate": 53,
-      "stars": 3,
+      "successRate": 46.3,
+      "stars": 2,
       "bestOdd": 1.6,
       "bestBookmaker": "GTbets",
-      "evPct": -15.17,
+      "evPct": -25.94,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6555,7 +7751,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|celta vigo|deportivo la coruna",
@@ -6595,7 +7791,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|mallorca|sporting gijon",
@@ -6621,9 +7817,9 @@
       "pickLabel": "Vitória Mallorca (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 1.83,
+      "bestOdd": 1.8,
       "bestBookmaker": "Pinnacle",
-      "evPct": -20.47,
+      "evPct": -21.77,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6634,7 +7830,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|bologna|juventus",
@@ -6674,7 +7871,46 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Futebol|2027-01-03|gil vicente fc|sc braga",
+      "matchId": "espn_soccer_por.taca.portugal_401931827",
+      "espnPath": "soccer/por.taca.portugal",
+      "dataOrigin": "REAL_API",
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Taça de Portugal",
+      "date": "2027-01-03T18:00Z",
+      "home": "Gil Vicente",
+      "away": "Braga",
+      "isTwoWay": false,
+      "statsReal": true,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        35.8,
+        30.7,
+        33.5
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Gil Vicente (1)",
+      "successRate": 35.8,
+      "stars": 1,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Futebol|2027-01-03|real racing de santander|athletic bilbao",
@@ -6700,9 +7936,9 @@
       "pickLabel": "Vitória Real Racing Club de Santander (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 4.6,
+      "bestOdd": 4.7,
       "bestBookmaker": "Unibet (NL)",
-      "evPct": 99.92,
+      "evPct": 104.26,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6714,7 +7950,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|malaga|elche cf",
@@ -6740,9 +7976,9 @@
       "pickLabel": "Vitória Elche CF (2)",
       "successRate": 43.1,
       "stars": 1,
-      "bestOdd": 2.85,
-      "bestBookmaker": "Unibet (SE)",
-      "evPct": 22.77,
+      "bestOdd": 2.94,
+      "bestBookmaker": "Betfair",
+      "evPct": 26.64,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6754,7 +7990,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|real oviedo|castellon",
@@ -6793,7 +8029,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|ud las palmas|tenerife",
@@ -6819,9 +8056,9 @@
       "pickLabel": "Vitória Las Palmas (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 2.21,
-      "bestBookmaker": "1xBet",
-      "evPct": -3.95,
+      "bestOdd": 2.26,
+      "bestBookmaker": "Matchbook",
+      "evPct": -1.78,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6832,7 +8069,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|parma|ssc napoli",
@@ -6858,9 +8096,9 @@
       "pickLabel": "Vitória Napoli (2)",
       "successRate": 46.5,
       "stars": 2,
-      "bestOdd": 1.44,
-      "bestBookmaker": "1xBet",
-      "evPct": -33,
+      "bestOdd": 1.45,
+      "bestBookmaker": "Betfair",
+      "evPct": -32.53,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6872,7 +8110,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|manchester city|tottenham hotspur",
@@ -6890,17 +8128,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        47.8,
-        27.5,
-        24.6
+        45.5,
+        27.9,
+        26.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Manchester City (1)",
-      "successRate": 47.8,
+      "successRate": 45.5,
       "stars": 2,
       "bestOdd": 1.73,
       "bestBookmaker": "1xBet",
-      "evPct": -17.3,
+      "evPct": -21.22,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6912,7 +8150,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|moreirense fc|academico viseu",
@@ -6952,7 +8190,46 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Futebol|2027-01-03|sc farense|academica de coimbra",
+      "matchId": "espn_soccer_por.taca.portugal_401931835",
+      "espnPath": "soccer/por.taca.portugal",
+      "dataOrigin": "REAL_API",
+      "category": "Futebol",
+      "region": "Portugal",
+      "league": "Taça de Portugal",
+      "date": "2027-01-03T15:30Z",
+      "home": "SC Farense",
+      "away": "Académica de Coimbra",
+      "isTwoWay": false,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Poisson Dixon-Coles (0..10)",
+      "finalProbs": [
+        47.6,
+        27.4,
+        25
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória SC Farense (1)",
+      "successRate": 47.6,
+      "stars": 2,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Futebol|2027-01-03|real madrid|getafe",
@@ -6978,9 +8255,9 @@
       "pickLabel": "Vitória Real Madrid (1)",
       "successRate": 68,
       "stars": 4,
-      "bestOdd": 1.11,
-      "bestBookmaker": "Betfair",
-      "evPct": -24.55,
+      "bestOdd": 1.1,
+      "bestBookmaker": "1xBet",
+      "evPct": -25.23,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -6992,7 +8269,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|cadiz cf|albacete",
@@ -7018,9 +8295,9 @@
       "pickLabel": "Vitória Cádiz CF (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 2.65,
-      "bestBookmaker": "Pinnacle",
-      "evPct": 15.17,
+      "bestOdd": 2.66,
+      "bestBookmaker": "Betfair",
+      "evPct": 15.6,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7031,7 +8308,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|st mirren|aberdeen",
@@ -7089,17 +8367,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45.4,
+        45.1,
         24.2,
-        30.4
+        30.7
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Chelsea (1)",
-      "successRate": 45.4,
+      "successRate": 45.1,
       "stars": 2,
       "bestOdd": 1.85,
       "bestBookmaker": "1xBet",
-      "evPct": -16.02,
+      "evPct": -16.65,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7111,7 +8389,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|bengaluru|kerala blasters",
@@ -7151,7 +8429,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|udinese|atalanta",
@@ -7191,7 +8469,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|como|lecce",
@@ -7231,7 +8509,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|villarreal|sevilla",
@@ -7249,17 +8527,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        47.8,
-        25.1,
-        27.1
+        42.8,
+        25.6,
+        31.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Villarreal (1)",
-      "successRate": 47.8,
-      "stars": 2,
+      "successRate": 42.8,
+      "stars": 1,
       "bestOdd": 1.99,
       "bestBookmaker": "1xBet",
-      "evPct": -4.81,
+      "evPct": -14.8,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7271,7 +8549,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|cordoba|andorra",
@@ -7297,9 +8575,9 @@
       "pickLabel": "Vitória Córdoba (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 1.89,
+      "bestOdd": 1.91,
       "bestBookmaker": "Betfair",
-      "evPct": -17.86,
+      "evPct": -16.99,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7310,7 +8588,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|rangers|celtic",
@@ -7365,7 +8644,7 @@
       "away": "Odisha FC",
       "isTwoWay": false,
       "statsReal": true,
-      "oddsReal": false,
+      "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
         53.7,
@@ -7376,9 +8655,9 @@
       "pickLabel": "Vitória East Bengal FC (1)",
       "successRate": 53.7,
       "stars": 3,
-      "bestOdd": null,
-      "bestBookmaker": null,
-      "evPct": null,
+      "bestOdd": 1.45,
+      "bestBookmaker": "DraftKings",
+      "evPct": -22.11,
       "recordedAt": "2026-12-30T01:46:36.879Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7390,7 +8669,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-03|inter milan|sassuolo",
@@ -7416,9 +8695,9 @@
       "pickLabel": "Vitória Inter Milan (1)",
       "successRate": 66.4,
       "stars": 4,
-      "bestOdd": 1.25,
-      "bestBookmaker": "1xBet",
-      "evPct": -17.03,
+      "bestOdd": 1.26,
+      "bestBookmaker": "Matchbook",
+      "evPct": -16.36,
       "recordedAt": "2026-12-30T16:49:12.655Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7430,7 +8709,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Ténis|2027-01-03|zeynep sonmez|peyton stearns",
@@ -7582,7 +8861,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Ténis|2027-01-03|anhelina kalinina|jasmine paolini",
@@ -7658,7 +8938,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Ténis|2027-01-03|sara bejlek|ekaterina alexandrova",
@@ -7734,7 +9015,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Ténis|2027-01-03|elena gabriela ruse|alycia parks",
@@ -7772,7 +9054,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Ténis|2027-01-03|cristina bucsa|emerson jones",
@@ -7810,7 +9093,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Basquetebol|2027-01-02|texas longhorns|florida gators",
@@ -7867,17 +9151,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        44.5,
-        27.1,
-        28.4
+        45.8,
+        26.9,
+        27.2
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Sporting CP (1)",
-      "successRate": 44.5,
+      "successRate": 45.8,
       "stars": 2,
-      "bestOdd": 1.35,
+      "bestOdd": 1.36,
       "bestBookmaker": "Betfair",
-      "evPct": -39.88,
+      "evPct": -37.65,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7889,7 +9173,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|espanyol|fc barcelona",
@@ -7907,17 +9191,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        24.6,
-        26.1,
-        49.3
+        24.1,
+        26,
+        49.9
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Barcelona (2)",
-      "successRate": 49.3,
+      "successRate": 49.9,
       "stars": 2,
       "bestOdd": 1.2,
       "bestBookmaker": "1xBet",
-      "evPct": -40.87,
+      "evPct": -40.09,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7929,7 +9213,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|granada cf|almeria",
@@ -7955,9 +9239,9 @@
       "pickLabel": "Vitória Almería (2)",
       "successRate": 38.2,
       "stars": 1,
-      "bestOdd": 2.75,
-      "bestBookmaker": "DraftKings",
-      "evPct": 4.96,
+      "bestOdd": 3.05,
+      "bestBookmaker": "Betfair",
+      "evPct": 16.41,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -7969,7 +9253,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|as monaco|ogc nice",
@@ -8009,7 +9293,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|fc lorient|aj auxerre",
@@ -8035,9 +9319,9 @@
       "pickLabel": "Vitória Lorient (1)",
       "successRate": 51.6,
       "stars": 2,
-      "bestOdd": 1.71,
+      "bestOdd": 1.63,
       "bestBookmaker": "DraftKings",
-      "evPct": -11.75,
+      "evPct": -15.88,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8049,7 +9333,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|toulouse fc|angers",
@@ -8067,17 +9351,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        52.6,
-        26,
-        21.4
+        51.3,
+        26.3,
+        22.4
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Toulouse (1)",
-      "successRate": 52.6,
-      "stars": 3,
+      "successRate": 51.3,
+      "stars": 2,
       "bestOdd": 1.5,
       "bestBookmaker": "DraftKings",
-      "evPct": -21.08,
+      "evPct": -23,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8089,7 +9373,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|troyes|stade rennais",
@@ -8129,7 +9413,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|monza|ac milan",
@@ -8147,17 +9431,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        28.4,
-        26.9,
-        44.7
+        33.5,
+        27.3,
+        39.1
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória AC Milan (2)",
-      "successRate": 44.7,
-      "stars": 2,
-      "bestOdd": 1.84,
+      "successRate": 39.1,
+      "stars": 1,
+      "bestOdd": 1.91,
       "bestBookmaker": "Betfair",
-      "evPct": -17.73,
+      "evPct": -25.25,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8169,7 +9453,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|clermont foot|pau",
@@ -8195,9 +9479,9 @@
       "pickLabel": "Vitória Pau (2)",
       "successRate": 35.6,
       "stars": 1,
-      "bestOdd": 2.2,
+      "bestOdd": 2.55,
       "bestBookmaker": "DraftKings",
-      "evPct": -21.69,
+      "evPct": -9.23,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8209,7 +9493,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|dijon fco|fc nantes",
@@ -8249,7 +9533,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|dunkerque|boulogne",
@@ -8289,7 +9573,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|grenoble|sochaux",
@@ -8315,9 +9599,9 @@
       "pickLabel": "Vitória Sochaux (2)",
       "successRate": 36.8,
       "stars": 1,
-      "bestOdd": 2.9,
+      "bestOdd": 2.95,
       "bestBookmaker": "DraftKings",
-      "evPct": 6.69,
+      "evPct": 8.52,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8329,7 +9613,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|montpellier|guingamp",
@@ -8369,7 +9653,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|rodez aveyron|red star 93",
@@ -8387,17 +9671,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        30.1,
-        26.3,
-        43.6
+        31,
+        26.4,
+        42.6
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Red Star FC 93 (2)",
-      "successRate": 43.6,
+      "successRate": 42.6,
       "stars": 1,
-      "bestOdd": 2.6,
+      "bestOdd": 2.55,
       "bestBookmaker": "DraftKings",
-      "evPct": 13.32,
+      "evPct": 8.6,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8409,7 +9693,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|real sociedad|osasuna",
@@ -8449,7 +9733,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|real valladolid|burgos",
@@ -8475,9 +9759,9 @@
       "pickLabel": "Vitória Real Valladolid (1)",
       "successRate": 42.9,
       "stars": 1,
-      "bestOdd": 1.83,
-      "bestBookmaker": "DraftKings",
-      "evPct": -21.52,
+      "bestOdd": 1.9,
+      "bestBookmaker": "Betfair",
+      "evPct": -18.51,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8489,7 +9773,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|afc bournemouth|aston villa",
@@ -8507,17 +9791,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        45.3,
-        25.9,
-        28.8
+        45.6,
+        25.8,
+        28.5
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Bournemouth (1)",
-      "successRate": 45.3,
+      "successRate": 45.6,
       "stars": 2,
-      "bestOdd": 2.38,
-      "bestBookmaker": "Matchbook",
-      "evPct": 7.82,
+      "bestOdd": 2.29,
+      "bestBookmaker": "1xBet",
+      "evPct": 4.5,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8529,7 +9813,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|as roma|frosinone",
@@ -8555,9 +9839,9 @@
       "pickLabel": "Vitória AS Roma (1)",
       "successRate": 42.7,
       "stars": 1,
-      "bestOdd": 1.49,
-      "bestBookmaker": "Betfair",
-      "evPct": -36.45,
+      "bestOdd": 1.48,
+      "bestBookmaker": "1xBet",
+      "evPct": -36.88,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8569,7 +9853,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|stade brestois|olympique marseille",
@@ -8609,7 +9893,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|levante ud|valencia",
@@ -8635,9 +9919,9 @@
       "pickLabel": "Vitória Valencia (2)",
       "successRate": 42.5,
       "stars": 1,
-      "bestOdd": 2.84,
+      "bestOdd": 2.86,
       "bestBookmaker": "Betfair",
-      "evPct": 20.61,
+      "evPct": 21.45,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8649,7 +9933,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|girona|sabadell",
@@ -8675,9 +9959,9 @@
       "pickLabel": "Vitória Girona (1)",
       "successRate": 47.9,
       "stars": 2,
-      "bestOdd": 1.87,
-      "bestBookmaker": "DraftKings",
-      "evPct": -10.44,
+      "bestOdd": 1.92,
+      "bestBookmaker": "Betfair",
+      "evPct": -8.05,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8689,7 +9973,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|stockport county|burton albion",
@@ -8947,17 +10231,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        61.3,
-        22.6,
-        16.1
+        63.1,
+        22.1,
+        14.9
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Arsenal (1)",
-      "successRate": 61.3,
-      "stars": 3,
-      "bestOdd": 1.19,
-      "bestBookmaker": "1xBet",
-      "evPct": -27.03,
+      "successRate": 63.1,
+      "stars": 4,
+      "bestOdd": 1.17,
+      "bestBookmaker": "Unibet (SE)",
+      "evPct": -26.21,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -8969,7 +10253,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|brentford|crystal palace",
@@ -8995,9 +10279,9 @@
       "pickLabel": "Vitória Brentford (1)",
       "successRate": 62,
       "stars": 4,
-      "bestOdd": 1.65,
-      "bestBookmaker": "Matchbook",
-      "evPct": 2.36,
+      "bestOdd": 1.64,
+      "bestBookmaker": "1xBet",
+      "evPct": 1.74,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9009,7 +10293,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|liverpool|coventry city",
@@ -9027,17 +10311,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        52.8,
-        24.4,
-        22.8
+        56.3,
+        23.7,
+        20
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Liverpool (1)",
-      "successRate": 52.8,
+      "successRate": 56.3,
       "stars": 3,
       "bestOdd": 1.28,
       "bestBookmaker": "GTbets",
-      "evPct": -32.44,
+      "evPct": -27.93,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9049,7 +10333,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|nottingham forest|fulham",
@@ -9067,17 +10351,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        44.7,
-        28.7,
-        26.6
+        44.4,
+        28.8,
+        26.9
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Nottingham Forest (1)",
-      "successRate": 44.7,
+      "successRate": 44.4,
       "stars": 2,
       "bestOdd": 1.94,
       "bestBookmaker": "Matchbook",
-      "evPct": -13.33,
+      "evPct": -13.96,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9089,7 +10373,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|sunderland|hull city",
@@ -9107,17 +10391,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        27.1,
-        29.3,
-        43.7
+        28.5,
+        29.5,
+        42.1
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Hull City (2)",
-      "successRate": 43.7,
+      "successRate": 42.1,
       "stars": 1,
-      "bestOdd": 4.2,
+      "bestOdd": 4.4,
       "bestBookmaker": "Betfair",
-      "evPct": 83.38,
+      "evPct": 85.07,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9129,7 +10413,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|northampton town|bristol rovers",
@@ -9235,9 +10519,9 @@
       "pickLabel": "Vitória Livingston (2)",
       "successRate": 44.9,
       "stars": 2,
-      "bestOdd": 1.56,
+      "bestOdd": 1.59,
       "bestBookmaker": "DraftKings",
-      "evPct": -30.01,
+      "evPct": -28.66,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9249,7 +10533,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|inverness caledonian thistle|dunfermline athletic",
@@ -9289,7 +10573,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|queens park|ayr united",
@@ -9307,17 +10591,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        33.2,
+        32.9,
         27.2,
-        39.6
+        39.9
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Ayr United (2)",
-      "successRate": 39.6,
+      "successRate": 39.9,
       "stars": 1,
       "bestOdd": 1.74,
       "bestBookmaker": "DraftKings",
-      "evPct": -31.11,
+      "evPct": -30.54,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9329,7 +10613,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|raith rovers|arbroath",
@@ -9355,9 +10639,9 @@
       "pickLabel": "Vitória Raith Rovers (1)",
       "successRate": 43.1,
       "stars": 1,
-      "bestOdd": 1.63,
+      "bestOdd": 1.65,
       "bestBookmaker": "DraftKings",
-      "evPct": -29.71,
+      "evPct": -28.84,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9369,7 +10653,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|stenhousemuir|partick thistle",
@@ -9409,7 +10693,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2026-12-31T16:58:40.249Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|acf fiorentina|ss lazio",
@@ -9427,17 +10711,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        16.4,
-        23.8,
-        59.7
+        17.3,
+        24.2,
+        58.5
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Lazio (2)",
-      "successRate": 59.7,
+      "successRate": 58.5,
       "stars": 3,
-      "bestOdd": 2.07,
-      "bestBookmaker": "1xBet",
-      "evPct": 23.63,
+      "bestOdd": 2.12,
+      "bestBookmaker": "Betfair",
+      "evPct": 24.07,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9449,7 +10733,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|torino|venezia",
@@ -9475,9 +10759,9 @@
       "pickLabel": "Vitória Torino (1)",
       "successRate": 44.5,
       "stars": 2,
-      "bestOdd": 2.38,
-      "bestBookmaker": "Betfair",
-      "evPct": 5.86,
+      "bestOdd": 2.37,
+      "bestBookmaker": "1xBet",
+      "evPct": 5.41,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9489,7 +10773,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|rayo vallecano|atletico madrid",
@@ -9529,7 +10813,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|eibar|real sociedad ii",
@@ -9555,9 +10839,9 @@
       "pickLabel": "Vitória Eibar (1)",
       "successRate": 50.2,
       "stars": 2,
-      "bestOdd": 1.74,
+      "bestOdd": 1.67,
       "bestBookmaker": "DraftKings",
-      "evPct": -12.65,
+      "evPct": -16.17,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9569,7 +10853,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|sd eibar|real sociedad b",
@@ -9595,9 +10879,9 @@
       "pickLabel": "Vitória SD Eibar (1)",
       "successRate": 43.5,
       "stars": 1,
-      "bestOdd": 1.8,
+      "bestOdd": 1.73,
       "bestBookmaker": "Betfair",
-      "evPct": -21.77,
+      "evPct": -24.81,
       "recordedAt": "2026-12-31T01:30:15.682Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9608,7 +10892,8 @@
       "logLoss": null,
       "unitProfit": null,
       "settledBy": null,
-      "settledAt": null
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|dundee|dundee united",
@@ -9674,9 +10959,9 @@
       "pickLabel": "Vitória Brighton and Hove Albion (1)",
       "successRate": 67.9,
       "stars": 4,
-      "bestOdd": 1.87,
-      "bestBookmaker": "Matchbook",
-      "evPct": 27.01,
+      "bestOdd": 1.86,
+      "bestBookmaker": "1xBet",
+      "evPct": 26.33,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9688,7 +10973,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
     },
     {
       "recordKey": "Futebol|2027-01-02|cagliari|genoa",
@@ -9715,7 +11000,7 @@
       "successRate": 41.5,
       "stars": 1,
       "bestOdd": 2.88,
-      "bestBookmaker": "Unibet (SE)",
+      "bestBookmaker": "Betfair",
       "evPct": 19.56,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
@@ -9728,7 +11013,311 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|otto virtanen|borna gojo",
+      "matchId": "espn_tennis_atp_189000",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T04:30Z",
+      "home": "Otto Virtanen",
+      "away": "Borna Gojo",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Otto Virtanen",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|nishesh basavareddy|sho shimabukuro",
+      "matchId": "espn_tennis_atp_189001",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T04:30Z",
+      "home": "Nishesh Basavareddy",
+      "away": "Sho Shimabukuro",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Nishesh Basavareddy",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|casey hoole|ethan quinn",
+      "matchId": "espn_tennis_atp_189003",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T04:30Z",
+      "home": "Casey Hoole",
+      "away": "Ethan Quinn",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Casey Hoole",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|philip sekulic|titouan droguet",
+      "matchId": "espn_tennis_atp_189008",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T04:30Z",
+      "home": "Philip Sekulic",
+      "away": "Titouan Droguet",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Philip Sekulic",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|jil teichmann|maria timofeeva",
+      "matchId": "espn_tennis_atp_188962",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T03:00Z",
+      "home": "Jil Teichmann",
+      "away": "Maria Timofeeva",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Jil Teichmann",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|elizara yaneva|zhang shuai",
+      "matchId": "espn_tennis_atp_188963",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T03:00Z",
+      "home": "Elizara Yaneva",
+      "away": "Zhang Shuai",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Elizara Yaneva",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|lloyd harris|dane sweeny",
+      "matchId": "espn_tennis_atp_189005",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T03:00Z",
+      "home": "Lloyd Harris",
+      "away": "Dane Sweeny",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Lloyd Harris",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|benjamin bonzi|aidan mayo",
+      "matchId": "espn_tennis_atp_189011",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T03:00Z",
+      "home": "Benjamin Bonzi",
+      "away": "Aidan Mayo",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Benjamin Bonzi",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Basquetebol|2027-01-02|utah jazz|boston celtics",
@@ -9738,7 +11327,7 @@
       "category": "Basquetebol",
       "region": "EUA / Canadá",
       "league": "NBA",
-      "date": "2027-01-02T02:40:00Z",
+      "date": "2027-01-02T02:30Z",
       "home": "Utah Jazz",
       "away": "Boston Celtics",
       "isTwoWay": true,
@@ -9753,10 +11342,125 @@
       "pickLabel": "Vitória Boston Celtics",
       "successRate": 82.5,
       "stars": 5,
-      "bestOdd": 1.35,
-      "bestBookmaker": "Coolbet",
-      "evPct": 11.33,
+      "bestOdd": 1.3,
+      "bestBookmaker": "Unibet (SE)",
+      "evPct": 7.21,
       "recordedAt": "2027-01-01T01:48:14.689Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|sara sorribes tormo|lisa pigato",
+      "matchId": "espn_tennis_atp_188982",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-02T02:30Z",
+      "home": "Sara Sorribes Tormo",
+      "away": "Lisa Pigato",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Sara Sorribes Tormo",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|gabriela knutson|aishi das",
+      "matchId": "espn_tennis_atp_188984",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-02T02:30Z",
+      "home": "Gabriela Knutson",
+      "away": "Aishi Das",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Gabriela Knutson",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|emiliana arango|justina mikulskyte",
+      "matchId": "espn_tennis_atp_188987",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-02T02:30Z",
+      "home": "Emiliana Arango",
+      "away": "Justina Mikulskyte",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Emiliana Arango",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
       "status": "PENDING",
       "scoreHome": null,
       "scoreAway": null,
@@ -9776,7 +11480,7 @@
       "category": "Basquetebol",
       "region": "EUA / Canadá",
       "league": "NBA",
-      "date": "2027-01-02T01:40:00Z",
+      "date": "2027-01-02T01:30Z",
       "home": "Houston Rockets",
       "away": "Dallas Mavericks",
       "isTwoWay": true,
@@ -9791,10 +11495,923 @@
       "pickLabel": "Vitória Houston Rockets",
       "successRate": 66.2,
       "stars": 4,
-      "bestOdd": 1.1,
-      "bestBookmaker": "GTbets",
-      "evPct": -27.15,
+      "bestOdd": 1.16,
+      "bestBookmaker": "Matchbook",
+      "evPct": -23.17,
       "recordedAt": "2027-01-01T01:48:14.689Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null,
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|lucia bronzetti|rebecca sramkova",
+      "matchId": "espn_tennis_atp_188960",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T01:30Z",
+      "home": "Lucia Bronzetti",
+      "away": "Rebecca Sramkova",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Lucia Bronzetti",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|kayla day|irina camelia begu crivoi",
+      "matchId": "espn_tennis_atp_188965",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T01:30Z",
+      "home": "Kayla Day",
+      "away": "Irina-Camelia Begu-Crivoi",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Kayla Day",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|alexandre muller|jacob fearnley",
+      "matchId": "espn_tennis_atp_189002",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T01:30Z",
+      "home": "Alexandre Muller",
+      "away": "Jacob Fearnley",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Alexandre Muller",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|grigor dimitrov|zachary svajda",
+      "matchId": "espn_tennis_atp_189004",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T01:30Z",
+      "home": "Grigor Dimitrov",
+      "away": "Zachary Svajda",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Grigor Dimitrov",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|bu yunchaokete|cruz hewitt",
+      "matchId": "espn_tennis_atp_189007",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T01:30Z",
+      "home": "Bu Yunchaokete",
+      "away": "Cruz Hewitt",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Bu Yunchaokete",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2027-01-02|milwaukee bucks|philadelphia 76ers",
+      "matchId": "espn_basketball_nba_401910238",
+      "espnPath": "basketball/nba",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "date": "2027-01-02T01:00Z",
+      "home": "Milwaukee Bucks",
+      "away": "Philadelphia 76ers",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        21.9,
+        78.1
+      ],
+      "bestIdx": 1,
+      "pickLabel": "Vitória Philadelphia 76ers",
+      "successRate": 78.1,
+      "stars": 5,
+      "bestOdd": 1.16,
+      "bestBookmaker": "Matchbook",
+      "evPct": -9.38,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|nadia podoroska|robin montgomery",
+      "matchId": "espn_tennis_atp_188988",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-02T01:00Z",
+      "home": "Nadia Podoroska",
+      "away": "Robin Montgomery",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Nadia Podoroska",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|monique barry|oksana selekhmeteva",
+      "matchId": "espn_tennis_atp_188991",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-02T01:00Z",
+      "home": "Monique Barry",
+      "away": "Oksana Selekhmeteva",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Monique Barry",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|ayla aksu kahraman|caroline dolehide",
+      "matchId": "espn_tennis_atp_188992",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-02T01:00Z",
+      "home": "Ayla Aksu Kahraman",
+      "away": "Caroline Dolehide",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Ayla Aksu Kahraman",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2027-01-02|detroit pistons|orlando magic",
+      "matchId": "espn_basketball_nba_401910236",
+      "espnPath": "basketball/nba",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "date": "2027-01-02T00:30Z",
+      "home": "Detroit Pistons",
+      "away": "Orlando Magic",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        65.5,
+        34.5
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Detroit Pistons",
+      "successRate": 65.5,
+      "stars": 4,
+      "bestOdd": 1.42,
+      "bestBookmaker": "Betfair",
+      "evPct": -7.06,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2027-01-02|toronto raptors|los angeles clippers",
+      "matchId": "espn_basketball_nba_401910237",
+      "espnPath": "basketball/nba",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "date": "2027-01-02T00:30Z",
+      "home": "Toronto Raptors",
+      "away": "LA Clippers",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        78.2,
+        21.8
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Toronto Raptors",
+      "successRate": 78.2,
+      "stars": 5,
+      "bestOdd": 1.29,
+      "bestBookmaker": "Unibet (NL)",
+      "evPct": 0.89,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|noma noha akugue|olivia gadecki",
+      "matchId": "espn_tennis_atp_188961",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T00:00Z",
+      "home": "Noma Noha Akugue",
+      "away": "Olivia Gadecki",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Noma Noha Akugue",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|lizette cabrera|aliaksandra sasnovich",
+      "matchId": "espn_tennis_atp_188964",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T00:00Z",
+      "home": "Lizette Cabrera",
+      "away": "Aliaksandra Sasnovich",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Lizette Cabrera",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|stefano travaglia|toby samuel",
+      "matchId": "espn_tennis_atp_189006",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T00:00Z",
+      "home": "Stefano Travaglia",
+      "away": "Toby Samuel",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Stefano Travaglia",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|max purcell|marco trungelliti",
+      "matchId": "espn_tennis_atp_189009",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T00:00Z",
+      "home": "Max Purcell",
+      "away": "Marco Trungelliti",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Max Purcell",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-02|henrique rocha|soonwoo kwon",
+      "matchId": "espn_tennis_atp_189010",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "Brisbane International presented by ANZ",
+      "date": "2027-01-02T00:00Z",
+      "home": "Henrique Rocha",
+      "away": "SoonWoo Kwon",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Henrique Rocha",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-01|veronika erjavec|elizabeth mandlik",
+      "matchId": "espn_tennis_atp_188983",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-01T23:30Z",
+      "home": "Veronika Erjavec",
+      "away": "Elizabeth Mandlik",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Veronika Erjavec",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-01|yeonwoo ku|julia grabher",
+      "matchId": "espn_tennis_atp_188985",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-01T23:30Z",
+      "home": "Yeonwoo Ku",
+      "away": "Julia Grabher",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Yeonwoo Ku",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-01|mai hontama|irene burillo",
+      "matchId": "espn_tennis_atp_188986",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-01T23:30Z",
+      "home": "Mai Hontama",
+      "away": "Irene Burillo",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Mai Hontama",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2027-01-01|washington wizards|san antonio spurs",
+      "matchId": "espn_basketball_nba_401910235",
+      "espnPath": "basketball/nba",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA / Canadá",
+      "league": "NBA",
+      "date": "2027-01-01T22:00Z",
+      "home": "Washington Wizards",
+      "away": "San Antonio Spurs",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        15.8,
+        84.2
+      ],
+      "bestIdx": 1,
+      "pickLabel": "Vitória San Antonio Spurs",
+      "successRate": 84.2,
+      "stars": 5,
+      "bestOdd": 1.18,
+      "bestBookmaker": "Betfair",
+      "evPct": -0.59,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-01|ekaterine gorgodze|mary stoiana",
+      "matchId": "espn_tennis_atp_188989",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-01T22:00Z",
+      "home": "Ekaterine Gorgodze",
+      "away": "Mary Stoiana",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Ekaterine Gorgodze",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-01|anna siskova|anna lena friedsam",
+      "matchId": "espn_tennis_atp_188990",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-01T22:00Z",
+      "home": "Anna Siskova",
+      "away": "Anna-Lena Friedsam",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Anna Siskova",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Ténis|2027-01-01|elyse tse|guiomar maristany zuleta de reales",
+      "matchId": "espn_tennis_atp_188993",
+      "espnPath": "tennis/atp",
+      "dataOrigin": "REAL_API",
+      "category": "Ténis",
+      "region": "Mundial (ATP)",
+      "league": "ASB Classic",
+      "date": "2027-01-01T22:00Z",
+      "home": "Elyse Tse",
+      "away": "Guiomar Maristany Zuleta De Reales",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Piso (Piso Rápido · Bo3)",
+      "finalProbs": [
+        52.9,
+        47.1
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Elyse Tse",
+      "successRate": 52.9,
+      "stars": 3,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
+    },
+    {
+      "recordKey": "Basquetebol|2027-01-01|utah state aggies|westminster ut griffins",
+      "matchId": "espn_basketball_mens-college-basketball_401929294",
+      "espnPath": "basketball/mens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Masculino)",
+      "date": "2027-01-01T21:00Z",
+      "home": "Utah State Aggies",
+      "away": "Westminster (UT) Griffins",
+      "isTwoWay": true,
+      "statsReal": false,
+      "oddsReal": false,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        76.1,
+        23.9
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Utah State Aggies",
+      "successRate": 76.1,
+      "stars": 5,
+      "bestOdd": null,
+      "bestBookmaker": null,
+      "evPct": null,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
       "status": "PENDING",
       "scoreHome": null,
       "scoreAway": null,
@@ -9822,17 +12439,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        53.1,
-        26.4,
-        20.5
+        54.3,
+        26.1,
+        19.6
       ],
       "bestIdx": 0,
       "pickLabel": "Vitória Leeds United (1)",
-      "successRate": 53.1,
+      "successRate": 54.3,
       "stars": 3,
-      "bestOdd": 1.88,
-      "bestBookmaker": "Matchbook",
-      "evPct": -0.25,
+      "bestOdd": 1.9,
+      "bestBookmaker": "1xBet",
+      "evPct": 3.19,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9844,7 +12461,45 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.663Z"
+    },
+    {
+      "recordKey": "Basquetebol|2027-01-01|michigan state spartans|iowa hawkeyes",
+      "matchId": "espn_basketball_womens-college-basketball_401922066",
+      "espnPath": "basketball/womens-college-basketball",
+      "dataOrigin": "REAL_API",
+      "category": "Basquetebol",
+      "region": "EUA",
+      "league": "NCAA (Basquetebol Feminino)",
+      "date": "2027-01-01T19:00Z",
+      "home": "Michigan State Spartans",
+      "away": "Iowa Hawkeyes",
+      "isTwoWay": true,
+      "statsReal": true,
+      "oddsReal": true,
+      "modelLabel": "Elo Basquetebol (2-Way · c/ Prolong.)",
+      "finalProbs": [
+        54,
+        46
+      ],
+      "bestIdx": 0,
+      "pickLabel": "Vitória Michigan State Spartans",
+      "successRate": 54,
+      "stars": 3,
+      "bestOdd": 3.25,
+      "bestBookmaker": "DraftKings",
+      "evPct": 75.57,
+      "recordedAt": "2027-01-01T17:06:21.663Z",
+      "status": "PENDING",
+      "scoreHome": null,
+      "scoreAway": null,
+      "actualIdx": null,
+      "hit": null,
+      "brier": null,
+      "logLoss": null,
+      "unitProfit": null,
+      "settledBy": null,
+      "settledAt": null
     },
     {
       "recordKey": "Futebol|2027-01-01|burnley|sheffield united",
@@ -9862,17 +12517,17 @@
       "oddsReal": true,
       "modelLabel": "Poisson Dixon-Coles (0..10)",
       "finalProbs": [
-        29.5,
-        29.1,
-        41.4
+        28.4,
+        29,
+        42.7
       ],
       "bestIdx": 2,
       "pickLabel": "Vitória Sheffield United (2)",
-      "successRate": 41.4,
+      "successRate": 42.7,
       "stars": 1,
-      "bestOdd": 2.34,
-      "bestBookmaker": "Betfair",
-      "evPct": -3.13,
+      "bestOdd": 2.46,
+      "bestBookmaker": "BetOnline.ag",
+      "evPct": 5,
       "recordedAt": "2026-12-28T21:30:46.651Z",
       "status": "PENDING",
       "scoreHome": null,
@@ -9884,7 +12539,7 @@
       "unitProfit": null,
       "settledBy": null,
       "settledAt": null,
-      "updatedAt": "2027-01-01T01:48:14.689Z"
+      "updatedAt": "2027-01-01T17:06:21.662Z"
     },
     {
       "recordKey": "Futebol|2027-01-01|birmingham city|portsmouth",
